@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Farthest cosets of punctured simplex codes"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/simplex-cosets-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "For a binary code of dimension r ≥ 15 with distinct nonzero coordinate functionals and length 2ʳ − k, where 1 ≤ k ≤ r, the covering radius is 2ʳ⁻¹ − k. The two targets determine the radius and count farthest cosets in fixed coordinates. At k = r the count can depend on the configuration of missing nonzero functionals. Consult the statement for the individual cases."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]
