@@ -1,10 +1,12 @@
 # Discrete Theory · Lean proofs
 
-This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each project has a fixed source commit, a comparison specification and its own build instructions.
+This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each Lean project has a fixed source commit, a comparison specification and its own build instructions.
+
+[Find a theorem](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
 ## Scope of this edition
 
-The nine releases contain 54 components and 312 comparison targets. The index links 36 public Palomar entries and identifies direct Lean Pool counterparts for 299 targets. Links describe this edition. See the linked repositories for later changes.
+The nine main proof releases contain 54 components and 312 comparison targets. The index links 36 public Palomar entries and identifies direct Lean Pool counterparts for 299 targets. Links describe this edition. See the linked repositories for later changes.
 
 For example, select [Fibonacci shifts](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0) for the distinction between legal shift words and zero extension. For the maximum dimension of a length-48 binary code with nonzero weights in {20, 24, 28}, select [binary codes of length 48](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0). Both releases include the exact statements and proof sources.
 
@@ -26,13 +28,24 @@ Choose a title to open its release. The ZIP files include the original project r
 
 See the [component index](INDEX.md) to find fixed revisions, Palomar entries and Lean Pool ports. The [machine-readable index](index.json) also gives release checksums and the full identifiers. Select the relevant collection and cite its tag together with the original component commit.
 
+## Method libraries and finite calculations
+
+|Companion|What to look for|Files|
+|---|---|---|
+|[Suffix tests, shift bounds and periodic subspaces v1.0.0](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/shift-methods-v1.0.0)|Suffix tests on legal inputs, inverse bounds on shifts, residuals and periodic subspaces|[Guide](https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/README.md) · [Statements](https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/THEOREMS.md) · [ZIP](https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/shift-methods-v1.0.0/shift-methods-v1.0.0.zip)|
+|[Column-pair bounds and a five-row classification table v1.0.0](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-methods-v1.0.0)|Pair sums, an integer relaxation and a table of twelve ordered tuples|[Guide](https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/README.md) · [Statements](https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/THEOREMS.md) · [ZIP](https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-methods-v1.0.0/code-methods-v1.0.0.zip)|
+|[Finite checks for binary codes of lengths 31, 32, 42 and 48 v1.0.0](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-reproduction-v1.0.0)|Selected matrices, affine planes, seven short-code tables and packed data|[Guide](https://github.com/Ranbaixin/discrete-theory-proofs/blob/5a14e449a23869d6b8fa8d8a32fd396cc49d3541/README.md) · [Licenses](https://github.com/Ranbaixin/discrete-theory-proofs/blob/5a14e449a23869d6b8fa8d8a32fd396cc49d3541/LICENSES.md) · [ZIP](https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-reproduction-v1.0.0/code-reproduction-v1.0.0.zip)|
+|[Finite experiments and certificate generators for automatic sequences v1.0.0](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0)|Fibonacci witnesses, factor comparisons, finite graphs and certificate generation|[Guide](https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/README.md) · [Licenses](https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/LICENSES.md) · [ZIP](https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/automata-reproduction-v1.0.0/automata-reproduction-v1.0.0.zip)|
+
+See the [companion guide](GUIDE.md) for the twelve original source trees and related publications. Each project describes its own input assumptions.
+
 ## Check a download
 
-Fetch the named ZIP and SHA256SUMS attached to the same release. Run `sha256sum -c SHA256SUMS` before extracting. Inside the extracted directory run `python3 -IB check.py` for an offline cross-check of the source inventory. See the included README for the separate Lean build and replay steps.
+Fetch the named ZIP and SHA256SUMS attached to the same release. Run `sha256sum -c SHA256SUMS` before extracting. Inside the extracted directory run `python3 -IB check.py` for an offline cross-check of the source inventory. Follow the included README for the separate build, replay or experimental steps. To check ZIPs saved in one directory, download [DOWNLOADS.sha256](DOWNLOADS.sha256) from this index and run `sha256sum --check --ignore-missing DOWNLOADS.sha256` there. Verify that your chosen filenames all appear in the output.
 
 ## Credit and scope
 
-Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [MIT license](LICENSE). The collection records source versions and formal checks. No claim of priority or journal peer review is made.
+Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [index license](LICENSE). For component terms, including data attributions and generated files, consult the release guides. The collection records source versions and formal checks. No claim of priority or journal peer review is made.
 
 ## Citing a result
 

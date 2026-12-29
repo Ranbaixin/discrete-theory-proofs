@@ -1,6 +1,6 @@
 # Component index
 
-Each release is a stand-alone software collection. Follow **proof** to the solution entry point in its original project context. The independent challenge is the specification. Placeholder declarations in the specifications are intentional.
+This page covers the nine main proof collections. See the [companion guide](GUIDE.md) for methods, calculations, earlier releases and references. Follow **proof** to the solution entry point in its original project context. The independent challenge is the specification. Placeholder declarations in the specifications are intentional.
 
 A registry link goes to a specific Palomar entry. The final column counts targets with direct counterparts in one or more Lean Pool ports. The cited pull requests may share targets. A dash means this index asserts no corresponding link. No priority or peer-review status is inferred.
 

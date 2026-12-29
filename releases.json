@@ -1,0 +1,492 @@
+{
+  "format": 1,
+  "place_values": {
+    "check": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/6e63c2965c735d4bb2ff1133f06528e97ddd8258/weight-check/README.md",
+    "theorem": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean#L13-L17"
+  },
+  "prior_releases": [
+    {
+      "commit": "c102e83f878b7a089f76de3836aa9b2e804d4544",
+      "github_id": 489811677,
+      "published": "2026-12-20T07:50:14Z",
+      "repository": "Ranbaixin/three-weight-code-involutions",
+      "tag": "v1.0.0",
+      "title": "Coordinate involutions in binary length-48 three-weight codes",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/releases/tag/v1.0.0"
+    },
+    {
+      "commit": "d77c51783cea07aff075c14ab306bf93992fb470",
+      "github_id": 490268454,
+      "published": "2026-12-20T18:02:11Z",
+      "repository": "Ranbaixin/three-weight-code-involutions",
+      "tag": "preprint-48-v1",
+      "title": "A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28 — Preprint v1",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/releases/tag/preprint-48-v1"
+    },
+    {
+      "commit": "5bd53a7a0236dd1152188a89e456fd9d1bf91b8f",
+      "github_id": 489805739,
+      "published": "2026-12-20T07:40:11Z",
+      "repository": "Ranbaixin/tribonacci-shift-complexity",
+      "tag": "v1.0.0",
+      "title": "Exact state counts for 33 Tribonacci shifts",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/releases/tag/v1.0.0"
+    },
+    {
+      "commit": "d17b71e2acba45b45dd8ee1368a96da6ef6c3269",
+      "github_id": 489814646,
+      "published": "2026-12-20T07:55:15Z",
+      "repository": "Ranbaixin/tribonacci-shift-complexity",
+      "tag": "thue-morse-benchmark-v1",
+      "title": "Classical Thue–Morse overlap-free benchmark",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/releases/tag/thue-morse-benchmark-v1"
+    },
+    {
+      "commit": "c6775483e5bb3b098081a65359f508db0311cdec",
+      "github_id": 489837049,
+      "published": "2026-12-20T08:31:37Z",
+      "repository": "Ranbaixin/tribonacci-shift-complexity",
+      "tag": "automata-supplement-v1",
+      "title": "Six further Tribonacci shifts and a quadratic factor-equality lower bound",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/releases/tag/automata-supplement-v1"
+    }
+  ],
+  "reading": [
+    {
+      "pdf": {
+        "bytes": 155256,
+        "sha256": "f265e8d7130bcb6e4871cb0a17ff966aa8fc183da7498f60d183971e3cc1cbce",
+        "url": "https://aixiv.online/pdf/2612.10195v2"
+      },
+      "tex": {
+        "bytes": 60990,
+        "sha256": "42b46beee91f6c684bf6761d096842a7f97cc52c0c3054e8c6545c21c601f100",
+        "url": "https://aixiv.online/src/2612.10195v2"
+      },
+      "title": "State complexity of Fibonacci shifts and minimal linear representations",
+      "version": "2612.10195v2"
+    },
+    {
+      "pdf": {
+        "bytes": 200643,
+        "sha256": "f86962cc8259fd14028ccac465376a071dce76389f16fc24f62fdc2be8e785fe",
+        "url": "https://aixiv.online/pdf/2612.10197v2"
+      },
+      "tex": {
+        "bytes": 85899,
+        "sha256": "9d38bf95e394a64713a68eef93384509d2782156e547cd9ed71dea97518cbdd0",
+        "url": "https://aixiv.online/src/2612.10197v2"
+      },
+      "title": "Dimension and column geometry of binary codes of length 48 with weights 20, 24 and 28",
+      "version": "2612.10197v2"
+    },
+    {
+      "pdf": {
+        "bytes": 142567,
+        "sha256": "31bb0981a2853324af65d081df11f77b369ed22509232720c1924a16abba9315",
+        "url": "https://aixiv.online/pdf/2612.10209v2"
+      },
+      "tex": {
+        "bytes": 49889,
+        "sha256": "9fa9e429d5bb664ab053e5b3e77347d94f2fbeef5f776ee4bb1d771b22ff5746",
+        "url": "https://aixiv.online/src/2612.10209v2"
+      },
+      "title": "State complexity of factor equality in automatic sequences",
+      "version": "2612.10209v2"
+    },
+    {
+      "pdf": {
+        "bytes": 115094,
+        "sha256": "4ee81f0dd1bafe6f15cbe3e663189151a3c0c0e3f408faa326b0638917db7726",
+        "url": "https://aixiv.online/pdf/2612.10244v3"
+      },
+      "tex": {
+        "bytes": 36782,
+        "sha256": "447e56cc230ccff87631b43cdc6eb76cf6aa7b9f87ec611aa273350c1af66c60",
+        "url": "https://aixiv.online/src/2612.10244v3"
+      },
+      "title": "Input order and the state complexity of aligned factor equality",
+      "version": "2612.10244v3"
+    },
+    {
+      "pdf": {
+        "bytes": 134835,
+        "sha256": "e67dd28e5fa482c7736eb44edff360c2fb878e0ac1336a21aaeee53b59b00394",
+        "url": "https://aixiv.online/pdf/2612.10246v3"
+      },
+      "tex": {
+        "bytes": 47024,
+        "sha256": "ed6061f2b6ad68c291e8e833c952fddf338825c6de60c86653b1aa77134729de",
+        "url": "https://aixiv.online/src/2612.10246v3"
+      },
+      "title": "Weight 28 in binary codes of length 42 and lifts to length 48",
+      "version": "2612.10246v3"
+    },
+    {
+      "pdf": {
+        "bytes": 405927,
+        "sha256": "828237c50f14ba0ab1d3f785e2aec695ec3c7983220933c7e49671139af46ab6",
+        "url": "https://aixiv.online/pdf/2612.10256v3"
+      },
+      "tex": {
+        "bytes": 68594,
+        "sha256": "9c9e827e7c997ed6f49ee931e0d44524b903f1f4011ac8d7077de8d8e053cd36",
+        "url": "https://aixiv.online/src/2612.10256v3"
+      },
+      "title": "Short alphabets for prescribed periods of coded substitutions and the cost of one-bit comparisons",
+      "version": "2612.10256v3"
+    },
+    {
+      "pdf": {
+        "bytes": 376798,
+        "sha256": "4e02201ab562c5f0de952a306b1771877ffc45910c37cb444b666ee65cd7417f",
+        "url": "https://aixiv.online/pdf/2612.10257v3"
+      },
+      "tex": {
+        "bytes": 62059,
+        "sha256": "d328facd597b54b810f1355b72fbb33d85945ed67f55eef54c03c73677e13f8e",
+        "url": "https://aixiv.online/src/2612.10257v3"
+      },
+      "title": "State counts near Tribonacci place values – Minimal automata, common recurrences and Hankel determinants",
+      "version": "2612.10257v3"
+    }
+  ],
+  "series": {
+    "Z01": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "2907385ec028fdb37041f42a716d7ae694c5eb8929bd5f368dd0041c3f8fa180",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/binary-codes-48-v1.0.0/SHA256SUMS"
+        },
+        "binary-codes-48-v1.0.0.zip": {
+          "sha256": "51bbddca51752a9009e0bd6b3e8c6d8abc952f4e1baa2386b3dee445c9cdfa59",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/binary-codes-48-v1.0.0/binary-codes-48-v1.0.0.zip"
+        }
+      },
+      "commit": "822fe6d5229d64ed12064119b7cece767b77251c",
+      "id": 502518199,
+      "published": "2026-12-29T14:33:33Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0",
+      "tag": "binary-codes-48-v1.0.0",
+      "title": "Binary codes of length 48 and their column geometry v1.0.0"
+    },
+    "Z02": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "0bc2e2f5327c9ca82f6e89067e0d6a5c79a33cdefc260ec31d374c9ea98230ab",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/short-binary-codes-v1.0.0/SHA256SUMS"
+        },
+        "short-binary-codes-v1.0.0.zip": {
+          "sha256": "da7985c5d9585e847ae6b19b25ffbc77de6076bcdde5e7d3aff5dc0d41cb6761",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/short-binary-codes-v1.0.0/short-binary-codes-v1.0.0.zip"
+        }
+      },
+      "commit": "3f6b1fef0c61dcb946f52b30f83f9bcf97644594",
+      "id": 502519669,
+      "published": "2026-12-29T14:34:24Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/short-binary-codes-v1.0.0",
+      "tag": "short-binary-codes-v1.0.0",
+      "title": "Binary codes of lengths 31 and 32 v1.0.0"
+    },
+    "Z03": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "a388018282427e157de75f1a6c1b4abe1fca18c39c1c2f3e038ac1f5c817fde9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/fibonacci-shifts-v1.0.0/SHA256SUMS"
+        },
+        "fibonacci-shifts-v1.0.0.zip": {
+          "sha256": "a29755e00fea64099012afd9cc7146cd6635c19b729d1d56a40685ce4591822e",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/fibonacci-shifts-v1.0.0/fibonacci-shifts-v1.0.0.zip"
+        }
+      },
+      "commit": "18457710c3d816eea980468eaee05874131495d1",
+      "id": 502516498,
+      "published": "2026-12-29T14:32:20Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0",
+      "tag": "fibonacci-shifts-v1.0.0",
+      "title": "Fibonacci shifts and linear representations v1.0.0"
+    },
+    "Z04": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "8dae28ce34d47b8a3d8fc6550e7270b7621a8b15a4cc9d7cb981eed0b1aed955",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/dbonacci-shifts-v1.0.0/SHA256SUMS"
+        },
+        "dbonacci-shifts-v1.0.0.zip": {
+          "sha256": "45b2b49f577261d1b774c7d2e8f7990c02bdf10273eb7ec26d76601cfc796285",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/dbonacci-shifts-v1.0.0/dbonacci-shifts-v1.0.0.zip"
+        }
+      },
+      "commit": "a8ffea27ee48d30758e3bc326c5364d7a28a9afe",
+      "id": 502522069,
+      "published": "2026-12-29T14:36:09Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0",
+      "tag": "dbonacci-shifts-v1.0.0",
+      "title": "State counts for d-bonacci and Tribonacci shifts v1.0.0"
+    },
+    "Z05": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "d8d0724645716f3a89c57aa50da66b5868304df0f439e7501a0c58f0844cdba8",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/factor-comparisons-v1.0.0/SHA256SUMS"
+        },
+        "factor-comparisons-v1.0.0.zip": {
+          "sha256": "f30e8ba8b6b901c624b87a0e57bf801a91a3eecd8088d86a1b9a7e0bd63127b2",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/factor-comparisons-v1.0.0/factor-comparisons-v1.0.0.zip"
+        }
+      },
+      "commit": "0ff426471a3b53d3d51711ce8bd4a38f14ac179f",
+      "id": 502523214,
+      "published": "2026-12-29T14:36:59Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/factor-comparisons-v1.0.0",
+      "tag": "factor-comparisons-v1.0.0",
+      "title": "Factor comparisons and periodic layers v1.0.0"
+    },
+    "Z06": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "c03d21384dc7d143cc941d1af8f3ad207ae914282ebc5e912b51c3870f3bbbb9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/colour-switches-v1.0.0/SHA256SUMS"
+        },
+        "colour-switches-v1.0.0.zip": {
+          "sha256": "8b438df1fc31518ec9c2171f7ddceae297a7d2e9f1358b65f051563b8cb5b176",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/colour-switches-v1.0.0/colour-switches-v1.0.0.zip"
+        }
+      },
+      "commit": "7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b",
+      "id": 502524310,
+      "published": "2026-12-29T14:37:45Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/colour-switches-v1.0.0",
+      "tag": "colour-switches-v1.0.0",
+      "title": "Colour-preserving switches and interpolation v1.0.0"
+    },
+    "Z07": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "2a9604b0f8c49ae363a55147947e9242474cf89ade81f33d64fb6067235c3cef",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/prime-power-sums-v1.0.0/SHA256SUMS"
+        },
+        "prime-power-sums-v1.0.0.zip": {
+          "sha256": "38a5c6bf8938e496b44ac89da75107eb1ac1c9991b33d835cb73e26fab6e3573",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/prime-power-sums-v1.0.0/prime-power-sums-v1.0.0.zip"
+        }
+      },
+      "commit": "2b21be26795fec76961d9c2a6695cd943f63af80",
+      "id": 502525429,
+      "published": "2026-12-29T14:38:32Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/prime-power-sums-v1.0.0",
+      "tag": "prime-power-sums-v1.0.0",
+      "title": "Dyadic oscillation of a sum of prime powers v1.0.0"
+    },
+    "Z08": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "d621e4490f0138635e672362f2aa84f0a6d549180da77d0bec559cb3a24eb169",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/boolean-and-code-bounds-v1.0.0/SHA256SUMS"
+        },
+        "boolean-and-code-bounds-v1.0.0.zip": {
+          "sha256": "07bc12d6d1f04e830a6d1dfc5a87850ea05323d330dc07116991a45e5729289f",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/boolean-and-code-bounds-v1.0.0/boolean-and-code-bounds-v1.0.0.zip"
+        }
+      },
+      "commit": "e3b35f2316e7ea919aad54205e6bfb605fb8705d",
+      "id": 502520822,
+      "published": "2026-12-29T14:35:15Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/boolean-and-code-bounds-v1.0.0",
+      "tag": "boolean-and-code-bounds-v1.0.0",
+      "title": "Cubic Boolean functions and bounds for binary codes v1.0.0"
+    },
+    "Z09": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "c810318103cf37eec5a9bc4e6619a65675b56863b4fb36c74f635f43c150fd27",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/simplex-cosets-v1.0.0/SHA256SUMS"
+        },
+        "simplex-cosets-v1.0.0.zip": {
+          "sha256": "c93d39a8c22ae48eba435f048a9320a8bdd35fa4e7921224df6ded951dafb4b9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/simplex-cosets-v1.0.0/simplex-cosets-v1.0.0.zip"
+        }
+      },
+      "commit": "f75d763aa32b7e258293acdec8ade9ccba7551f0",
+      "id": 502526477,
+      "published": "2026-12-29T14:39:18Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/simplex-cosets-v1.0.0",
+      "tag": "simplex-cosets-v1.0.0",
+      "title": "Farthest cosets of punctured simplex codes v1.0.0"
+    }
+  },
+  "supplements": {
+    "M01": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "0e0ece18b1beeddfd0e6524370a251bdf290e6d7ef33a7c2a17c589d5a95cbe6",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/shift-methods-v1.0.0/SHA256SUMS"
+        },
+        "shift-methods-v1.0.0.zip": {
+          "sha256": "e5884f3586abab4cbb2681706b225e6fd06c2eca9bde440e18046ab8211e1a26",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/shift-methods-v1.0.0/shift-methods-v1.0.0.zip"
+        }
+      },
+      "commit": "6b8d11cba52e9a83849bdd54793ea51329e0618d",
+      "contents": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/CONTENTS.json",
+      "guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/README.md",
+      "id": 502589152,
+      "published": "2026-12-29T15:22:54Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/shift-methods-v1.0.0",
+      "sources": {
+        "S1": {
+          "count": 31,
+          "revision": "4178ef9eae0beb69f9e52476352e61e7fea92537",
+          "tree": "45004cf77cd59357e70412cc054e5fb551240b54",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4178ef9eae0beb69f9e52476352e61e7fea92537"
+        },
+        "S2": {
+          "count": 36,
+          "revision": "2e0c6a9a977f60bf8f5b7eaef31becd370f662d7",
+          "tree": "05863ca1f220c160738ace04e2a647839fa50cd9",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7"
+        }
+      },
+      "statement_guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/THEOREMS.md",
+      "tag": "shift-methods-v1.0.0",
+      "targets": 15,
+      "terms": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/6b8d11cba52e9a83849bdd54793ea51329e0618d/LICENSE",
+      "title": "Suffix tests, shift bounds and periodic subspaces v1.0.0"
+    },
+    "M02": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "b1a872e1c18ccb66f94b700dedebbdeac0b6acd12b35725ecb4461e47bdb2df4",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-methods-v1.0.0/SHA256SUMS"
+        },
+        "code-methods-v1.0.0.zip": {
+          "sha256": "25f376732d871b8bb5e669323a81737950d7ad8b091938468cee5b94114f304a",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-methods-v1.0.0/code-methods-v1.0.0.zip"
+        }
+      },
+      "commit": "c505b5f315522b38205e4b6f85925a1fb4f08ee2",
+      "contents": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/CONTENTS.json",
+      "guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/README.md",
+      "id": 502590252,
+      "published": "2026-12-29T15:23:38Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-methods-v1.0.0",
+      "sources": {
+        "S12": {
+          "count": 18,
+          "revision": "65cef70985da4de3a410b1ee483a101c30137399",
+          "tree": "01e1183770a9b59b08c78e3d11ca55d896836776",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/65cef70985da4de3a410b1ee483a101c30137399"
+        },
+        "S15": {
+          "count": 14,
+          "revision": "1413dd346d0a31f045bc0fcfebb2364e8a7bd49c",
+          "tree": "fca7b14efdc996bc38a2260a88a8415b1d96db25",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c"
+        }
+      },
+      "statement_guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/THEOREMS.md",
+      "tag": "code-methods-v1.0.0",
+      "targets": 5,
+      "terms": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/c505b5f315522b38205e4b6f85925a1fb4f08ee2/LICENSE",
+      "title": "Column-pair bounds and a five-row classification table v1.0.0"
+    },
+    "U01": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "c468c60cd07c14027e10a9be7ae01729520e8aa757ded9f93700a91ac2305937",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-reproduction-v1.0.0/SHA256SUMS"
+        },
+        "code-reproduction-v1.0.0.zip": {
+          "sha256": "d0d132d8aa87e68d205cc665b15189f60f77128e46fcbc369796e2309634eaa4",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/code-reproduction-v1.0.0/code-reproduction-v1.0.0.zip"
+        }
+      },
+      "commit": "5a14e449a23869d6b8fa8d8a32fd396cc49d3541",
+      "contents": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/5a14e449a23869d6b8fa8d8a32fd396cc49d3541/CONTENTS.json",
+      "guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/5a14e449a23869d6b8fa8d8a32fd396cc49d3541/README.md",
+      "id": 502591276,
+      "published": "2026-12-29T15:25:00Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-reproduction-v1.0.0",
+      "sources": {
+        "S10": {
+          "count": 26,
+          "revision": "fa92670dc3da26343989ac849e58abba7549b277",
+          "tree": "101ef56897d80bb7516b4961b903bee9054df851",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/fa92670dc3da26343989ac849e58abba7549b277"
+        },
+        "S16": {
+          "count": 12,
+          "revision": "f68a6f39022d97ebd3c6829b0f690bc0deb13301",
+          "tree": "3b56e1fbbf125c6b2187102884e4b0c2514f332e",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/f68a6f39022d97ebd3c6829b0f690bc0deb13301"
+        },
+        "S4": {
+          "count": 6,
+          "revision": "a6faa040bafe3449c2c3379f06f38a6ca2739449",
+          "tree": "2f4f74a4a1a7dc634337ef1ea92bd467ef1422f2",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a6faa040bafe3449c2c3379f06f38a6ca2739449"
+        },
+        "S7": {
+          "count": 10,
+          "revision": "cfb0b359e07552d7af42d467e0f3e36a3bbf41d3",
+          "tree": "7a31676c8adbd4915660963c081820886008832e",
+          "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/cfb0b359e07552d7af42d467e0f3e36a3bbf41d3"
+        }
+      },
+      "statement_guide": null,
+      "tag": "code-reproduction-v1.0.0",
+      "targets": 0,
+      "terms": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/5a14e449a23869d6b8fa8d8a32fd396cc49d3541/LICENSES.md",
+      "title": "Finite checks for binary codes of lengths 31, 32, 42 and 48 v1.0.0"
+    },
+    "U02": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "d526034c99c1923845fc1cd5d0dbddb3cbf068d7959b429a2bc83b46635311d2",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/automata-reproduction-v1.0.0/SHA256SUMS"
+        },
+        "automata-reproduction-v1.0.0.zip": {
+          "sha256": "2b437f23a0649d841934e0d73b2f0ac202445562357df081322be5b02f4e202c",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/automata-reproduction-v1.0.0/automata-reproduction-v1.0.0.zip"
+        }
+      },
+      "commit": "d993c66d9dcf7de0562f568f0e8ee516819f5a71",
+      "contents": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/CONTENTS.json",
+      "guide": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/README.md",
+      "id": 502593271,
+      "published": "2026-12-29T15:25:43Z",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0",
+      "sources": {
+        "S11": {
+          "count": 5,
+          "revision": "1c81874731edf902a26eaaace619e2756c6a7608",
+          "tree": "ea304d014549c3b57d2f2665833c353f57b6077e",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1c81874731edf902a26eaaace619e2756c6a7608"
+        },
+        "S5": {
+          "count": 10,
+          "revision": "4c38100251c410d155a53e7af5a67d3931de867f",
+          "tree": "54555572ec6738acadd33d8d02621a51253abfb4",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4c38100251c410d155a53e7af5a67d3931de867f"
+        },
+        "S6": {
+          "count": 9,
+          "revision": "d5ca3c77aea67979d74338c3c1a10bc096ed5651",
+          "tree": "07991e3cd503e07887fd29ab110bca8d721377a2",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d5ca3c77aea67979d74338c3c1a10bc096ed5651"
+        },
+        "S8": {
+          "count": 13,
+          "revision": "57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b",
+          "tree": "dd559dd1775ee5b554c5b39eb1d98cd4af51ba23",
+          "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b"
+        }
+      },
+      "statement_guide": null,
+      "tag": "automata-reproduction-v1.0.0",
+      "targets": 0,
+      "terms": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/LICENSES.md",
+      "title": "Finite experiments and certificate generators for automatic sequences v1.0.0"
+    }
+  }
+}

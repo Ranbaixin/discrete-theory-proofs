@@ -2,10 +2,10 @@ cff-version: "1.2.0"
 message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
 title: "Discrete Theory · Index of Lean proof collections"
 type: "software"
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
 url: "https://github.com/Ranbaixin/discrete-theory-proofs"
 license: "MIT"
 authors: [{"alias": "Ran Baixin"}]
-abstract: "A versioned software index of Lean proof sources, comparison targets, upstream ports and reproduction materials for nine collections in discrete mathematics."
+abstract: "A versioned software index of Lean proof sources, comparison targets, upstream ports and reproduction materials for nine main collections and four companions in discrete mathematics."
 keywords: ["Lean 4", "discrete mathematics", "formal proofs"]
