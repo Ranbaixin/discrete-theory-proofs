@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Lean compilation and replay",
+    "Comparator",
+    "Lean default kernel",
+    "con-ron --verified",
+    "NanoDa",
+    "axiom audit",
+    "negative controls"
+  ],
+  "con_ron_declarations": 17299,
+  "negative_control_count": 12,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_inputs_sha256": "b0a98300a44779a67da221b9906ca70c6d8aa6f0700d0ad5bc05d6535a6bfc2a",
+  "roots": [
+    "ThreeWeight.maximum_arbitrary_columns",
+    "ThreeWeight.arbitrary_dimension_bound",
+    "ThreeWeight.maximum_arbitrary_three"
+  ],
+  "scope": "For binary linear codes of length 48 with nonzero weights in {20,24,28}, the largest dimension is eight. An example realizes all three weights. Zero and repeated columns are allowed. No symmetry is required.",
+  "scope_note": "Checks cover the proof inputs and listed declarations. Prior byte-identical proofs reuse existing evidence. No official registry outcome is implied."
+}

@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Binary codes of length 48 and their column geometry"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "P1 proves that the maximum dimension is eight when nonzero weights belong to {20, 24, 28}. It allows zero and repeated columns, imposes no symmetry, and supplies an example with all three weights. P2m changes the hypotheses to a doubly even binary code containing the all-one word with minimum distance at least 20. The maximum is then nine. The remaining projects study multiplicities, affine flats, flags and triple counts. Terms such as mass count coordinate positions with multiplicity."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]

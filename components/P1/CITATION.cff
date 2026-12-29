@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+message: Please cite this version using its title, author and version.
+title: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and
+  28
+abstract: For binary linear codes of length 48 with nonzero weights in {20,24,28},
+  the largest dimension is eight. An example realizes all three weights. Zero and
+  repeated columns are allowed. No symmetry is required.
+version: 5.2.0-rc.b0a98300a4
+authors:
+- family-names: Ranbaixin
+license: MIT
+keywords:
+- Lean 4
+- discrete mathematics
+- formal verification
+references:
+- type: software
+  title: Source development for A sharp dimension bound for binary codes of length
+    48 with weights 20, 24 and 28
+  url: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
+  authors:
+  - family-names: Ranbaixin

@@ -1,0 +1,26 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Ranbaixin"
+    }
+  ],
+  "description": "For binary linear codes of length 48 with nonzero weights in {20,24,28}, the largest dimension is eight. An example realizes all three weights. Zero and repeated columns are allowed. No symmetry is required.",
+  "keywords": [
+    "Lean 4",
+    "discrete mathematics",
+    "formal verification"
+  ],
+  "language": "eng",
+  "license": "mit",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ],
+  "title": "A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28",
+  "upload_type": "software",
+  "version": "5.2.0-rc.b0a98300a4"
+}

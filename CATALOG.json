@@ -1,0 +1,393 @@
+{
+  "components": {
+    "B11R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+        }
+      ],
+      "lean_pool_target_count": 2,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000151&version=1",
+      "revision": "6bf7ca0d2693bb620a53fc97b361f1eb0d81df24",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line",
+      "summary": "In a binary linear code of length 48 and dimension eight with all nonzero weights in {20,24,28}, at most four coordinate positions lie on one affine line in the dual. The count includes multiplicities, and four is attainable. The proof also excludes projective binary codes of length 43 and dimension seven with nonzero weights in the same set.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LineChallenge.lean#L32",
+          "declaration": "theorem noProjective43 (C : Submodule (ZMod 2) (Fin 43 → ZMod 2))\n    (dim : Module.finrank (ZMod 2) C = 7)\n    (nz : ∀ i : Fin 43, ∃ x : C, x.val i ≠ 0)\n    (sep : ∀ i j : Fin 43, i ≠ j → ∃ x : C, x.val i ≠ x.val j)\n    (w : ∀ x : C, x ≠ 0 → let k := (univ.filter (fun i => x.val i ≠ 0)).card; k = 20 ∨ k = 24 ∨ k = 28) : False",
+          "name": "noProjective43",
+          "solution": "Sharp43.lean#L24",
+          "solution_sha256": "9f165df61b89557453de9dbb4b12d6cfcc6553cd790441addaf6a78bf71aede2",
+          "statement_sha256": "d9d50aa896e7c9be3a36c0af806f656269f7245a2ff70c61cebe9a31b06b0480"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LineChallenge.lean#L38",
+          "declaration": "theorem lineMaximum :\n    IsGreatest {k : ℕ | ∃ C : Code, Module.finrank (ZMod 2) C = 8 ∧ AllowedWeights C ∧\n      ∃ (a b : Position) (S : Finset Position), S.card = k ∧\n        ∀ x : C, x.val b = x.val a →\n          ∀ j ∈ S, x.val j = x.val a} 4",
+          "name": "lineMaximum",
+          "solution": "LineSharp.lean#L9",
+          "solution_sha256": "e39d9201f5d7c518924c35e73380f83d75e946b2e48ccc51d946cf057d1bb262",
+          "statement_sha256": "e821275e3fb6be58d586fde6b476438b2bafc562aa36fc66aa9a5894ff63fc11"
+        }
+      ],
+      "title": "Four coordinate positions on an affine line in a binary code of length 48"
+    },
+    "B15": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+        }
+      ],
+      "lean_pool_target_count": 6,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000092&version=1",
+      "revision": "bf874f1c308772527960d20506abfce3b35f74b4",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/bf874f1c308772527960d20506abfce3b35f74b4/results/flat-extensions",
+      "summary": "In an eight-dimensional binary length 48 code with nonzero weights in {20,24,28}, a plane of column mass six lies in at most five or exactly seven three-flats of mass eight. All seven possible counts occur in full-support examples. Both counts five and seven occur in one full-support example. The proof counts fibres, permits repeated and zero columns, and establishes multiplicity and incidence theorems for the full-support length 42 quotient with 64 messages.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L42",
+          "declaration": "theorem gap (c : Fin 48 → W)\n    (hw : ∀ x : W, x ≠ 0 → wt (fun j => eval8 (c j)) x = 20 ∨\n      wt (fun j => eval8 (c j)) x = 24 ∨ wt (fun j => eval8 (c j)) x = 28)\n    (t : ℕ) (ht : HasPlane c t) : t ≤ 5 ∨ t = 7",
+          "name": "FlatPlane.gap",
+          "solution": "PlaneReduction.lean#L148",
+          "solution_sha256": "fd9acabf15e013e28d51f2dec7f3eef466e278c69f841d9451fece1baaa0151d",
+          "statement_sha256": "3778396df041d44d8249ad862c8c65dd4153199861a16c974f8fb22e5db1d612"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L47",
+          "declaration": "theorem both :\n    ∃ c : Fin 48 → W, (∀ j, c j ≠ 0) ∧\n      (∀ x : W, x ≠ 0 → wt (fun j => eval8 (c j)) x = 20 ∨\n        wt (fun j => eval8 (c j)) x = 24 ∨ wt (fun j => eval8 (c j)) x = 28) ∧\n      HasPlane c 7 ∧ HasPlane c 5",
+          "name": "FlatPlane.both",
+          "solution": "PlaneSharp.lean#L142",
+          "solution_sha256": "757d1838595642260988af60fd954ed1c6aa4aa484de6b6a79fdc29fee9013a7",
+          "statement_sha256": "47160aa3dd0462ba894cc9afeb5d1c3defe73426c0cc4d06bcb87451f5f6d00a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L85",
+          "declaration": "theorem doubles [Fintype (V →ₗ[ZMod 2] ZMod 2)] :\n    (∀ a, FlatMoments.multiplicity i a ≤ 2) ∧\n    (univ.filter fun a => FlatMoments.multiplicity i a = 2).card = count i 28 ∧\n    (count i 28 ≤ 5 ∨ count i 28 = 7)",
+          "name": "FlatGap.doubles",
+          "solution": "FlatGap.lean#L42",
+          "solution_sha256": "e31f9fd00c76462e26f044915d23c37f1f41caf8572d9fc708fa0de9ed89be37",
+          "statement_sha256": "8d2b438454ec1b6b27ed97ba7cfb078cbacdac4652f9f0635c3a17f7efd66089"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L90",
+          "declaration": "theorem fano (t : count i 28 = 7) :\n    ∃ W : Submodule (ZMod 2) V, Module.finrank (ZMod 2) W = 3 ∧\n      ∀ x, weight i x = 24 ↔ x ∈ W ∧ x ≠ 0",
+          "name": "FlatGap.fano",
+          "solution": "PlaneSeven.lean#L73",
+          "solution_sha256": "37599b8b0587731a5a223b9989574065d525584d25ab38dc3f3400947d13b8fc",
+          "statement_sha256": "7258ce56ff12b81301603c86648219f386bf62e631075a5d0732eb0bf8bef8bb"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L94",
+          "declaration": "theorem all_matched (t : count i 28 = 7) (a : V →ₗ[ZMod 2] ZMod 2)\n    (ha : FlatMoments.multiplicity i a = 2) :\n    partialCount i a 24 = 3 ∧ partialCount i a 28 = 1",
+          "name": "FlatGap.all_matched",
+          "solution": "PlaneSeven.lean#L86",
+          "solution_sha256": "37599b8b0587731a5a223b9989574065d525584d25ab38dc3f3400947d13b8fc",
+          "statement_sha256": "4d8ab93ea7f059697652a51c143e0fff244bf732679e28eb357fab5ad3b87099"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExtensionChallenge.lean#L53",
+          "declaration": "theorem spectrum (t : ℕ) :\n    (∃ c : Fin 48 → W, (∀ j, c j ≠ 0) ∧\n      (∀ x : W, x ≠ 0 → wt (fun j => eval8 (c j)) x = 20 ∨\n        wt (fun j => eval8 (c j)) x = 24 ∨ wt (fun j => eval8 (c j)) x = 28) ∧\n      HasPlane c t) ↔ t ≤ 5 ∨ t = 7",
+          "name": "FlatPlane.spectrum",
+          "solution": "PlaneSpectrum.lean#L264",
+          "solution_sha256": "856ff0ab86380eeeebb46abfec82079bba46e689ddd962df6b0c43a1de249ead",
+          "statement_sha256": "5dabd13d088c5208b71cfd86610e7bf8eed5ce5f55d503e4c8cde095838b1d3b"
+        }
+      ],
+      "title": "The extension spectrum of six-position planes in binary codes of length 48"
+    },
+    "B2": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5b0a63d6466fb7945584dff299e205c129858db7",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1528"
+        },
+        {
+          "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000131&version=1",
+      "revision": "3934af210549baf2634fa865643a2f10c584e88f",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4",
+      "summary": "For binary linear codes of length 48 and dimension eight with nonzero weights in {20,24,28}, at most four unordered pairs of positions induce identical functionals and at least 67 words have weight 24. A single full-support code attains both bounds.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExactChallenge.lean#L33",
+          "declaration": "theorem collisionExtrema :\n    (∀ (C : Code) [Fintype C] (_d : Module.finrank (ZMod 2) C = 8)\n      (_w : ∀ x : C, x ≠ 0 → weight x.val = 20 ∨ weight x.val = 24 ∨ weight x.val = 28),\n      (∑ i : Fin 48, ∑ j : Fin 48, if i < j ∧ (∀ x : C, x.val i = x.val j)\n        then (1:ℤ) else 0) ≤ 4 ∧ 67 ≤ (univ.filter fun x : C => weight x.val = 24).card) ∧\n    ∃ C : Code, Module.finrank (ZMod 2) C = 8 ∧ FullSupport C ∧\n      (∀ x : C, x ≠ 0 → weight x.val = 20 ∨ weight x.val = 24 ∨ weight x.val = 28) ∧\n      (∑ i : Fin 48, ∑ j : Fin 48, if i < j ∧ (∀ x : C, x.val i = x.val j)\n        then (1:ℤ) else 0) = 4 ∧\n      ∀ [Fintype C], (univ.filter fun x : C => weight x.val = 24).card = 67",
+          "name": "collisionExtrema",
+          "solution": "ExactSolution.lean#L8",
+          "solution_sha256": "dcc52733d57fa6a5d32e5756ba42ed4c5874024bc131fa981809fb4a0d68e102",
+          "statement_sha256": "96c30c432cd99ad2cd93c655f042c5911cc718b36820a73e1168db3a4248d283"
+        }
+      ],
+      "title": "Sharp column collision and central weight bounds at length 48"
+    },
+    "B3": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5b0a63d6466fb7945584dff299e205c129858db7",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1528"
+        },
+        {
+          "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000028&version=1",
+      "revision": "bebc54f8fbc8b26e5ab3e537dbdce712a244a63e",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six",
+      "summary": "For binary linear codes of length 48 and dimension eight with nonzero weights in {20,24,28}, at most six coordinate positions map into one affine plane in the dual. Positions are counted with multiplicity. An explicit code and plane attain six.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PlaneChallenge.lean#L32",
+          "declaration": "theorem planeMaximum :\n    IsGreatest {k : ℕ | ∃ C : Code, Module.finrank (ZMod 2) C = 8 ∧ AllowedWeights C ∧\n      ∃ (a b d : Position) (S : Finset Position), S.card = k ∧\n        ∀ x : C, x.val b = x.val a → x.val d = x.val a →\n          ∀ j ∈ S, x.val j = x.val a} 6",
+          "name": "planeMaximum",
+          "solution": "PlaneSolution.lean#L9",
+          "solution_sha256": "a93f643d03816bca6bbbcc740825670ff49c4d2e05ba5b45589bab14fd3b91e6",
+          "statement_sha256": "0db47639efd51924ba21223ce18035a3b93adf33055601e3c971a669ef32b229"
+        }
+      ],
+      "title": "Six coordinate positions on an affine plane in the dual of a binary code"
+    },
+    "B9S": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": null,
+      "revision": "a9e42d8936228455bd95b872dfe47c54418d71a0",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count",
+      "summary": "Let C be an eight-dimensional binary linear code of length 48. Every nonzero word has weight in {20, 24, 28}. Label each coordinate position i by evaluation g_i on C. For any u in the linear dual C*, including zero, let m count positions labelled u and let p count pairs i < j with g_i = g_j. Count triples of positions satisfying g_i + g_j + g_k = u in C*. There are 420 + 64m ordered triples, allowing repeated positions. If T_u counts those with i < j < k and none of the three labels equal to u, then 6 T_u = 420 - 80m - 6mp + 2m^3. Both counts retain coordinate multiplicities. OpenAI Codex assisted with the mathematical derivation, Lean proofs, verification and editing. DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro supported earlier exploration and checks across the wider project. Model output is not a proof premise.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "TranslateChallenge.lean#L39",
+          "declaration": "theorem totals (C : Code) (u : C →+ ZMod 2) (d : Module.finrank (ZMod 2) C = 8)\n    (hw : AllowedWeights C) :\n    let m := ∑ i, if label C i = u then (1:ℤ) else 0\n    let p := ∑ i, ∑ j, if i < j ∧ label C i + label C j = 0 then (1:ℤ) else 0\n    let hit := fun i j k => if label C i + label C j + label C k = u then (1:ℤ) else 0\n    (∑ i, ∑ j, ∑ k, hit i j k) = 420+64*m ∧\n    6*(∑ i, ∑ j, ∑ k, if i<j ∧ j<k ∧ label C i ≠ u ∧ label C j ≠ u ∧ label C k ≠ u\n       then hit i j k else 0) = 420-80*m-6*m*p+2*m^3",
+          "name": "Triple48.totals",
+          "solution": "TranslateSolution.lean#L14",
+          "solution_sha256": "f6e106fca2ff8ba842ba21f1804c3e23267b833dba66ddb80cb3ca05623b3975",
+          "statement_sha256": "0c169f920ab6660e3abe4fdaaad73c5c80af7d55fdf97e955909c27d1e8c0894"
+        }
+      ],
+      "title": "Translated column triples in binary codes of length 48 and dimension eight"
+    },
+    "C2-L": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000149&version=1",
+      "revision": "5a26bf18f66075e6efeeed538b67d2afe33152e6",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy",
+      "summary": "For a fixed binary code C of length 48 and dimension 8, and its all-one extension D, the generalized Hamming weights are 20, 30, 35, 38, 40, 42, 46, 48 and 20, 30, 35, 38, 40, 42, 44, 46, 48 respectively. Nested minimizing flags can be chosen to agree through dimension six.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L79",
+          "declaration": "theorem two_flags :\n    finrank (ZMod 2) C = 8 ∧ FullSupport C ∧ AllowedWeights C ∧\n    finrank (ZMod 2) D = 9 ∧\n    ∃ F G : ℕ → Code, Optimal C 8 false F ∧ Optimal D 9 true G ∧\n      ∀ r ≤ 6, F r = G r",
+          "name": "Flag48.two_flags",
+          "solution": "Solution.lean#L18",
+          "solution_sha256": "69f5585783f048c3191c341ebd265721311e88eda1491dc1c31c09cc43557784",
+          "statement_sha256": "79c782d5a442296352cc2e8cd9aa92a5230536c4018571177c132eeac6846332"
+        }
+      ],
+      "title": "Compatible optimal flags of two binary codes at length 48"
+    },
+    "P1": {
+      "config": "comparator.json",
+      "files_changed_or_added": [
+        ".zenodo.json",
+        "CITATION.cff",
+        "README.md",
+        "SHA256SUMS",
+        "VALIDATION.json",
+        "reproduce.sh"
+      ],
+      "files_excluded": [
+        ".github/workflows/check.yml"
+      ],
+      "lean_pool": [
+        {
+          "merge": "f04f2c54e06d0fffa0ccaba0f12fc61ea9cb6864",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1531"
+        },
+        {
+          "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000080&version=1",
+      "revision": "07725e890628d3189b0e930a7cffec02674656d8",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8",
+      "summary": "For binary linear codes of length 48 with nonzero weights in {20,24,28}, the largest dimension is eight. An example realizes all three weights. Zero and repeated columns are allowed. No symmetry is required.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CompleteChallenge.lean#L36",
+          "declaration": "theorem maximum_arbitrary_columns :\n    IsGreatest {k : ℕ | ∃ C : Code, AllowedWeights C ∧ Module.finrank (ZMod 2) C = k} 8",
+          "name": "ThreeWeight.maximum_arbitrary_columns",
+          "solution": "Arbitrary.lean#L89",
+          "solution_sha256": "7c6a877db0d12c5c8a40623f425d08cfa59138dc4cf2cf6841062212c49e1505",
+          "statement_sha256": "c0f42750eeb96a188584598c4a64ca6a868dbce13a499391ae606097966c8532"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CompleteChallenge.lean#L40",
+          "declaration": "theorem arbitrary_dimension_bound (C : Code) (hw : AllowedWeights C) :\n    Module.finrank (ZMod 2) C ≤ 8",
+          "name": "ThreeWeight.arbitrary_dimension_bound",
+          "solution": "Arbitrary.lean#L82",
+          "solution_sha256": "7c6a877db0d12c5c8a40623f425d08cfa59138dc4cf2cf6841062212c49e1505",
+          "statement_sha256": "c0278ababcb561d5c713319fff6f58d1611c0aa86b7b65a22ddf246132a9ef7c"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CompleteChallenge.lean#L43",
+          "declaration": "theorem maximum_arbitrary_three :\n    IsGreatest {k : ℕ | ∃ C : Code, AllowedWeights C ∧ RealizesThree C ∧\n      Module.finrank (ZMod 2) C = k} 8",
+          "name": "ThreeWeight.maximum_arbitrary_three",
+          "solution": "Arbitrary.lean#L97",
+          "solution_sha256": "7c6a877db0d12c5c8a40623f425d08cfa59138dc4cf2cf6841062212c49e1505",
+          "statement_sha256": "7e11430ce68d09bcb057e2a2033929023af222d0c05b2ae01684d3987d1e1a01"
+        }
+      ],
+      "title": "A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28"
+    },
+    "P2m": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000026&version=1",
+      "revision": "1564bbd9686c0a7440ae3596ec4eedbd840dfe96",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/1564bbd9686c0a7440ae3596ec4eedbd840dfe96/results/selfsharp48",
+      "summary": "Among binary linear codes of length 48 containing the all-one word, with every weight divisible by four and minimum distance at least 20, the largest dimension is nine.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L33",
+          "declaration": "theorem maximum_self_complementary_arbitrary :\n    IsGreatest {k : ℕ | ∃ C : Code, (1 : Word) ∈ C ∧\n      (∀ x ∈ C, x ≠ 0 → 20 ≤ weight x ∧ 4 ∣ weight x) ∧\n      Module.finrank (ZMod 2) C = k} 9",
+          "name": "ThreeWeight.maximum_self_complementary_arbitrary",
+          "solution": "SelfSharp.lean#L22",
+          "solution_sha256": "6c06d26c19032590a5190020d4c81bb8fc5c8e79f91095dc783f8b47df00cec2",
+          "statement_sha256": "b375be83d81c22855ea8de1b0818597f6dd0cba91b1ec0cde2e56ed8934aca10"
+        }
+      ],
+      "title": "A sharp bound for doubly even self-complementary binary codes of length 48"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z01",
+  "tag": "binary-codes-48-v1.0.0",
+  "target_count": 16,
+  "title": "Binary codes of length 48 and their column geometry",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}
