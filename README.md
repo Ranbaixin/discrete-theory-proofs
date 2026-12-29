@@ -1,23 +1,41 @@
-# Discrete Theory · Lean proofs
+# Suffix tests, shift bounds and periodic subspaces
 
-This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each project has a fixed source commit, a comparison specification and its own build instructions.
+These four Lean projects separate three counting conventions. They treat legal suffixes for positive canonical inputs, bounds on shifts from a fixed state budget when all inputs are specified, and the extra undefined residual under right-extension closure. A separate linear algebra argument treats periodic subspaces.
 
-## Browse the collections
+## How to choose a project
 
-The links below lead to the original source projects. Samples illustrate the scope of each collection.
+For a partial machine on positive canonical inputs, the first digit is one. The [guarded tests](components/S1/guarded-layers/README.md) compare suffixes that remain legal across phases. Padding a suffix in a proof does not require the machine to work on padded positions. Stronger numerical estimates appear in the [d-bonacci collection](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0).
 
-|Collection|Example at its fixed revision|
-|---|---|
-|Fibonacci shifts and linear representations|[F1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd)|
-|Binary codes of length 48 and their column geometry|[P1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8)|
-|Binary codes of lengths 31 and 32|[B18](https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32)|
-|Cubic Boolean functions and bounds for binary codes|[B1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48)|
-|State counts for d-bonacci and Tribonacci shifts|[T2](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci)|
-|Factor comparisons and periodic layers|[T7R](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor)|
-|Colour-preserving switches and interpolation|[B13](https://github.com/Ranbaixin/three-weight-code-involutions/tree/13e2b7fdbfef9f06c5801627ee7016cc14a3825e/results/switch-motion)|
-|Dyadic oscillation of a sum of prime powers|[N1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation)|
-|Farthest cosets of punctured simplex codes|[B25](https://github.com/Ranbaixin/three-weight-code-involutions/tree/545de9f6c39a363af142080f3f0cd23e7b8b3e45/results/simplex-cosets)|
+For [all-input shift bounds](components/S2/shift-bounds/README.md), the initial state counts, padded words are tested and illegal inputs must have undefined output. The argument inverts a lower bound on the number of explicit states to constrain a shift. The thresholds in the arithmetic calculation do not imply that a machine attains the bound.
 
-## Credit and scope
+For [residuals](components/S2/residuals/README.md), count functions on suffixes. If some input has undefined output and every extension of any such input has undefined output, there is exactly one residual that is undefined on the empty suffix. With finite residual sets, the total count exceeds the live count by one. This argument does not force an extra explicit state in a partial machine.
 
-Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [MIT license](LICENSE). The collection records source versions and formal checks. No claim of priority or journal peer review is made.
+The [periodic subspace lemma](components/S1/cycle-flag/README.md) has its own hypotheses. The repetition of powers holds on the whole rational vector space. The result does not assume that the filtration terms are nested or assert a new theorem about substitutions.
+
+## Source revisions
+
+- [S1](components/S1/README.md) · [`4178ef9eae0beb69f9e52476352e61e7fea92537`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4178ef9eae0beb69f9e52476352e61e7fea92537)
+- [S2](components/S2/README.md) · [`2e0c6a9a977f60bf8f5b7eaef31becd370f662d7`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7)
+
+## Replaying the proofs
+
+Use a separate working directory for each Lake project. Several projects reuse module names. In a fresh copy run `python3 -IB check.py` from the top level, then follow the README in the chosen directory. Inside that directory, use Lean 4.35.0 and the pinned Mathlib dependencies. The check script prints the build command for each project. See [the declarations](THEOREMS.md) for source locations and recorded axiom sets.
+
+|Project and instructions|Solution|Targets|Replayed modules|Negative checks|
+|---|---|---:|---:|---:|
+|[components/S1/guarded-layers](components/S1/guarded-layers/README.md)|`PointSolution`|4|8|1|
+|[components/S1/cycle-flag](components/S1/cycle-flag/README.md)|`CycleFlag`|1|2|1|
+|[components/S2/residuals](components/S2/residuals/README.md)|`Solution`|1|2|5|
+|[components/S2/shift-bounds](components/S2/shift-bounds/README.md)|`Solution`|9|14|16|
+
+The table summarizes the existing checks on these proof sources. They include kernel replay, axiom inspection and comparison with Lean, con-ron in verified mode and NanoDa. Counts of targets include arithmetic and intermediate results. The challenge files contain intentional holes. The solution imports exclude them.
+
+For an independent comparison, read the target names and module pair in each `comparator.json`. A normal Lake build or an inventory check does not run the three checkers. The component READMEs describe which steps their commands cover. For the other steps the checkers must be installed and invoked separately. For a comparison setup that requires external commands, specify `con-ron --verified --jobs=1` and `nanoda_bin`. Inspect the configuration first. Some projects supply those commands through a separate verification driver.
+
+S1 retains comparison logs and export checksums. The raw exports were not retained. The S2 replay counts include the solution wrappers, checked separately from the export comparison.
+
+## Citation and credits
+
+Use the release tag in [CITATION.cff](CITATION.cff) and cite the individual sources relevant to your work. [CONTENTS.json](CONTENTS.json) identifies the original commits. [CREDITS.md](CREDITS.md) records provenance and AI assistance.
+
+The software in this collection is distributed under the terms in [LICENSE](LICENSE).

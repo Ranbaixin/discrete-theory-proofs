@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Suffix tests, shift bounds and periodic subspaces"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/shift-methods-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "These four Lean projects separate three counting conventions. They treat legal suffixes for positive canonical inputs, bounds on shifts from a fixed state budget when all inputs are specified, and the extra undefined residual under right-extension closure. A separate linear algebra argument treats periodic subspaces."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]

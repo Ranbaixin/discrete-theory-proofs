@@ -1,0 +1,228 @@
+{
+  "edition": "M01",
+  "origins": {
+    "S1": {
+      "count": 31,
+      "revision": "4178ef9eae0beb69f9e52476352e61e7fea92537",
+      "tree": "45004cf77cd59357e70412cc054e5fb551240b54",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4178ef9eae0beb69f9e52476352e61e7fea92537"
+    },
+    "S2": {
+      "count": 36,
+      "revision": "2e0c6a9a977f60bf8f5b7eaef31becd370f662d7",
+      "tree": "05863ca1f220c160738ace04e2a647839fa50cd9",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7"
+    }
+  },
+  "projects": [
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "Multinacci.CanonicalPoint.cut_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/PointChallenge.lean#L63",
+          "signature": "theorem cut_bound (d k : ℕ) (hd : 2 ≤ d) (n : ℕ) (m : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe m (true :: v) = shiftedBy d (cut d k) (true :: v)) :\n    1 + (d-1)*k ≤ n",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/Endpoint.lean#L67"
+        },
+        "Multinacci.CanonicalPoint.positive_endpoint": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/PointChallenge.lean#L73",
+          "signature": "theorem positive_endpoint (d s k : ℕ) (hd : 2 ≤ d) (hs : cut d k ≤ s)\n    (n : ℕ) (m : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe m (true :: v) = shiftedBy d s (true :: v)) :\n    d + (d-1)*(k+1) ≤ d*n",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/Endpoint.lean#L147"
+        },
+        "Multinacci.CanonicalPoint.zero_positions": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/PointChallenge.lean#L55",
+          "signature": "theorem zero_positions (d s j : ℕ) (hd : 2 ≤ d)\n    (lo : cut d j < s) (hi : s ≤ cut d (j+1))\n    (n : ℕ) (m : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe m (true :: v) = shiftedBy d s (true :: v)) :\n    ∃ u : List Bool, u.length = j ∧ legal d 0 u = true ∧\n      value d u + s = cut d (j+1) ∧ 1 + (d-1)*(u.count false + 1) ≤ n",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/Endpoint.lean#L56"
+        },
+        "Multinacci.CanonicalPoint.zero_shift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/PointChallenge.lean#L68",
+          "signature": "theorem zero_shift (d : ℕ) (hd : 2 ≤ d) (n : ℕ) (m : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe m (true :: v) = shiftedBy d 0 (true :: v)) :\n    d ≤ n",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/guarded-layers/Endpoint.lean#L88"
+        }
+      },
+      "directory": "components/S1/guarded-layers",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 1,
+      "replay_modules": 8,
+      "solution_module": "PointSolution"
+    },
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "NP13.cycle_flag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/cycle-flag/FlagChallenge.lean#L11",
+          "signature": "theorem cycle_flag (T : V →ₗ[ℚ] V) (U F : ℕ → Submodule ℚ V)\n    {D a b r : ℕ} (hD : 0 < D) (per : ∀ j, U (j+D) = U j)\n    (base : F 0 ≤ ⨅ j, U j) (top : (⨆ j, U j) ≤ F r)\n    (shift : ∀ j x, x ∈ U j → T x ∈ U (j+1))\n    (stable : ∀ i x, x ∈ F i → T x ∈ F i)\n    (drop : ∀ i, i < r → ∀ x, x ∈ F (i+1) → T (T x) - T x ∈ F i)\n    (hb : 0 < b) (cycle : ∀ x, T^[a+b] x = T^[a] x) (x : V) (hx : x ∈ ⨆ j, U j) :\n    T^[a] x ∈ ⨅ j, U j",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4178ef9eae0beb69f9e52476352e61e7fea92537/cycle-flag/CycleFlag.lean#L10"
+        }
+      },
+      "directory": "components/S1/cycle-flag",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 1,
+      "replay_modules": 2,
+      "solution_module": "CycleFlag"
+    },
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "PartialObservation.one_sink": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/residuals/Challenge.lean#L15",
+          "signature": "theorem one_sink (closed : ∀ u v, f u = none → f (u ++ v) = none)\n    (miss : ∃ u, f u = none) [Fintype (Total f)] [Fintype (Live f)] :\n    Fintype.card (Total f) = Fintype.card (Live f) + 1",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/residuals/DeadResidual.lean#L15"
+        }
+      },
+      "directory": "components/S2/residuals",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 5,
+      "replay_modules": 2,
+      "solution_module": "Solution"
+    },
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "Multinacci.cap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L26",
+          "signature": "theorem cap (d s n : ℕ) (hd : 2 ≤ d) (m : Machine n)\n    (ok : ∀ w, observe m w = shiftedBy d s w) :\n    s ≤ cut d ((n-d)/(d-1)) ∧ s < 2^((n-d)/(d-1))",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/MultinacciCap.lean#L5"
+        },
+        "Multinacci.step": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L24",
+          "signature": "theorem step (n d q : ℕ) (h : n - d < q) : n < d + q",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/MultinacciCap.lean#L3"
+        },
+        "OffsetGeneral.cap": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L36",
+          "signature": "theorem cap (a b c : ℕ) (ha : 0 < a) :\n    (∀ n : ℕ, n < a * ((n - b) / a) + c) ↔ b + a ≤ c",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/OffsetGeneral.lean#L6"
+        },
+        "OffsetGeneral.step": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L33",
+          "signature": "theorem step (a b c : ℕ) (ha : 0 < a) (h : b + (a - 1) < c) :\n    b + a ≤ c",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/OffsetGeneral.lean#L3"
+        },
+        "Tribonacci.Growth.cap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L18",
+          "signature": "theorem cap (s n : ℕ) (m : Machine n) (ok : ∀ w, observe m w = shiftedBy s w) :\n    s ≤ cut ((n-3)/2) ∧ s < 2^((n-3)/2)",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/TribonacciCap.lean#L5"
+        },
+        "Tribonacci.Growth.step": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L16",
+          "signature": "theorem step (n : ℕ) : n < 2 * ((n - 3) / 2) + 5",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/TribonacciCap.lean#L3"
+        },
+        "ceilOffset": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/OffsetGoal.lean#L4",
+          "signature": "theorem ceilOffset (b c : Nat) : (∀ n : Nat, n < 2 * ((n - b) / 2) + c) ↔ b + 2 ≤ c",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Offset.lean#L1"
+        },
+        "sharpSubtraction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L41",
+          "signature": "theorem sharpSubtraction (d b : ℕ) (hd : 2 ≤ d) :\n    (∀ n : ℕ, n < (d-1) * ((n-b)/(d-1)) + (d+(d-1))) ↔ b ≤ d",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Bridge.lean#L8"
+        },
+        "triThreshold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Challenge.lean#L44",
+          "signature": "theorem triThreshold (b : Nat) :\n    (∀ n : Nat, n < 2 * ((n - b) / 2) + 5) ↔ b ≤ 3",
+          "solution": "https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/2e0c6a9a977f60bf8f5b7eaef31becd370f662d7/shift-bounds/Bridge.lean#L13"
+        }
+      },
+      "directory": "components/S2/shift-bounds",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 16,
+      "replay_modules": 14,
+      "solution_module": "Solution"
+    }
+  ],
+  "tag": "shift-methods-v1.0.0",
+  "target_count": 15,
+  "title": "Suffix tests, shift bounds and periodic subspaces",
+  "version": "1.0.0"
+}
