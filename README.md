@@ -6,7 +6,7 @@ This collection brings together verified Lean developments on finite codes, Bool
 
 ## Scope of this edition
 
-The nine main proof releases contain 54 components and 312 comparison targets. The index includes 36 public Palomar entries. For [299 targets](TARGETS.md#reading-the-lean-pool-column), it also links directly to Lean Pool statements and answers at specific merge commits. Links describe this edition. See the linked repositories for later changes.
+The nine main proof releases contain 54 components and 312 comparison targets. The index includes 36 public Palomar entries. For [301 targets](TARGETS.md#reading-the-lean-pool-column), it also links directly to Lean Pool statements and answers at specific merge commits. Links describe this edition. See the linked repositories for later changes.
 
 For example, select [Fibonacci shifts](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0) for the distinction between legal shift words and zero extension. For the maximum dimension of a length-48 binary code with nonzero weights in {20, 24, 28}, select [binary codes of length 48](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0). Both releases include the exact statements and proof sources.
 

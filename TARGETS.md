@@ -14,7 +14,7 @@ The two finite calculation packages are listed in the [citation guide](CITING.md
 
 ## Reading the Lean Pool column
 
-The [merge table](lean-pool.tsv) maps 299 of the 312 main entries to specific
+The [merge table](lean-pool.tsv) maps 301 of the 312 main entries to specific
 lines in [Lean Pool](https://github.com/LeanPool/lean-pool). **Task** opens the
 comparison statement, which has a placeholder by design. **Answer** opens its
 proved counterpart. Each pair belongs to a single merged snapshot. The table gives
@@ -22,6 +22,12 @@ the comparison name and the proof reference used in that snapshot. Use the proje
 and comparison name together. Short names can repeat across projects. Imports,
 namespaces and formulations can differ from the released source. The links support
 navigation. They do not certify formal equivalence across libraries.
+
+In B25, [#1719](https://github.com/LeanPool/lean-pool/pull/1719) ports an [earlier development](https://github.com/Ranbaixin/three-weight-code-involutions/tree/70fca29421f52ee555c1182f27f834a3fc81eaaf).
+The release uses Lean 4.35.0 and the Lean Pool port uses Lean 4.36.0.
+Both give the same two results and enumerate the dual using the same
+definition of `allForms` in different namespaces. Use **Proof** to cite
+the released source and **Answer** to cite the upstream version.
 
 If several merged contributions carry an entry, the table selects one of them.
 See the [component index](INDEX.md) for other recorded merges. A dash means no
@@ -753,8 +759,8 @@ BibTeX key `dt-simplex-cosets-v1.0.0`
 
 |Lean declaration|Specification|Proof|Lean Pool at merge|
 |---|---|---|---|
-|`PuncturedSimplex.check_spectrum`|[Statement](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Challenge.lean#L70)|[Proof](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Solution.lean#L79)|—|
-|`PuncturedSimplex.exact_counts`|[Statement](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Challenge.lean#L35)|[Proof](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Solution.lean#L37)|—|
+|`PuncturedSimplex.check_spectrum`|[Statement](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Challenge.lean#L70)|[Proof](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Solution.lean#L79)|[Task](https://github.com/LeanPool/lean-pool/blob/15d6890b16f2c6429f9c08bb1e0d1d7bf8d2dc8d/LeanPool/PuncturedSimplex/Challenge.lean#L49) · [Answer](https://github.com/LeanPool/lean-pool/blob/15d6890b16f2c6429f9c08bb1e0d1d7bf8d2dc8d/LeanPool/PuncturedSimplex/Submission.lean#L49)|
+|`PuncturedSimplex.exact_counts`|[Statement](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Challenge.lean#L35)|[Proof](https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Solution.lean#L37)|[Task](https://github.com/LeanPool/lean-pool/blob/15d6890b16f2c6429f9c08bb1e0d1d7bf8d2dc8d/LeanPool/PuncturedSimplex/Challenge.lean#L24) · [Answer](https://github.com/LeanPool/lean-pool/blob/15d6890b16f2c6429f9c08bb1e0d1d7bf8d2dc8d/LeanPool/PuncturedSimplex/Submission.lean#L24)|
 
 ## [Suffix tests, shift bounds and periodic subspaces](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/shift-methods-v1.0.0)
 

@@ -1495,8 +1495,14 @@
       "commit": "f75d763aa32b7e258293acdec8ade9ccba7551f0",
       "components": {
         "B25": {
-          "direct": 0,
-          "ports": [],
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "15d6890b16f2c6429f9c08bb1e0d1d7bf8d2dc8d",
+              "port_source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/70fca29421f52ee555c1182f27f834a3fc81eaaf",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1719"
+            }
+          ],
           "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/README.md",
           "registry": null,
           "revision": "545de9f6c39a363af142080f3f0cd23e7b8b3e45",
