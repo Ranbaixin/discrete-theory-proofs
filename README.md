@@ -2,7 +2,7 @@
 
 This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each Lean project has a fixed source commit, a comparison specification and its own build instructions.
 
-[Find a theorem](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
+[Find a theorem](TARGETS.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
 ## Scope of this edition
 

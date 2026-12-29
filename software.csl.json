@@ -1,0 +1,288 @@
+[
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-fibonacci-shifts-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag fibonacci-shifts-v1.0.0.",
+    "title": "Fibonacci shifts and linear representations",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-binary-codes-48-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag binary-codes-48-v1.0.0.",
+    "title": "Binary codes of length 48 and their column geometry",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/short-binary-codes-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-short-binary-codes-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag short-binary-codes-v1.0.0.",
+    "title": "Binary codes of lengths 31 and 32",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/boolean-and-code-bounds-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-boolean-and-code-bounds-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag boolean-and-code-bounds-v1.0.0.",
+    "title": "Cubic Boolean functions and bounds for binary codes",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-dbonacci-shifts-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag dbonacci-shifts-v1.0.0.",
+    "title": "State counts for d-bonacci and Tribonacci shifts",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/factor-comparisons-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-factor-comparisons-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag factor-comparisons-v1.0.0.",
+    "title": "Factor comparisons and periodic layers",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/colour-switches-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-colour-switches-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag colour-switches-v1.0.0.",
+    "title": "Colour-preserving switches and interpolation",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/prime-power-sums-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-prime-power-sums-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag prime-power-sums-v1.0.0.",
+    "title": "Dyadic oscillation of a sum of prime powers",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/simplex-cosets-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-simplex-cosets-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag simplex-cosets-v1.0.0.",
+    "title": "Farthest cosets of punctured simplex codes",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/shift-methods-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-shift-methods-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag shift-methods-v1.0.0.",
+    "title": "Suffix tests, shift bounds and periodic subspaces",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-methods-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-code-methods-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag code-methods-v1.0.0.",
+    "title": "Column-pair bounds and a five-row classification table",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-reproduction-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-code-reproduction-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag code-reproduction-v1.0.0.",
+    "title": "Finite checks for binary codes of lengths 31, 32, 42 and 48",
+    "type": "software",
+    "version": "1.0.0"
+  },
+  {
+    "URL": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0",
+    "author": [
+      {
+        "literal": "Ran Baixin"
+      }
+    ],
+    "id": "dt-automata-reproduction-v1.0.0",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "note": "Distribution credit for curation and maintenance. GitHub tag automata-reproduction-v1.0.0.",
+    "title": "Finite experiments and certificate generators for automatic sequences",
+    "type": "software",
+    "version": "1.0.0"
+  }
+]
