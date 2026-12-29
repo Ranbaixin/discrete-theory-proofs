@@ -1,0 +1,1000 @@
+{
+  "components": {
+    "T10R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000150&version=1",
+      "revision": "96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1/results/power-marker",
+      "summary": "In any integer base k >= 2, mark the multiples of k^s, where s >= 0. The minimal generator has s+1 states. Every partial deterministic factor comparator has at least s(s-1)^2(s-2)/6 states, and a total one exists with 8192(s+1)^4 states. Inputs are synchronous, padded and read most significant digit first. For every purely periodic word a correct partial comparator can be completed on the same states.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MarkerChallenge.lean#L44",
+          "declaration": "theorem generator_minimum (s : ℕ) :\n    IsLeast {m : ℕ | ∃ (q : Fin m) (δ : Fin m → Fin k → Fin m) (τ : Fin m → Bool),\n           Generates (mark (k^s)) q δ τ} (s+1)",
+          "name": "FactorBound.PowerTests.generator_minimum",
+          "solution": "Generator.lean#L66",
+          "solution_sha256": "425cf2cd645c661c73c7eda97abd294c76df7f2ea02bea7c64add30d7b655923",
+          "statement_sha256": "e4b905be1ad024f1e11daea344b23f9c3d0fe54ca5bae44712ff927d9c66b398"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MarkerChallenge.lean#L49",
+          "declaration": "theorem quartic (k s : ℕ) (hk : 2 ≤ k)\n    (r : ℕ) (q : Fin r) (f : Fin r → Col k → Option (Fin r)) (out : Fin r → Bool)\n    (correct : ∀ w, accepts q f out w ↔ equalAt (mark (k^s)) (w.foldl extend initial)) :\n    s*(s-1)^2*(s-2) ≤ 6*r",
+          "name": "FactorBound.PowerTests.quartic",
+          "solution": "Quartic.lean#L63",
+          "solution_sha256": "6365b9b3e82f0c90bf00b2ce6d98f3ea223c0556989e497a1168194238519cfc",
+          "statement_sha256": "ec6b2b66b67f7793a59d434513248cebda2e022f23baa928a4040cb69cc07984"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MarkerChallenge.lean#L55",
+          "declaration": "theorem upper (k s : ℕ) (hk : 2 ≤ k) :\n    let N := 8192 * (s+1)^4\n    ∃ (start : Fin N) (step : Fin N → Col k → Fin N) (out : Fin N → Bool),\n      ∀ w : List (Col k), out (w.foldl step start) = true ↔\n        equalAt (mark (k^s)) (w.foldl extend initial)",
+          "name": "FactorBound.PowerTests.upper",
+          "solution": "Upper.lean#L52",
+          "solution_sha256": "3bfd97c1e37f9077a30b545abfc2be71e0d3584484b2772c2c4a660ac0f75d26",
+          "statement_sha256": "37896c4673f621793349d46fde6c119df0288d5e557d670ea0818db1c63b8940"
+        },
+        {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MarkerChallenge.lean#L69",
+          "declaration": "theorem totalize (h : ℕ → A) (hp : 0 < p) (per : ∀ i, h (i+p) = h i)\n    (start : Fin n) (f : Fin n → Col k → Option (Fin n)) (out : Fin n → Bool)\n    (correct : ∀ w, accepts start f out w ↔ equalAt h (w.foldl extend initial)) :\n    ∃ g : Fin n → Col k → Fin n,\n      (∀ u d z, f u d = some z → g u d = z) ∧\n      ∀ w : List (Col k), out (w.foldl g start) = true ↔ equalAt h (w.foldl extend initial)",
+          "name": "FactorBound.Live.totalize",
+          "solution": "Live.lean#L66",
+          "solution_sha256": "45572b8b236fb0ee672bef1a769348b22ddb629377df2cd368a046bf7698be58",
+          "statement_sha256": "0ba568f9ad9729ae5873a8f593fed5138fff0fe561837deda47e739d1f30cccd"
+        }
+      ],
+      "title": "Quartic state complexity of factor equality for periodic markers"
+    },
+    "T11": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 2,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000177&version=1",
+      "revision": "e06be6d88465821465c95f816ecce19289cd8513",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/e06be6d88465821465c95f816ecce19289cd8513/results/marker-exact",
+      "summary": "For each base k >= 2 and exponent s >= 0, mark the nonnegative multiples of k^s. An explicit function of k and s gives six times the minimum number of states for comparing two factors. It is eventually quartic in s with leading coefficient 2, with separate formulas for base 2, base 3 and all larger bases. A partial deterministic comparator needs at least the stated minimum. A total deterministic comparator attains it. The three input tracks admit arbitrary common widths and leading zeros, including the empty word.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ChallengeDraft.lean#L61",
+          "declaration": "theorem lower (k s : ℕ) (hk : 2 ≤ k) (r : ℕ)\n    (start : Fin r) (f : Fin r → Col k → Option (Fin r)) (out : Fin r → Bool)\n    (correct : ∀ w, accepts start f out w ↔\n      equalAt (mark (k^s)) (w.foldl extend FactorBound.initial)) :\n    sixTimes k s ≤ 6 * (r : ℤ)",
+          "name": "MarkerExact.lower",
+          "solution": "ExactPower.lean#L39",
+          "solution_sha256": "d43de8820af286f4d3bbeef96ecdcb9107332f3e2cee3a2a930d80b26d8293e5",
+          "statement_sha256": "eccae7b44499755f46e1b9198519c9fab2c66b1a53102c38336c99da53b65616"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ChallengeDraft.lean#L68",
+          "declaration": "theorem attain (k s : ℕ) (hk : 2 ≤ k) :\n    ∃ (r : ℕ) (start : Fin r) (step : Fin r → Col k → Fin r) (out : Fin r → Bool),\n      6 * (r : ℤ) = sixTimes k s ∧\n      ∀ w : List (Col k), out (w.foldl step start) = true ↔\n        equalAt (mark (k^s)) (w.foldl extend FactorBound.initial)",
+          "name": "MarkerExact.attain",
+          "solution": "ExactPower.lean#L49",
+          "solution_sha256": "d43de8820af286f4d3bbeef96ecdcb9107332f3e2cee3a2a930d80b26d8293e5",
+          "statement_sha256": "dd0467e961a3bc3f364c3a1ce9eb9d06e6f8b4df968a9844713b2f68225692d5"
+        }
+      ],
+      "title": "Exact state counts for factor equality in a periodic sequence"
+    },
+    "T13": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+        },
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": null,
+      "revision": "834818f726cb638a1648ba3bae0c3016ae3e0ad4",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette",
+      "summary": "Take pairwise coprime positive periods p(i), with 0 <= t(i) < p(i), n = sum t(i) positive and b >= max t(i). There exists a positive c such that c b! is at least the product of the falling factorials (b)_{t(i)}. A binary-output generator with 1 + sum p(i) states in base 1+n+nc forces at least c states in each partial deterministic comparator for equality of two length-specified factors. More generally one can use any family of c distinct transversal partitions. With l+1 rows of width t one can take c = (t!)^l. Digits are synchronized, padded and read most significant first.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PaletteChallenge.lean#L43",
+          "declaration": "theorem partitions {n c : ℕ} {I A : Type} [Fintype I] [DecidableEq I]\n    (hn : 0 < n) (p : I → ℕ)\n    (pos : ∀ i, 0 < p i)\n    (cop : ∀ i j, i ≠ j → (p i).Coprime (p j))\n    (row : Fin n → I) (j : Fin n → ℕ) (room : ∀ x, j x + 1 < p (row x))\n    (inj : ∀ x y, row x = row y → j x = j y → x = y)\n    (paint : Fin c → Fin n → A)\n    (distinct : ∀ d x y, row x = row y → paint d x = paint d y → x = y)\n    (apart : ∀ d e, (∀ x y, paint d x = paint d y ↔ paint e x = paint e y) → d = e) :\n    let b := base n c\n    ∃ (h : ℕ → Bool) (q : Fin (states p))\n      (δ : Fin (states p) → Fin b → Fin (states p)) (τ : Fin (states p) → Bool),\n      Generates h q δ τ ∧\n      ∀ (m : ℕ) (s : Fin m) (f : Fin m → Col b → Option (Fin m)) (out : Fin m → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → c ≤ m",
+          "name": "FactorBound.Many.partitions",
+          "solution": "Partitions.lean#L36",
+          "solution_sha256": "a40f95cfad3ae99f4006f482721104a9ed77a2a88f1ba3dc4c04b6ede3b388fa",
+          "statement_sha256": "fc41b8030ff79134799b2adc323e18b73787acedc89fa523ef81f68279eabb11"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PaletteChallenge.lean#L59",
+          "declaration": "theorem rows (l t : ℕ) (ht : 0 < t)\n    (p : Option (Fin l) → ℕ) (room : ∀ i, t < p i)\n    (cop : ∀ i j, i ≠ j → (p i).Coprime (p j)) :\n    let n := (l+1)*t\n    let b := 1+n+n*(t.factorial^l)\n    let m := (∑ i, p i)+1\n    ∃ (h : ℕ → Bool) (q : Fin m) (δ : Fin m → Fin b → Fin m) (τ : Fin m → Bool),\n      Generates h q δ τ ∧\n      ∀ (v : ℕ) (s : Fin v) (f : Fin v → Col b → Option (Fin v)) (out : Fin v → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → t.factorial^l ≤ v",
+          "name": "FactorBound.Many.rows",
+          "solution": "PermRows.lean#L10",
+          "solution_sha256": "c39c4fbd531ded14c153344b117f2919d5bbca9bc2871b5b66f6f180b4be40a6",
+          "statement_sha256": "421645d3e8510f02f866f276fb66e389e6ac0476d6f9a9ce15a97962a369a3fe"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PaletteChallenge.lean#L85",
+          "declaration": "theorem many_factorials (l a : ℕ) (ha : 0 < a) :\n    let t := l.factorial * a\n    let n := (l+1)*t\n    let b := 1+n+n*(t.factorial^l)\n    let m := 1 + ∑ i : Option (Fin l), (1 + l.factorial * (a + Many.row i))\n    ∃ (h : ℕ → Bool) (q : Fin m) (δ : Fin m → Fin b → Fin m) (τ : Fin m → Bool),\n      Generates h q δ τ ∧\n      ∀ (v : ℕ) (s : Fin v) (f : Fin v → Col b → Option (Fin v)) (out : Fin v → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → t.factorial^l ≤ v",
+          "name": "FactorBound.many_factorials",
+          "solution": "RowsBound.lean#L9",
+          "solution_sha256": "40aaf04edaf5d770eb53bf823278d241ee03e5b4ceadb93b4fff871a059b02e7",
+          "statement_sha256": "c45b10c16dac52ed929104118ee6b781998e0c6195e1cc56a22bc9deee64803b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PaletteChallenge.lean#L70",
+          "declaration": "theorem palette {I : Type} [Fintype I] [DecidableEq I]\n    (p t : I → ℕ) (b : ℕ)\n    (hn : 0 < ∑ i, t i) (colors : ∀ i, t i ≤ b)\n    (space : ∀ i, t i < p i)\n    (coprime : ∀ i j, i ≠ j → Nat.Coprime (p i) (p j)) :\n    ∃ c : ℕ, 0 < c ∧ (∏ i, Nat.descFactorial b (t i)) ≤ c * b.factorial ∧\n    let k := 1 + (∑ i, t i) + (∑ i, t i) * c\n    let m := (∑ i, p i) + 1\n    ∃ (h : ℕ → Bool) (start : Fin m) (step : Fin m → Fin k → Fin m) (label : Fin m → Bool),\n      Generates h start step label ∧\n      ∀ (v : ℕ) (init : Fin v) (read : Fin v → Col k → Option (Fin v)) (acc : Fin v → Bool),\n        (∀ w, accepts init read acc w ↔ equalAt h (w.foldl extend initial)) → c ≤ v",
+          "name": "FactorBound.Many.palette",
+          "solution": "Palette.lean#L9",
+          "solution_sha256": "787940431783a417fd50624dcdb3b950ad5b85a9ec8c176dd417ab2378366c3e",
+          "statement_sha256": "2bb6eb918ac32d04d1bf3507fd0ea91f62b24005a4eef98d6233195a6ca6ca44"
+        }
+      ],
+      "title": "Transversal partitions force large factor-equality automata"
+    },
+    "T14R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "e81a90e95480c78dac01e011f9a353f090808033",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1568"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": null,
+      "revision": "dc10de79c4f2e589aca7cfc2709cca9898e381b9",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables",
+      "summary": "Fix R word tables sharing m row labels. Table j has width Q_j > 0. A record consists of n >= 0 and two label sequences. Compare the two expansions in each table at offsets x,y for length n Q_j+z, where x,y,z range from 0 to Q_j-1. There are at most 6m^14 + m^28 (2+4m^2)^R different response functions. For N >= 1 and Q > 0, if a word of N rows first or last occurs at t in a word of N+1 rows of width Q, an aligned row pair has longest suffix-prefix overlap Q-t or t. For a fixed table of width Q, at most 4m^2 signed offsets d can each give the unique matching start Q+d among starts 1 through 2Q-1 for some N >= 1 rows within N+2 rows. A cyclic difference cover gives every offset using binary pulses. For b > 0, a binary table with 2b+1 labels and Q = 2b^2+1 realizes all 4b^2+1 offsets.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProfileChallenge.lean#L24",
+          "declaration": "theorem extremal_overlap (Q : Int) (N : Nat) (X Y : Int → α) (t : Int)\n    (positive : 0 < Q) (nonempty : 0 < N) (hit : occurs Q N X Y t)\n    (extreme : (∀ s, occurs Q N X Y s → t ≤ s) ∨ (∀ s, occurs Q N X Y s → s ≤ t)) :\n    witness Q N X Y t",
+          "name": "DiscreteTheory.Rows.extremal_overlap",
+          "solution": "Extremes.lean#L28",
+          "solution_sha256": "7a192efb127592bd43ee8caeb74cacd8c234c468c7f87e44b652ab7970a77aa2",
+          "statement_sha256": "a3d1ab16407ac08eb5a65d0b8e899b488716e1a45560fb3e5468281de41470d7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProfileChallenge.lean#L37",
+          "declaration": "theorem isolated_bound {I : Type w} [Fintype I] [Fintype M] (W : M → Int → α)\n    (Q : Int) (d : I → Int) (inj : Function.Injective d)\n    (possible : ∀ i, isolated W Q (d i)) :\n    Fintype.card I ≤ 4 * (Fintype.card M)^2",
+          "name": "DiscreteTheory.Rows.isolated_bound",
+          "solution": "Dictionary.lean#L33",
+          "solution_sha256": "e3857ada4099f77c819abca3cb68e5dac9e7659f6405e28c4f17a34f0ef24635",
+          "statement_sha256": "e9e817dbba95e002b6f6c430475924285148fcc5c28afb62b1b5404c384fec8d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProfileChallenge.lean#L50",
+          "declaration": "theorem cyclic_pulses {M : Type u} (Q : Int) (P : M → Int) (diff : covers Q P)\n    (d : Int) (l : -Q < d) (r : d < Q) : isolated (signals P) Q d",
+          "name": "DiscreteTheory.Rows.cyclic_pulses",
+          "solution": "Pulses.lean#L59",
+          "solution_sha256": "89d9cca9fdf6e53c5292befc9eaf7366a80f520f30d753ea4a8f4741f2cddb2a",
+          "statement_sha256": "94b11ceb74bf02b1edf166591cc60bd2c7cd32088e70fbdc42f7d29b8d76e235"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProfileChallenge.lean#L53",
+          "declaration": "theorem all_shifts (b : Nat) (pos : 0 < b) :\n    ∃ W : Option (Fin b × Bool) → Int → Bool,\n      ∀ d : Int, -(2*(b : Int)*b+1) < d → d < 2*(b : Int)*b+1 →\n        isolated W (2*(b : Int)*b+1) d",
+          "name": "DiscreteTheory.Rows.all_shifts",
+          "solution": "Pulses.lean#L114",
+          "solution_sha256": "89d9cca9fdf6e53c5292befc9eaf7366a80f520f30d753ea4a8f4741f2cddb2a",
+          "statement_sha256": "4db6abf1c7245578d80830c749fd5110bb9c2e29f47c04278208110e145fb206"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProfileChallenge.lean#L68",
+          "declaration": "theorem response_bound [Fintype M] [Fintype J] [Fintype I] (W : J → M → Int → α)\n    (Q : J → Int) (pos : ∀ j, 0 < Q j) (R : I → Record M) (h : separated W Q R) :\n    Fintype.card I ≤ 6*(Fintype.card M)^14 +\n      (Fintype.card M)^28 * (2+4*(Fintype.card M)^2)^(Fintype.card J)",
+          "name": "DiscreteTheory.Rows.response_bound",
+          "solution": "Profiles.lean#L15",
+          "solution_sha256": "8e1c169c43710fa2e82de18a2c65d8075e2dc7500864cd62f3820c21ed7c4f56",
+          "statement_sha256": "f67f7b62ebb391a0b78db6a5f4f60ac4bbd88b52526a8c51116abb8cc97865b4"
+        }
+      ],
+      "title": "Longest row overlaps and factor equality at prescribed widths"
+    },
+    "T15": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "e81a90e95480c78dac01e011f9a353f090808033",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1568"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": null,
+      "revision": "31485ba5e62dae3602db21609ec5a418151ad12c",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks",
+      "summary": "A length n word has at least K occurrences among starts 0 through D. A mask tests a fixed set of positions for equality with a candidate. Over any alphabet with two distinct letters, for K at least two a mask works at all starts exactly when it includes the first and last max(0,D+1-K) positions, truncated to the pattern. For K=0, or K=1 and D positive, every position is necessary. For D=0 and K=1 every mask works. For an individual start f and 2 <= K <= D+1, the solution gives the full criterion. With k=K-1, all positions are required for n <= D-k. Otherwise positions i with f+i < D-k or f+i >= n+k are required. For K=2 the residue graph condition in the README is also necessary and together they suffice. For K>=3 the indicated positions alone suffice except at D=2k, f=k, k odd, where precisely the masks meeting [0,n) work.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L30",
+          "declaration": "theorem optimal_mask (α : Type u) (diff : ∃ x y : α, x ≠ y)\n    (n D K : Nat) (two : 2 ≤ K) (S : Int → Prop) :\n    reliable α n D K S ↔ coversEnds n (D+1-K) S",
+          "name": "DiscreteTheory.Rows.optimal_mask",
+          "solution": "Masks.lean#L40",
+          "solution_sha256": "2ef0d3fb4894234ca451108254a8792632d78a21ba9f39b7a1b02fcc4bd0fd36",
+          "statement_sha256": "04ec91cd09416abb55a1b3ca551161a096ab0b2270a948941a8a934132150d19"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L34",
+          "declaration": "theorem weak_mask (α : Type u) (diff : ∃ x y : α, x ≠ y)\n    (n D K : Nat) (few : K ≤ 1) (space : K ≤ D) (S : Int → Prop) :\n    reliable α n D K S ↔ coversAll n S",
+          "name": "DiscreteTheory.Rows.weak_mask",
+          "solution": "SingleHit.lean#L13",
+          "solution_sha256": "3d533d59d9946cb06b8753af487bd707a8e929a3883b43a52e423aef50c7fbe3",
+          "statement_sha256": "77cd44e6bb861c18a190f1479a740ed82ca333173049bf2a2aaeaf3cb042e17e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L38",
+          "declaration": "theorem fixed_start (α : Type u) (n : Nat) (S : Int → Prop) :\n    reliable α n 0 1 S",
+          "name": "DiscreteTheory.Rows.fixed_start",
+          "solution": "SingleHit.lean#L48",
+          "solution_sha256": "3d533d59d9946cb06b8753af487bd707a8e929a3883b43a52e423aef50c7fbe3",
+          "statement_sha256": "fac831582d0e2802c17a35a2553196275d5b8c1e7c073f24772722aee309ebb3"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L52",
+          "declaration": "theorem optimal_at (α : Type u) (diff : ∃ x y : α, x ≠ y) (n D k f : Nat)\n    (two : 2 ≤ k) (space : k ≤ D) (ok : f ≤ D) (S : Int → Prop) :\n    reliableAt α n D (k+1) f S ↔ localRule n D k f S",
+          "name": "DiscreteTheory.Rows.optimal_at",
+          "solution": "AtStart.lean#L38",
+          "solution_sha256": "e915b050363eb17bac57bb90d1d828928e48d5ba6aab92156835032578597d96",
+          "statement_sha256": "c738ba5e22e6974ad0466c52ba593f7168e622d1b2f8cffda9debdc1beb1c1cd"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "SharpChallenge.lean#L67",
+          "declaration": "theorem optimal_two (α : Type u) (diff : ∃ x y : α, x ≠ y) (n D f : Nat)\n    (space : 1 ≤ D) (ok : f ≤ D) (S : Int → Prop) :\n    reliableAt α n D 2 f S ↔ pairRule n D f S",
+          "name": "DiscreteTheory.Rows.optimal_two",
+          "solution": "TwoStarts.lean#L66",
+          "solution_sha256": "353a9cf3667e12a82a324d5391a366a414dff733fc52e4799356b6dc89a0ff68",
+          "statement_sha256": "f114068052fcef39635ca4625466557e3e1b4e5d271584169dc070643e602778"
+        }
+      ],
+      "title": "Sharp position tests for a promised occurrence"
+    },
+    "T17": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": null,
+      "revision": "a3d2bb79866b1608be26adcc9d057c3e555aa4d4",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a3d2bb79866b1608be26adcc9d057c3e555aa4d4/results/marker-widths",
+      "summary": "For the indicator of multiples of any p >= 3 in any radix k >= 2, compare two factors given their starts and common length n. We give exact counts of residual languages over n = 0, over n >= p and over k*n >= p-1. Let H be the sum of the first and third counts. The minimum over partial deterministic comparators equals H exactly when p <= k+1. For every L >= 0 with k^L <= p-2, at least H + max(0,5L - [k=2 and p even]) states are necessary.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundaryChallenge.lean#L74",
+          "declaration": "theorem zero_size (hp : 3 ≤ p) (hk : 2 ≤ k) (big : p ≤ k^R) :\n    Nat.card (Set.range (atZero p k)) = total p k (vz p) 1 R ^ 2",
+          "name": "MarkerWindows.zero_size",
+          "solution": "Census.lean#L40",
+          "solution_sha256": "bb435aa7f96b86ea4672126b5493e2881ebb232d7fb3a897ef5a74613a006faf",
+          "statement_sha256": "e8a5b7cf94e210bbe5b48e28bb7cd76007aa2a4a21e12a5ae4ba86c24fedc332"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundaryChallenge.lean#L77",
+          "declaration": "theorem full_size (hp : 3 ≤ p) (hk : 2 ≤ k) (big : p ≤ k^R) :\n    Nat.card (Set.range (atFull p k)) = total p k (va p) 1 R",
+          "name": "MarkerWindows.full_size",
+          "solution": "Census.lean#L63",
+          "solution_sha256": "bb435aa7f96b86ea4672126b5493e2881ebb232d7fb3a897ef5a74613a006faf",
+          "statement_sha256": "902a61df30e6452d1a8b63b6d8af90701e5dda7dc32f33dd031a6f62ec2d1071"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundaryChallenge.lean#L80",
+          "declaration": "theorem late_size (hp : 3 ≤ p) (hk : 2 ≤ k) (big : p ≤ k^R) :\n    Nat.card (Set.range (later p k)) = lateNumber p k R",
+          "name": "MarkerWindows.late_size",
+          "solution": "LateCount.lean#L39",
+          "solution_sha256": "17b9493452c953428b4d17978410ac81ecf4c4d171e12225b050f9b06c4a244d",
+          "statement_sha256": "e198608d84bbbdd11004d37ee4f576c9e28d1fecbb762a43a89a9b62c2cd5c75"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundaryChallenge.lean#L83",
+          "declaration": "theorem lower (hp : 3 ≤ p) (hk : 2 ≤ k) (big : p ≤ k^R)\n    (l : k^L+2 ≤ p) (h : m ∈ sizes p k) :\n    baseline p k R + credit p k L ≤ m",
+          "name": "MarkerWindows.lower",
+          "solution": "Boundaries.lean#L10",
+          "solution_sha256": "039b94690f3ff3b16d48fcd95de369c1fb9f5946d51928a1987c560fd913ac81",
+          "statement_sha256": "344cb29a9b6ab4d6fdf07ef182c685e2f99423619a537316372293a779fb2cd5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundaryChallenge.lean#L87",
+          "declaration": "theorem tight (hp : 3 ≤ p) (hk : 2 ≤ k) (big : p ≤ k^R) :\n    IsLeast (sizes p k) (baseline p k R) ↔ p ≤ k+1",
+          "name": "MarkerWindows.tight",
+          "solution": "Boundaries.lean#L18",
+          "solution_sha256": "039b94690f3ff3b16d48fcd95de369c1fb9f5946d51928a1987c560fd913ac81",
+          "statement_sha256": "f148a3cf3b98ff48308db046c320f2a72f79f62322fb9c4faf35fdcb2e1bccee"
+        }
+      ],
+      "title": "When boundary layers determine the cost of factor equality for periodic markers"
+    },
+    "T18R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "089fac56110ec66c4f789ef8e5fb7f6657aefb3d",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1554"
+        },
+        {
+          "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000149&version=1",
+      "revision": "176f0ee3dc47337d934a1363215ab21042bfef7d",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods",
+      "summary": "For an m-state deterministic machine compare two states by their outputs on every word of length exactly n. Assume a nonempty finite connected spanning family of non-loop edges. On each edge one letter maps its ends onto a designated successor edge in either order and every other letter merges them. Every eventual period of the resulting partitions works from length m-2, with a common positive period for all output assignments. This bound is sharp for each m >= 3. We prove a binary-output test for cyclic edge actions and construct a minimal reachable binary 14-state example with least positive period 120.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "WidthChallenge.lean#L54",
+          "declaration": "theorem uniform_shift [Fintype E] [Nonempty E] [Fintype Q]\n    (tr : Follows step l r pick next) (sp : Spans l r) (s : ℕ) :\n    ∃ p : ℕ, s < p ∧ ∀ (f : Q → C) n, Fintype.card Q - 2 ≤ n →\n      ∀ x y, MatchRows step f n x y ↔ MatchRows step f (n+p) x y",
+          "name": "ExactWidth.uniform_shift",
+          "solution": "WidthTheorems.lean#L13",
+          "solution_sha256": "2ecc01f2d7e27cfe1eecd2d207c575c35d008bc5d0b399b036c815d4a02ef981",
+          "statement_sha256": "86848d012df4657683a30b93ac8f8c46856452039def56161d622e29ca199625"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "WidthChallenge.lean#L60",
+          "declaration": "theorem onset_bound [Fintype E] [Nonempty E] [Fintype Q]\n    (tr : Follows step l r pick next) (sp : Spans l r) (f : Q → C) (s d : ℕ)\n    (per : ∀ j, s ≤ j → ∀ x y, MatchRows step f j x y ↔ MatchRows step f (j+d) x y)\n    (n : ℕ) (hn : Fintype.card Q - 2 ≤ n) (x y : Q) :\n    MatchRows step f n x y ↔ MatchRows step f (n+d) x y",
+          "name": "ExactWidth.onset_bound",
+          "solution": "WidthTheorems.lean#L19",
+          "solution_sha256": "2ecc01f2d7e27cfe1eecd2d207c575c35d008bc5d0b399b036c815d4a02ef981",
+          "statement_sha256": "52dc09610d42c9318dd89c6452f1558d5f0d316d697e9bbdcd9706be7b3c91e2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "WidthChallenge.lean#L68",
+          "declaration": "theorem tight (k : ℕ) :\n    ∃ (t : Fin (k+3) → Bool → Fin (k+3)) (b : Fin (k+3) → Bool)\n      (u v : Fin (k+2) → Fin (k+3)) (a : Fin (k+2) → Bool)\n      (g : Fin (k+2) → Fin (k+2)),\n      Spans u v ∧ Follows t u v a g ∧ t 0 false = 0 ∧\n      (∀ x, ∃ w : List Bool, w.foldl t 0 = x) ∧\n      (∀ x y, x ≠ y → ∃ w, eval t b x w ≠ eval t b y w) ∧\n      ∀ n d : ℕ, 0 < d →\n        ((∀ x y, MatchRows t b n x y ↔ MatchRows t b (n+d) x y) ↔ k+1 ≤ n)",
+          "name": "ExactWidth.tight",
+          "solution": "WidthTheorems.lean#L27",
+          "solution_sha256": "2ecc01f2d7e27cfe1eecd2d207c575c35d008bc5d0b399b036c815d4a02ef981",
+          "statement_sha256": "0c338895c310617f16f2b5dca8c90c4d02dc9c4410cc860c5ee349dac1d64aed"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "WidthChallenge.lean#L80",
+          "declaration": "theorem cyclic_test (tr : Follows step l r pick next) (sp : Spans l r)\n    {N : ℕ} (pos : 0 < N) (cycle : ∀ e, hop next N e = e) (o : Q → Bool) (d : ℕ) :\n    Period step o d ↔ ∀ e, Calm o l r e ↔ Calm o l r (hop next d e)",
+          "name": "ExactWidth.cyclic_test",
+          "solution": "WidthTheorems.lean#L41",
+          "solution_sha256": "2ecc01f2d7e27cfe1eecd2d207c575c35d008bc5d0b399b036c815d4a02ef981",
+          "statement_sha256": "485af8361461c6f65f777159969e80700fa641e835d1307f57d9118c86e54174"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "WidthChallenge.lean#L85",
+          "declaration": "theorem period_120 :\n    ∃ (t : Fin 14 → Bool → Fin 14) (b : Fin 14 → Bool) (q : Fin 14),\n      t q false = q ∧ (∀ x, ∃ w : List Bool, w.foldl t q = x) ∧\n      (∀ x y, x ≠ y → ∃ w, eval t b x w ≠ eval t b y w) ∧\n      ∀ d : ℕ, Period t b d ↔ 120 ∣ d",
+          "name": "ExactWidth.period_120",
+          "solution": "WidthTheorems.lean#L46",
+          "solution_sha256": "2ecc01f2d7e27cfe1eecd2d207c575c35d008bc5d0b399b036c815d4a02ef981",
+          "statement_sha256": "b8c6b3af5bbcafb25b54ce20f3b449b145ae1d7f8b30b6c0fb4cce986e8d1e91"
+        }
+      ],
+      "title": "A sharp onset bound for exact-length state equivalence"
+    },
+    "T19R3": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000204&version=1",
+      "revision": "9d36bdc1b813ad7b08b1f2df49d51a4378a655d6",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9d36bdc1b813ad7b08b1f2df49d51a4378a655d6/results/layer-cycles",
+      "summary": "For a uniform substitution on n letters followed by a letter coding, count the distinct labelled equality relations of the coded blocks across all iteration levels. We classify every repetition, prove that the least onset is at most max(1,n-2) times binom(n,2), and show that the least positive eventual period divides lcm(1,...,binom(n,2)). For n and substitution length k both at least two, every permutation order on n-1 symbols occurs as the exact eventual period, even with all letters reachable from a prolongable start and both binary output values used. The maximum such order therefore bounds the maximum relation count from below.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L33",
+          "declaration": "theorem classify [Fintype Q] (φ : Q → List Q) (u : ∀ x, (φ x).length = k) (h : Q → B) :\n    ∃ s d : ℕ, s ≤ max 1 (Fintype.card Q - 2) * (Fintype.card Q).choose 2 ∧\n      0 < d ∧ R φ h = s+d ∧\n      (∀ m : ℕ, (∀ q : ℕ, 0 < q → q ≤ (Fintype.card Q).choose 2 → q ∣ m) → d ∣ m) ∧\n      ∀ (i e : ℕ), 0 < e → (At φ h i = At φ h (i+e) ↔ s ≤ i ∧ d ∣ e)",
+          "name": "NP13.classify",
+          "solution": "LayerOrbit.lean#L28",
+          "solution_sha256": "2a67ee190d95852857d221412427e808135815958031cb4e16ad0775c6eeacf3",
+          "statement_sha256": "fed1977a0be6cef040530c090880d93fb745dbdaf13bdae01c205bc59c098efe"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L39",
+          "declaration": "theorem exact_permutation {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) (σ : Equiv.Perm (Fin n)) :\n    Exact (n+1) k (orderOf σ)",
+          "name": "NP13.exact_permutation",
+          "solution": "ExactLandau.lean#L100",
+          "solution_sha256": "863224b5673201391d084186b58f51e9d52d16f39efc3129b1bf69e19bf56452",
+          "statement_sha256": "f303b886be30505f62aebd1a414e4a16d3b6c815eadcfa413c115c95834c7d60"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L49",
+          "declaration": "theorem original (n k : ℕ) (hn : 2 ≤ n) (hk : 2 ≤ k) :\n    ∃ (φ : Fin n → List (Fin n)) (h : Fin n → Bool) (z : Fin n),\n      (∀ x, (φ x).length = k) ∧\n      (∃ u, φ z = z :: u) ∧\n      (∀ x, ∃ r : ℕ, x ∈ (List.flatMap φ)^[r] [z]) ∧\n      (h z = false ∧ ∃ x, h x = true) ∧\n      0 < (Finset.univ : Finset (Equiv.Perm (Fin (n-1)))).sup orderOf ∧\n      (∀ p : ℕ, (∃ s : ℕ, ∀ r, s ≤ r → ∀ x y,\n        level φ h r x y ↔ level φ h (r+p) x y) ↔\n        (Finset.univ : Finset (Equiv.Perm (Fin (n-1)))).sup orderOf ∣ p) ∧\n      (Finset.univ : Finset (Equiv.Perm (Fin (n-1)))).sup orderOf ≤\n        Nat.card (Set.range (level φ h))",
+          "name": "NP13.Paper.original",
+          "solution": "Paper.lean#L25",
+          "solution_sha256": "ff415be565a85221b871c3f8524a19c887fc88db24681035ce215e3086ea6ac3",
+          "statement_sha256": "606201d732f0936e503ec7609f599a0e8587923403d8a55167eedff1e194d342"
+        }
+      ],
+      "title": "Repeated relations and permutation periods of uniform substitutions"
+    },
+    "T20": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a9adbcf5bc03906bd4d4cd0ef9b2030e885acab9",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1527"
+        },
+        {
+          "merge": "089fac56110ec66c4f789ef8e5fb7f6657aefb3d",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1554"
+        },
+        {
+          "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000150&version=1",
+      "revision": "f8373ce5d03797aa3504b903ff6aa6bb87b5d551",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver",
+      "summary": "For a finite alphabet with uniform substitution and letter coding, compute the least onset and positive period of the sequence of equality relations on coded blocks. The solver uses Boolean relation powers, descending divisor tests and a backwards scan. Its output classifies every repetition and sums to the number of distinct relations. With M=binom(n,2) and T=max(1,n-2) M, at most T+M(M+1)/2 layer comparisons suffice, with layer indices at most T+M!. A separate prime-divisor criterion certifies any proposed pair.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AlgorithmChallenge.lean#L96",
+          "declaration": "theorem measure_spec (r : ℕ) (z : Q × Q) :\n    z ∈ measure φ u h r ↔ At φ h r z.1 z.2",
+          "name": "NP13.measure_spec",
+          "solution": "LayerOracle.lean#L53",
+          "solution_sha256": "89487f67855854c975fce173827adad229cf7ecad2b667b61f21c83246d78282",
+          "statement_sha256": "1db1e19e7652b699afb0321372d1ae95f885ee4ef947401de9a4960f0af8eeef"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AlgorithmChallenge.lean#L101",
+          "declaration": "theorem analyse {Q B : Type} [Fintype Q] [DecidableEq Q] [DecidableEq B]\n    {k : ℕ} (φ : Q → List Q) (u : ∀ x, (φ x).length = k) (h : Q → B) :\n    let n := Fintype.card Q\n    let a := PeriodPeel.solve (n.choose 2) (max 1 (n-2) * n.choose 2) (equal φ u h)\n    a.1 ≤ max 1 (n-2) * n.choose 2 ∧ 0 < a.2 ∧\n    Nat.card (Set.range (At φ h)) = a.1 + a.2 ∧\n    ∀ i e : ℕ, 0 < e → (At φ h i = At φ h (i+e) ↔ a.1 ≤ i ∧ a.2 ∣ e)",
+          "name": "NP13.analyse",
+          "solution": "LayerAlgorithm.lean#L11",
+          "solution_sha256": "c941d0b680f35d7083459d685adbf318770d5364a6e89f61000ee4026293a82a",
+          "statement_sha256": "f05007637e9843f8f4d2399b5ec9be4979b7c00e4150cc6da4ce2b4ea027f063"
+        },
+        {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AlgorithmChallenge.lean#L109",
+          "declaration": "theorem query_bound (M T : ℕ) :\n    PeriodPeel.Queries T M.factorial (T + M * (M+1) / 2) (PeriodPeel.solve M T) ∧\n    T + M.factorial < 2 ^ (max T (M*M) + 1)",
+          "name": "NP13.query_bound",
+          "solution": "LayerAlgorithm.lean#L21",
+          "solution_sha256": "c941d0b680f35d7083459d685adbf318770d5364a6e89f61000ee4026293a82a",
+          "statement_sha256": "1aec8c9cbe20f9ab96f5bc5b0f968cd6d93efe72ddc37f299e5ab91240030b04"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AlgorithmChallenge.lean#L113",
+          "declaration": "theorem at_certificate_iff {Q B : Type} [Fintype Q] {k : ℕ} (φ : Q → List Q)\n    (u : ∀ x, (φ x).length = k) (h : Q → B) (s P : ℕ) :\n    (0 < P ∧ At φ h s = At φ h (s + P) ∧\n      (1 ≤ s → At φ h (s - 1) ≠ At φ h (s - 1 + P)) ∧\n      ∀ p : ℕ, Nat.Prime p → p ∣ P → At φ h s ≠ At φ h (s + P / p)) ↔\n    (0 < P ∧ ∀ i e : ℕ, 0 < e → (At φ h i = At φ h (i + e) ↔ s ≤ i ∧ P ∣ e))",
+          "name": "NP13.at_certificate_iff",
+          "solution": "OrbitCertificate.lean#L68",
+          "solution_sha256": "7349095d1d90b719b7b7546c94263226f618a43f92916f6702739c3bf1d7db88",
+          "statement_sha256": "de268e957b28fc48245227d32f8c84627fc7d3a59b50cfed497d36633dbc7ba4"
+        }
+      ],
+      "title": "Computing the exact orbit of coded block relations"
+    },
+    "T22": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+        }
+      ],
+      "lean_pool_target_count": 7,
+      "registry": null,
+      "revision": "752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints",
+      "summary": "Count the distinct labelled equality relations on n letters induced by coding the substitution iterates, starting at depth zero. For a uniform substitution with a permutation column σ the least positive eventual period P divides the order of σ. Its totient cost is at most n-1 and the relation count R is at most max(1,n-2) binom(n,2) plus the order of σ. Here n-1 uses truncated subtraction. For every fixed positive integer m, R^m < 2^n for all sufficiently large n in this class. A separate conditional theorem gives the same asymptotic inequality given numerical block certificates for the least period. We prove three arithmetic lemmas including a dilation bound and the implication from certificates to cost.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L52",
+          "declaration": "theorem weight_dilate {a n : ℕ} (ha : 0 < a) (hn : 0 < n) :\n    max 1 (weight (a*n)) ≤ a * max 1 (weight n)",
+          "name": "NP13.weight_dilate",
+          "solution": "CostMul.lean#L85",
+          "solution_sha256": "7a9aa3054a5be10762518a09016ec8fb1cd87709b6fbffed8bfded26b87e8953",
+          "statement_sha256": "9742741c133139eec870f7c56b1ed15e9c0ca05e1c4ef8a8911ab8aca268e3cf"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L55",
+          "declaration": "theorem weight_of_blocks {n P : ℕ} (cert : HasBlocks n P) : weight P ≤ n - 1",
+          "name": "NP13.weight_of_blocks",
+          "solution": "CostBlocks.lean#L53",
+          "solution_sha256": "4ffc19a9631952bc97baa51392e5c862d6469e938fc0ae51f413f4d4743d02d5",
+          "statement_sha256": "6da90bffd2550ea7256d7ad93dbe1a8445c909e7962c0900a0e95ce740b44c49"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L57",
+          "declaration": "theorem subexponential (m : ℕ) (hm : 0 < m) :\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ s N : ℕ, 0 < N →\n      s ≤ max 1 (n-2) * n.choose 2 → weight N ≤ n-1 → (s+N)^m < 2^n",
+          "name": "NP13.subexponential",
+          "solution": "Subexp.lean#L19",
+          "solution_sha256": "ff486a2c201329ba8852e7811d9835399591d376b0c732e4029113a753f5615b",
+          "statement_sha256": "629d79f3b438d782fa28e3d4991e0fb6ae65e5e70407b7a2f5a50a76f7d910f8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L61",
+          "declaration": "theorem layer_subexp_of_blocks (m : ℕ) (hm : 0 < m) :\n    ∃ n₀ : ℕ, ∀ (Q B : Type) [Fintype Q], n₀ ≤ Fintype.card Q →\n      ∀ (k : ℕ) (φ : Q → List Q) (_ : ∀ x, (φ x).length = k) (h : Q → B),\n      (∀ d, Least φ h d → HasBlocks (Fintype.card Q) d) →\n        (R φ h)^m < 2^Fintype.card Q",
+          "name": "NP13.layer_subexp_of_blocks",
+          "solution": "CostBlocks.lean#L66",
+          "solution_sha256": "4ffc19a9631952bc97baa51392e5c862d6469e938fc0ae51f413f4d4743d02d5",
+          "statement_sha256": "15af5592a857c46df20b07ff1c06308d0e50cfb7da39e6dd7ac77c8be73041ba"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L73",
+          "declaration": "theorem permuted_period (d : Fin k) (σ : Equiv.Perm Q)\n    (col : IsColumn φ u d σ) (P : ℕ) (least : Least φ h P) :\n    P ∣ orderOf σ ∧ weight P ≤ Fintype.card Q - 1",
+          "name": "NP13.permuted_period",
+          "solution": "PermGrowth.lean#L13",
+          "solution_sha256": "035197b241fee220b0e77e17085d8c31784c3c8816a81f80b4eeda1ad12c93bf",
+          "statement_sha256": "0ad90a8835a198ecb379fd49d534cd8598911eb6fdb4dc45f27081f45b3521d2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L77",
+          "declaration": "theorem permuted_bound (d : Fin k) (σ : Equiv.Perm Q) (col : IsColumn φ u d σ) :\n    R φ h ≤ max 1 (Fintype.card Q - 2) * (Fintype.card Q).choose 2 + orderOf σ",
+          "name": "NP13.permuted_bound",
+          "solution": "PermGrowth.lean#L25",
+          "solution_sha256": "035197b241fee220b0e77e17085d8c31784c3c8816a81f80b4eeda1ad12c93bf",
+          "statement_sha256": "77f359d9b28790b24c0cbf2e1e95774484f48cde1a0987f712f0bc406be82de7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayerChallenge.lean#L80",
+          "declaration": "theorem permuted_subexponential (m : ℕ) (hm : 0 < m) :\n    ∃ n₀ : ℕ, ∀ (Q B : Type) [Fintype Q], n₀ ≤ Fintype.card Q →\n      ∀ (k : ℕ) (φ : Q → List Q) (u : ∀ x, (φ x).length = k) (h : Q → B)\n        (d : Fin k) (σ : Equiv.Perm Q), IsColumn φ u d σ →\n          (R φ h)^m < 2^Fintype.card Q",
+          "name": "NP13.permuted_subexponential",
+          "solution": "PermGrowth.lean#L31",
+          "solution_sha256": "035197b241fee220b0e77e17085d8c31784c3c8816a81f80b4eeda1ad12c93bf",
+          "statement_sha256": "0f44bf9149f9ec5af4377920a8f2122a052fa3a01512db03e6721f749145a74b"
+        }
+      ],
+      "title": "Period costs and permutation columns for coded uniform substitutions"
+    },
+    "T7-U": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+        },
+        {
+          "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+        },
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000034&version=1",
+      "revision": "d2c9dfe7c0ddcf791a863e443396fc201974911c",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d2c9dfe7c0ddcf791a863e443396fc201974911c/results/factor-profile",
+      "summary": "For any base k at least two and any m-state generator on padded most-significant-digit-first input, a total automaton with m^4 (2m)^(8m) states tests equality of two factors on three synchronized tracks. It uses four partitions and four boundary states.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L30",
+          "declaration": "theorem factor_upper {k m : ℕ} (hk : 2 ≤ k) {A : Type}\n    (h : ℕ → A) (q : Fin m) (δ : Fin m → Fin k → Fin m) (τ : Fin m → A)\n    (H : Generates h q δ τ) :\n    let n := m^4 * (2*m)^(8*m)\n    ∃ (start : Fin n) (step : Fin n → Col k → Fin n) (out : Fin n → Bool),\n      ∀ w : List (Col k), out (w.foldl step start) = true ↔ equalAt h (w.foldl extend initial)",
+          "name": "FactorBound.factor_upper",
+          "solution": "Solution.lean#L10",
+          "solution_sha256": "d8d424017bef35e2eb5474efc9abc5b3e66af241ec02b6b7e41556e161a1e80c",
+          "statement_sha256": "2a4fe3d5b84d68f5cf79fd3a93f1d33c78022c50c4a3471cb9d68020e47a2f83"
+        }
+      ],
+      "title": "A partition bound for factor equality in automatic sequences"
+    },
+    "T7R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [],
+      "lean_pool_target_count": 0,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000210&version=1",
+      "revision": "34052ea4e96e071fc086a94aa5dbf58d905f59ea",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor",
+      "summary": "For odd p at least three, marking the multiples of p uses p input states. Testing equality of factors on synchronized binary tracks for two starts and a length needs at least p^2 states, even with partial transitions. An input budget m at least three gives a worst-case lower bound (m-1)^2.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L38",
+          "declaration": "theorem p_state_input (p : Nat) [NeZero p] :\n    Fintype.card (ZMod p) = p ∧ ∀ w : List Bool,\n      (w.foldl (residueStep p) 0 = 0 ↔ mark p (binaryValue w))",
+          "name": "FactorEquality.p_state_input",
+          "solution": "FactorEqualityLower.lean#L66",
+          "solution_sha256": "44f3f44563907718c664206424132e06dc97331e7ed8d21001d9a5b228194feb",
+          "statement_sha256": "edab246546a8c2ff329f222c60d4028f9b3e87cf2819ed76a51f64b9f3aa42f2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L41",
+          "declaration": "theorem quadratic_lower {p n : Nat} (hp : 3 ≤ p) (odd : Odd p) (m : Machine n)\n    (correct : ∀ w, accepts m w ↔ EqualFactors p w) : p^2 ≤ n",
+          "name": "FactorEquality.quadratic_lower",
+          "solution": "FactorEqualityLower.lean#L144",
+          "solution_sha256": "44f3f44563907718c664206424132e06dc97331e7ed8d21001d9a5b228194feb",
+          "statement_sha256": "d0bdd51ffdf3de7af82aa6345910678679d80fb7de80edefed48b1df47c456c7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L43",
+          "declaration": "theorem worst_case_lower (m : Nat) (hm : 3 ≤ m) :\n    ∃ p, 3 ≤ p ∧ Odd p ∧ p ≤ m ∧ ∀ n (a : Machine n),\n      (∀ w, accepts a w ↔ EqualFactors p w) → (m-1)^2 ≤ n",
+          "name": "FactorEquality.worst_case_lower",
+          "solution": "FactorEqualityLower.lean#L171",
+          "solution_sha256": "44f3f44563907718c664206424132e06dc97331e7ed8d21001d9a5b228194feb",
+          "statement_sha256": "7090070ad46be2d39d8c66d69f1d9584cf5a63f9a5cb2ff3c91b55f619a5693c"
+        }
+      ],
+      "title": "A quadratic lower bound for factor equality in binary automatic sequences"
+    },
+    "T8": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+        },
+        {
+          "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+        },
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 2,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000162&version=1",
+      "revision": "a1b3b43518e3854410e6395f62e6b143078d0b93",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower",
+      "summary": "For t >= 2, a binary-output generator with 2t+2 states in base 1+t+t*t! forces at least t! states in every correct partial deterministic factor comparator. For fixed base two and t pairwise coprime lengths p(i) >= 2, another generator has sum_i p(i) + t + 3 states and forces at least product_i p(i) comparator states. Inputs are synchronized, padded and read most significant digit first.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LowerChallenge.lean#L35",
+          "declaration": "theorem factorial_lower (t : ℕ) (ht : 2 ≤ t) :\n    let b := 1 + t + t * t.factorial\n    ∃ (h : ℕ → Bool) (q : Fin (2*t+2))\n      (δ : Fin (2*t+2) → Fin b → Fin (2*t+2)) (τ : Fin (2*t+2) → Bool),\n      Generates h q δ τ ∧\n      ∀ (n : ℕ) (s : Fin n) (f : Fin n → Col b → Option (Fin n)) (out : Fin n → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → t.factorial ≤ n",
+          "name": "FactorBound.factorial_lower",
+          "solution": "FactorialSolution.lean#L32",
+          "solution_sha256": "d476f0d472b2e9e32b11884790bc0d7603452eb12de2662b24a375aec7f9613d",
+          "statement_sha256": "f1ea9b5fd09626e25f9791cd8e7a5bfccde5d9f58a83c2c4ba88f16f45aed209"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LowerChallenge.lean#L45",
+          "declaration": "theorem binary_lower (t : ℕ)\n    (p : Fin t → ℕ) (hp : ∀ i, 2 ≤ p i)\n    (cop : ∀ i j, i ≠ j → (p i).Coprime (p j)) :\n    let m := (∑ i, p i) + t + 3\n    ∃ (h : ℕ → Bool) (q : Fin m) (δ : Fin m → Fin 2 → Fin m) (τ : Fin m → Bool),\n      Generates h q δ τ ∧\n      ∀ (n : ℕ) (s : Fin n) (f : Fin n → Col 2 → Option (Fin n)) (out : Fin n → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → (∏ i, p i) ≤ n",
+          "name": "FactorBound.binary_lower",
+          "solution": "BinarySolution.lean#L48",
+          "solution_sha256": "ebae9b2d9ddceb2649af9d01144036057257349e62c4ae7151fe15fe7eb3e6af",
+          "statement_sha256": "65b28698f9d05871ff399188d8724b4a3bd499b2579a5d2697fdf2330ec26090"
+        }
+      ],
+      "title": "Lower bounds for comparing factors of automatic sequences"
+    },
+    "T9": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+        },
+        {
+          "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+        },
+        {
+          "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000163&version=1",
+      "revision": "54d9b85026a03c31fe3311bbf34faae5fda00fd1",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order",
+      "summary": "For every integer base k >= 2 and budget m >= 1, there is a binary-output generator with at most m states for which every correct partial deterministic factor-equality automaton needs at least m squared states. For the same generator and m >= 2 it also needs strictly more states than the order of any permutation of m letters. Inputs are synchronous, padded and read most significant digit first.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OrderChallenge.lean#L39",
+          "declaration": "theorem lcm_lower (hp : ∀ i, 2 ≤ p i) (varied : ∃ i j, p i ≠ p j) :\n    let m := (∑ i, p i) + (t+1)\n    ∃ (h : ℕ → Bool) (q : Fin m) (δ : Fin m → Fin k → Fin m) (τ : Fin m → Bool),\n      Generates h q δ τ ∧\n      ∀ (n : ℕ) (s : Fin n) (f : Fin n → Col k → Option (Fin n)) (out : Fin n → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) → Finset.univ.lcm p ≤ n",
+          "name": "FactorBound.Unanimity.lcm_lower",
+          "solution": "WheelBound.lean#L83",
+          "solution_sha256": "cb7ee277ef61d5bfb6b2ad4ea9b20820a4320c71402231bc9be5bbe6e626bf82",
+          "statement_sha256": "621203c2d1094d37a98d9222077905e79f75b9ce46ea96d34978e5362d42a2dd"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OrderChallenge.lean#L46",
+          "declaration": "theorem phase_lower (hp : ∀ i, 2 ≤ p i)\n    (cop : ∀ i j, i ≠ j → (p i).Coprime (p j))\n    (varied : ∃ i j, p i ≠ p j) :\n    let m := (∑ i, p i) + (t+1)\n    ∃ (h : ℕ → Bool) (q : Fin m) (δ : Fin m → Fin k → Fin m) (τ : Fin m → Bool),\n      Generates h q δ τ ∧\n      ∀ (n : ℕ) (s : Fin n) (f : Fin n → Col k → Option (Fin n)) (out : Fin n → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) →\n          ((∑ i, (p i - 1) / 2) + 1) * (∏ i, p i) ≤ n",
+          "name": "FactorBound.Unanimity.phase_lower",
+          "solution": "PhaseBound.lean#L99",
+          "solution_sha256": "b8a0e4dcd6124af661c3e1d47182baf49ef057efc515df189d979d733f140d2b",
+          "statement_sha256": "0155b9417d245dbb443a8716c53b975631f76d22bcc8a946d72c3615eb5b23cf"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OrderChallenge.lean#L57",
+          "declaration": "theorem above_landau (k m : ℕ) (hk : 2 ≤ k) (hm : 1 ≤ m) :\n    ∃ b ≤ m, ∃ (h : ℕ → Bool) (q : Fin b) (δ : Fin b → Fin k → Fin b) (τ : Fin b → Bool),\n      Generates h q δ τ ∧\n      ∀ (n : ℕ) (s : Fin n) (f : Fin n → Col k → Option (Fin n)) (out : Fin n → Bool),\n        (∀ w, accepts s f out w ↔ equalAt h (w.foldl extend initial)) →\n        m^2 ≤ n ∧\n        ∀ (t : ℕ) (a : Fin t → ℕ), (∀ i, 0 < a i) → (∑ i, a i) ≤ m →\n          Finset.univ.lcm a + (if 2 ≤ m then 1 else 0) ≤ n",
+          "name": "FactorBound.above_landau",
+          "solution": "FactorOrder.lean#L11",
+          "solution_sha256": "9498c3013d5b5ede83e858529b3f2bc90fc5b6f20e34129994f59c93c266f738",
+          "statement_sha256": "87ff56e2815e4d8b419371f3ab88347669fc0fa9dbc8a5eb426cd1afc6ba6029"
+        }
+      ],
+      "title": "Fixed-base factor comparison beyond the maximum order of a permutation"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z05",
+  "tag": "factor-comparisons-v1.0.0",
+  "target_count": 53,
+  "title": "Factor comparisons and periodic layers",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}
