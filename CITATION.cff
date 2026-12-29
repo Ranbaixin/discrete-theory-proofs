@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Column-pair bounds and a five-row classification table"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-methods-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "For eight-dimensional binary codes of length 48 with nonzero weights in {20, 24, 28}, two results bound counts of pairs of positions with specified sums of column functionals. A third statement computes the extrema of a separate integer relaxation. For length 32 a finite argument checks the converse and distinctness for a table of twelve ordered tuples."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]

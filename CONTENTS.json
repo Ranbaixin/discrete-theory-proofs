@@ -1,0 +1,99 @@
+{
+  "edition": "M02",
+  "origins": {
+    "S12": {
+      "count": 18,
+      "revision": "65cef70985da4de3a410b1ee483a101c30137399",
+      "tree": "01e1183770a9b59b08c78e3d11ca55d896836776",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/65cef70985da4de3a410b1ee483a101c30137399"
+    },
+    "S15": {
+      "count": 14,
+      "revision": "1413dd346d0a31f045bc0fcfebb2364e8a7bd49c",
+      "tree": "fca7b14efdc996bc38a2260a88a8415b1d96db25",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c"
+    }
+  },
+  "projects": [
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "Tests48.fourLabels": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Challenge.lean#L12",
+          "signature": "theorem fourLabels (C : Code) (a b : C →+ ZMod 2) (d : Module.finrank (ZMod 2) C = 8)\n    (h : AllowedWeights C) (ha : a ≠ 0) (hb : b ≠ 0) (hne : a ≠ b) :\n    pairs C 0 + pairs C a + pairs C b + pairs C (a + b) ≤ 25",
+          "solution": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Solution.lean#L16"
+        },
+        "Tests48.oneLabel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Challenge.lean#L8",
+          "signature": "theorem oneLabel (C : Code) (a : C →+ ZMod 2) (d : Module.finrank (ZMod 2) C = 8)\n    (h : AllowedWeights C) (ha : a ≠ 0) :\n    pairs C 0 - 8 ≤ pairs C a ∧ pairs C a + pairs C 0 ≤ 16",
+          "solution": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Solution.lean#L11"
+        },
+        "Tests48.punctureTable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Challenge.lean#L16",
+          "signature": "theorem punctureTable :\n    (∀ z ≤ 3, IsGreatest {p : ℤ | admissible z p} 12) ∧\n    IsGreatest {p : ℤ | admissible 4 p} 9 ∧ ¬ ∃ p : ℤ, admissible 5 p",
+          "solution": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Solution.lean#L21"
+        }
+      },
+      "directory": "components/S12",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 10,
+      "replay_modules": 8,
+      "solution_module": "Solution"
+    },
+    {
+      "comparison": [
+        "Lean",
+        "con-ron (verified)",
+        "NanoDa"
+      ],
+      "declarations": {
+        "ThreeWeight.General.Clique32.constraints_iff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c/Challenge.lean#L22",
+          "signature": "theorem constraints_iff {a b c d e : ℕ} :\n    RowConstraints a b c d e ↔ (a, b, c, d, e) ∈ solutions",
+          "solution": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c/Clique32Exact.lean#L20"
+        },
+        "ThreeWeight.General.Clique32.twelve_distinct": {
+          "axioms": [],
+          "challenge": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c/Challenge.lean#L25",
+          "signature": "theorem twelve_distinct :\n    solutions.length = 12 ∧ solutions.Nodup",
+          "solution": "https://github.com/Ranbaixin/three-weight-code-involutions/blob/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c/Clique32Exact.lean#L29"
+        }
+      },
+      "directory": "components/S15",
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "negative_checks": 6,
+      "replay_modules": 4,
+      "solution_module": "Clique32Exact"
+    }
+  ],
+  "tag": "code-methods-v1.0.0",
+  "target_count": 5,
+  "title": "Column-pair bounds and a five-row classification table",
+  "version": "1.0.0"
+}
