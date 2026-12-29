@@ -2,7 +2,7 @@
 
 This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each Lean project has a fixed source commit, a comparison specification and its own build instructions.
 
-[Find a theorem](TARGETS.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
+[Find a theorem](TARGETS.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
 ## Scope of this edition
 
@@ -40,6 +40,8 @@ See the [component index](INDEX.md) to find fixed revisions, Palomar entries and
 See the [companion guide](GUIDE.md) for the twelve original source trees and related publications. Each project describes its own input assumptions.
 
 ## Check a download
+
+Our [replay guide](REPLAY.md) explains how to check imported proofs, including the ten components whose short replay instructions name only the root. Use [replay.py](replay.py) for an offline source check or for kernel replay and an axiom audit after building the selected component. The release attachments are unchanged.
 
 Fetch the named ZIP and SHA256SUMS attached to the same release. Run `sha256sum -c SHA256SUMS` before extracting. Inside the extracted directory run `python3 -IB check.py` for an offline cross-check of the source inventory. Follow the included README for the separate build, replay or experimental steps. To check ZIPs saved in one directory, download [DOWNLOADS.sha256](DOWNLOADS.sha256) from this index and run `sha256sum --check --ignore-missing DOWNLOADS.sha256` there. Verify that your chosen filenames all appear in the output.
 
