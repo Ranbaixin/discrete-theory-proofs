@@ -1,0 +1,91 @@
+{
+  "components": {
+    "N1": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [],
+      "lean_pool_target_count": 0,
+      "registry": null,
+      "revision": "56c35d8a8bb03e458a2beb24ba290d71daf318e6",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation",
+      "summary": "Each prime p <= x contributes to W(x) its largest power at most x divided by p. The sum of W(2^n)/2^n over 0 <= n < N is at most 31N/16. For N positive, more than N/32 terms are below 2. Each [M,32M] contains an exponent with ratio below 2. For all natural B,r there is a D such that every exponent interval [M,M+D] with M natural contains n with W(x) > Bx for all integers x in [2^n,2^(n+r)]. Thus W(x)/x on natural inputs is unbounded and does not tend to positive infinity.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OscillationChallenge.lean#L20",
+          "declaration": "theorem dyadic_mean (N : ℕ) :\n    ∑ n ∈ range N, (W (2^n) : ℝ) / 2^n ≤ (31/16) * (N:ℝ)",
+          "name": "PrimePowerOsc.dyadic_mean",
+          "solution": "Oscillation.lean#L18",
+          "solution_sha256": "afd7c0c523c7eaa718028dd7427226cb5827126563f9a9eea66da949974a9201",
+          "statement_sha256": "945e70d2eb1d696120ebc3c7c1dd4aa86567f1c5401e357d1bf515b17eaa25c9"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OscillationChallenge.lean#L23",
+          "declaration": "theorem density (N : ℕ) (hn : 0 < N) :\n    N < 32 * #{n ∈ range N | W (2^n) < 2*2^n}",
+          "name": "PrimePowerOsc.density",
+          "solution": "Mean.lean#L41",
+          "solution_sha256": "086a299793347dee3eece077da6e7271a45ac28ab2c524d973a856addbf6714c",
+          "statement_sha256": "bbc88094fc8802f3dbba3c589f02e9cc783564c100abadf7ff532fddd472088e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OscillationChallenge.lean#L26",
+          "declaration": "theorem small (M : ℕ) : ∃ n : ℕ, M ≤ n ∧ n ≤ 32*M ∧ W (2^n) < 2 * 2^n",
+          "name": "PrimePowerOsc.small",
+          "solution": "Oscillation.lean#L23",
+          "solution_sha256": "afd7c0c523c7eaa718028dd7427226cb5827126563f9a9eea66da949974a9201",
+          "statement_sha256": "93a82a942ca2327e285811bad62a7f7a9d76526f280cb5469e980c8311ced014"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OscillationChallenge.lean#L28",
+          "declaration": "theorem plateaux (B r : ℕ) : ∃ D : ℕ, ∀ M : ℕ, ∃ n : ℕ, M ≤ n ∧ n ≤ M+D ∧\n    ∀ x : ℕ, 2^n ≤ x → x ≤ 2^(n+r) → B*x < W x",
+          "name": "PrimePowerOsc.plateaux",
+          "solution": "Oscillation.lean#L26",
+          "solution_sha256": "afd7c0c523c7eaa718028dd7427226cb5827126563f9a9eea66da949974a9201",
+          "statement_sha256": "20b2952f843591baf15cddcb0d31afe0b4653ed3657877e396a2fbe86a76667a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OscillationChallenge.lean#L31",
+          "declaration": "theorem no_escape :\n    ¬ Filter.Tendsto (fun x : ℕ => (W x : ℝ) / x) Filter.atTop Filter.atTop",
+          "name": "PrimePowerOsc.no_escape",
+          "solution": "Oscillation.lean#L38",
+          "solution_sha256": "afd7c0c523c7eaa718028dd7427226cb5827126563f9a9eea66da949974a9201",
+          "statement_sha256": "e4ef434caaa42a8abdf6d9b93b8f6bf96c04207377c668b0553d1c4cf18e5c5c"
+        }
+      ],
+      "title": "Dyadic oscillation of a sum of maximal prime powers"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z07",
+  "tag": "prime-power-sums-v1.0.0",
+  "target_count": 5,
+  "title": "Dyadic oscillation of a sum of prime powers",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}
