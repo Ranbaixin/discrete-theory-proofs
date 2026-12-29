@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Fibonacci shifts and linear representations"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "A partial output automaton reads a position in most-significant-digit-first Zeckendorf notation. The shift is a separate parameter. F1 counts the states for every shift, with two and three states at shifts zero and one. F2 and F3 minimize the linear dimension of the resulting counting function. Over the nonnegative integers the dimension is six when illegal shift words are unconstrained and nine when their value must be zero. F4 and F5 count and sum the minima, including a final incomplete length block. See F6 for the precise assumptions on a general semiring."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]

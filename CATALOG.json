@@ -1,0 +1,429 @@
+{
+  "components": {
+    "F1": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "869c2f9382bc4f211ae677ae48fe31542261a837",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1525"
+        },
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000029&version=1",
+      "revision": "39effc94c79cf8218fb2514ee0cf3827a934e4cc",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd",
+      "summary": "For a shift s at least two of length k, the minimum number of states on most-significant-digit-first Zeckendorf inputs is k plus the least Fibonacci index in F(k+2)-1-s, using k for zero deficit. Shifts zero and one need two and three states. Two fixed ten-dimensional nonnegative integer matrices compute these minima from the digits of the shift, including leading zeros. Requiring rejection of every illegal input leaves the minima unchanged.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L44",
+          "declaration": "theorem exact_msd (s : ℕ) (hs : 2 ≤ s) :\n    let k := s.greatestFib - 1\n    let d := fib (k+2) - 1 - s\n    IsLeast {n : ℕ | ∃ A : Machine n, Generates A s}\n      (k + d.zeckendorf.getLast?.getD k)",
+          "name": "FibShift.exact_msd",
+          "solution": "Solution.lean#L16",
+          "solution_sha256": "064098738f1eb68c25f8cfde803e4332148db13bcdfe25c6aedb1c544358cb39",
+          "statement_sha256": "4767f8e972659c2e305d4580fa9db4f9d07a40f6db9fe58a4adf690697cbf03a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L51",
+          "declaration": "theorem small_msd :\n    IsLeast {n : ℕ | ∃ A : Machine n, Generates A 0} 2 ∧\n    IsLeast {n : ℕ | ∃ A : Machine n, Generates A 1} 3",
+          "name": "FibShift.small_msd",
+          "solution": "Solution.lean#L29",
+          "solution_sha256": "064098738f1eb68c25f8cfde803e4332148db13bcdfe25c6aedb1c544358cb39",
+          "statement_sha256": "76e54dee59fd3519d54c404c49b6e9a4e3428fba85032f043b0ca1566f53ec1a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L60",
+          "declaration": "theorem fibonacci_regular :\n    ∃ (M : Bool → Fin 10 → Fin 10 → ℕ) (v t : Fin 10 → ℕ),\n      ∀ w, OK w → IsLeast {n : ℕ | ∃ A : Machine n, Generates A (value w)}\n        (∑ j, t j * act M v w j)",
+          "name": "FibShift.fibonacci_regular",
+          "solution": "Solution.lean#L43",
+          "solution_sha256": "064098738f1eb68c25f8cfde803e4332148db13bcdfe25c6aedb1c544358cb39",
+          "statement_sha256": "90a457674551c9406fa8fe8d19f4f647fd9716910f81b32b14b03ee573c6ae29"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L65",
+          "declaration": "theorem exact_domain (s : ℕ) :\n    ∃ n : ℕ, IsLeast {k : ℕ | ∃ A : Machine k, Generates A s} n ∧\n      IsLeast {k : ℕ | ∃ A : Machine k, Generates A s ∧ ∀ w, ¬ OK w → run A w = none} n",
+          "name": "FibShift.exact_domain",
+          "solution": "Solution.lean#L56",
+          "solution_sha256": "064098738f1eb68c25f8cfde803e4332148db13bcdfe25c6aedb1c544358cb39",
+          "statement_sha256": "1dbe1d58b4d7958652d0d78821290eab39142b9006dcb84b4b34cf15ef3a46dc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L75",
+          "declaration": "theorem morphic_word (r : ℕ) :\n    (fibPrefix r).length = fib (r+2) ∧\n    ∀ i : ℕ, i < fib (r+2) →\n      (fibPrefix r)[i]? = some (decide (i.zeckendorf.getLast? = some 2))",
+          "name": "FibShift.morphic_word",
+          "solution": "Solution.lean#L114",
+          "solution_sha256": "064098738f1eb68c25f8cfde803e4332148db13bcdfe25c6aedb1c544358cb39",
+          "statement_sha256": "03c6cd1503e4130d6302adc3a37be180e3fd5b48c128cc4c35bdc0148fd4c391"
+        }
+      ],
+      "title": "Common suffixes and the exact state complexity of Fibonacci shifts"
+    },
+    "F2": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000027&version=1",
+      "revision": "ede20e6a9c08dd05a027da039ea859802c85f6d4",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/ede20e6a9c08dd05a027da039ea859802c85f6d4/results/fibonacci-nine",
+      "summary": "A legal shift numeral is read most significant digit first, with arbitrary leading zeros and the empty word allowed. Its value in this series is the minimum state count of a partial output machine generating the shifted Fibonacci word on all legal position numerals. The series assigns zero to every shift numeral containing 11. Its least linear representation dimension over the nonnegative integers is nine. The lower bound uses a nine by nine Hankel submatrix with a verified right inverse modulo two.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "HankelChallenge.lean#L62",
+          "declaration": "theorem minimal_dimension : IsLeast Dimensions 9",
+          "name": "FibShift.ZeroExtension.minimal_dimension",
+          "solution": "Hankel.lean#L105",
+          "solution_sha256": "008080d7256100f3793ed1e2ce7b9dfcedca1f017b6455cffcefd0c90a0f2191",
+          "statement_sha256": "1249e6c262956a9becb530ecf2df6459595492adc8fd707ebb4ef0909b73ec6d"
+        }
+      ],
+      "title": "The zero-extended state complexity of Fibonacci shifts has least linear dimension nine"
+    },
+    "F3": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000159&version=1",
+      "revision": "3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring",
+      "summary": "For a legal Zeckendorf shift word, take the least number of states of a partial output machine generating the shifted Fibonacci word on every legal position numeral. Input is most significant digit first, with arbitrary leading zeros and the empty word allowed. If invalid shift words are unconstrained, this function has least linear representation dimension six over the nonnegative integers. Over every nontrivial commutative ring, its natural-number values cast to the ring have least dimension six under that convention and nine if all invalid shift words must score zero.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OverChallenge.lean#L96",
+          "declaration": "theorem minimal_dimension : IsLeast Dimensions 6",
+          "name": "FibShift.LegalSeries.minimal_dimension",
+          "solution": "LegalRank.lean#L101",
+          "solution_sha256": "eb57d5d53b94ab26dd8b5ea6f8c8a7785bf0a240e8c5ba16b50b6d9d7c99f372",
+          "statement_sha256": "1b14783b3d208d77eca429d6d208f8f48f7112d31689dc4871ace536591d2452"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OverChallenge.lean#L70",
+          "declaration": "theorem minimal_zero (R : Type*) [CommRing R] [Nontrivial R] :\n    IsLeast (ZeroDimensions R) 9",
+          "name": "FibShift.Over.minimal_zero",
+          "solution": "OverRing.lean#L155",
+          "solution_sha256": "18f19bc29742407a96d954dc478e9dea3204b65bb5d3924eb5c31a6e074ae7bd",
+          "statement_sha256": "3b5f8e470df70c41a2c65e16bf5e0ef60f6199485635e6300878d6bf6874361f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "OverChallenge.lean#L73",
+          "declaration": "theorem minimal_legal (R : Type*) [CommRing R] [Nontrivial R] :\n    IsLeast (LegalDimensions R) 6",
+          "name": "FibShift.Over.minimal_legal",
+          "solution": "OverRing.lean#L168",
+          "solution_sha256": "18f19bc29742407a96d954dc478e9dea3204b65bb5d3924eb5c31a6e074ae7bd",
+          "statement_sha256": "7e8cedd5cbaeddcf3a9efd4490ed41f9bf45fe200d5979f646db9b983222329b"
+        }
+      ],
+      "title": "Linear dimensions six and nine for the state complexity of Fibonacci shifts"
+    },
+    "F4": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 6,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000160&version=1",
+      "revision": "4519c5a357499249b727accfb11424924063e07b",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution",
+      "summary": "For k >= 2 and F(k+1) <= s < F(k+2), the least state count for shift s ranges from k+2 to 2k. Only the final shift attains 2k. For 2 <= j <= k, exactly F(k-j+2) shifts require at least k+j states. For 2 <= j < k, exactly F(k-j) require k+j states. The sum of the minima plus two is (k+2)F(k)+F(k+1). Partial machines read legal padded Zeckendorf position words most significant digit first.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L50",
+          "declaration": "theorem bounds (k s : ℕ) (hk : 2 ≤ k) (hs : s ∈ Ico (fib (k+1)) (fib (k+2))) :\n    k+2 ≤ states s ∧ states s ≤ 2*k",
+          "name": "FibShift.Distribution.bounds",
+          "solution": "Distribution.lean#L145",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "3e1bfc7e6b0c5179067ef99b9dc3623e418b996cffaf9b81328b65cc13c43613"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L53",
+          "declaration": "theorem endpoints (k : ℕ) (hk : 2 ≤ k) :\n    (∃ s ∈ Ico (fib (k+1)) (fib (k+2)), states s = k+2) ∧\n    states (fib (k+2)-1) = 2*k",
+          "name": "FibShift.Distribution.endpoints",
+          "solution": "Distribution.lean#L204",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "82e07001b84acd5065ccd548efbd231d69ee74d309ab31dc5e83335acfe16fa5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L57",
+          "declaration": "theorem last_iff (k s : ℕ) (hk : 2 ≤ k) (hs : s ∈ Ico (fib (k+1)) (fib (k+2))) :\n    states s = 2*k ↔ s = fib (k+2)-1",
+          "name": "FibShift.Distribution.last_iff",
+          "solution": "Distribution.lean#L165",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "96fefa0cc2bf608ab8e0383bab0deaf53d4b6c06080dc5585c1dbf57617fc671"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L60",
+          "declaration": "theorem tail (k j : ℕ) (hj : 2 ≤ j) (le : j ≤ k) :\n    ((Ico (fib (k+1)) (fib (k+2))).filter (fun s => k+j ≤ states s)).card =\n    fib (k-j+2)",
+          "name": "FibShift.Distribution.tail",
+          "solution": "Distribution.lean#L100",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "3e133e8a9f2f3638ccaf7ead828ca6dca3a90946f2b5db7b506020f4add01727"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L64",
+          "declaration": "theorem frequency (k j : ℕ) (hj : 2 ≤ j) (lt : j < k) :\n    ((Ico (fib (k+1)) (fib (k+2))).filter (fun s => states s = k+j)).card =\n    fib (k-j)",
+          "name": "FibShift.Distribution.frequency",
+          "solution": "Distribution.lean#L179",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "965884d386904581c4858f32f9887b4ecb0c0184111c6d4a782cb0a858dd9070"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistributionChallenge.lean#L68",
+          "declaration": "theorem total (k : ℕ) (hk : 2 ≤ k) :\n    (∑ s ∈ Ico (fib (k+1)) (fib (k+2)), states s) + 2 =\n    (k+2)*fib k + fib (k+1)",
+          "name": "FibShift.Distribution.total",
+          "solution": "Distribution.lean#L242",
+          "solution_sha256": "0977d166e11a9308709a25cc1d430cba1a0ed947ce67545a0b972747ff1ef0d8",
+          "statement_sha256": "030b01fb464a4ab774e0857dc3fc5b7b943ad2486999df2254e70e882401f0f1"
+        }
+      ],
+      "title": "The distribution of state counts for shifts of the Fibonacci word"
+    },
+    "F5": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000161&version=1",
+      "revision": "91e939f73808391b7521237fceb88a0fe1583f18",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix",
+      "summary": "For each shift s from 2 through X, subtract its Zeckendorf length from the minimum number of states of a partial output machine reading legal padded positions most significant digit first. For every integer X >= 2 we give exact tail counts and the sum of these excesses, including when the final Fibonacci block is incomplete. Tails above the digit length K of X vanish. For K >= 3 a correction word of weight h occurs for some cutoff of length K exactly when 2h+2 <= K.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AggregateChallenge.lean#L55",
+          "declaration": "theorem all_prefixes (X : ℕ) (l : 2 ≤ X) :\n    let K := X.greatestFib - 1\n    (X+1 = fib (K+2) ∧\n      (∀ j, 2 ≤ j → j ≤ K → counts (X+1) j + 2 = fib (K-j+4)) ∧\n      mass X + 2*K + 1 = 2*(X-1) + fib (K+3)) ∨\n    (∃ z : Word, OK z ∧ z.length = K-2 ∧ X+2+value z = fib (K+2) ∧\n      (∀ j, 2 ≤ j → j ≤ K → counts (X+1) j + 3 + value (z.drop (j-2)) = fib (K-j+4)) ∧\n      mass X + 3*(K-2) + ev 3 z + 5 =\n        2*(X-1) + fib (K+3) + 2*(z.filter id).length)",
+          "name": "FibShift.Distribution.all_prefixes",
+          "solution": "Aggregate.lean#L45",
+          "solution_sha256": "82e8b3c08f47690ced276f003419d8d21a465fead69265fe6c6603cec475a299",
+          "statement_sha256": "fa30d54cf63897ca691f93edab05ef019451f7834e73ed58718a0e30c049271e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AggregateChallenge.lean#L65",
+          "declaration": "theorem outside (X j : ℕ) (l : 2 ≤ X) (hj : X.greatestFib-1 < j) :\n    counts (X+1) j = 0",
+          "name": "FibShift.Distribution.outside",
+          "solution": "Aggregate.lean#L31",
+          "solution_sha256": "82e8b3c08f47690ced276f003419d8d21a465fead69265fe6c6603cec475a299",
+          "statement_sha256": "8808cb80454e5f34714f8838303e4c3e7cd8ff269d2ae5a236ebca5ced9e7ec8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AggregateChallenge.lean#L68",
+          "declaration": "theorem cutoff_weights (k h : ℕ) (hk : 3 ≤ k) :\n    (∃ X ∈ Ico (fib (k+1)) (fib (k+2)), ∃ z : Word, OK z ∧ z.length = k-2 ∧\n        X + 2 + value z = fib (k+2) ∧ (z.filter id).length = h) ↔ 2*h+2 ≤ k",
+          "name": "FibShift.Distribution.cutoff_weights",
+          "solution": "Aggregate.lean#L100",
+          "solution_sha256": "82e8b3c08f47690ced276f003419d8d21a465fead69265fe6c6603cec475a299",
+          "statement_sha256": "68660633ff29abaea3c8952c385f9c1ad6fb7a8ecf26716194770d38fd7df412"
+        }
+      ],
+      "title": "Exact counts and sums for Fibonacci shifts up to any cutoff"
+    },
+    "F6": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": null,
+      "revision": "333ed3351e4d861eb4aee74f33034c6c95802286",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold",
+      "summary": "The series takes a legal shift to the minimum state count of its shifted Fibonacci generator. Over a nontrivial commutative semiring distinguishing successive natural numbers the minimum linear dimensions are six for unrestricted illegal shifts and nine for the zero extension. For any nontrivial commutative semiring, even without the separation assumption, the former minimum is one exactly when 3 = 4 in the semiring. When 4 = 5 the zero extension needs exactly two coordinates, and the unrestricted minimum is two if 3 differs from 4.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ThresholdChallenge.lean#L72",
+          "declaration": "theorem zero_separated (R : Type u_2) [CommSemiring R]\n    (sep : ∀ z : ℕ, ((z + 1 : ℕ) : R) ≠ (z : R)) :\n    IsLeast (ZeroDimensions R) 9",
+          "name": "FibShift.Over.zero_separated",
+          "solution": "Distinct.lean#L47",
+          "solution_sha256": "9535605daa7991230da5f436c411e6c343d4547ab251d8e1e8d81ba4c282761a",
+          "statement_sha256": "298bfc3159512bf30e68a1eb0a5c6b8733c48b24ae5c0f3453999cca16d04702"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ThresholdChallenge.lean#L76",
+          "declaration": "theorem legal_separated (R : Type u_2) [CommSemiring R]\n    (sep : ∀ z : ℕ, ((z + 1 : ℕ) : R) ≠ (z : R)) :\n    IsLeast (LegalDimensions R) 6",
+          "name": "FibShift.Over.legal_separated",
+          "solution": "Distinct.lean#L61",
+          "solution_sha256": "9535605daa7991230da5f436c411e6c343d4547ab251d8e1e8d81ba4c282761a",
+          "statement_sha256": "43002d5e2bf4fd7e7be955812f353216f2c8a99591412d91cf33724895fe85a1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ThresholdChallenge.lean#L80",
+          "declaration": "theorem one_iff (R : Type u_2) [CommSemiring R] [Nontrivial R] :\n    IsLeast (LegalDimensions R) 1 ↔ (3 : R) = 4",
+          "name": "FibShift.Over.one_iff",
+          "solution": "SharpCount.lean#L101",
+          "solution_sha256": "44cedbf7da12cd2b2af10eab5613b022ff04d9ff2fa1968ddf2befe7a0acd745",
+          "statement_sha256": "5c7f5c3489fbfcbf299078231d83a0eb492849321539d9eb78a0936a777c9b83"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ThresholdChallenge.lean#L83",
+          "declaration": "theorem legal_two (R : Type u_2) [CommSemiring R] [Nontrivial R]\n    (e : (4 : R) = 5) (ne : (3 : R) ≠ 4) : IsLeast (LegalDimensions R) 2",
+          "name": "FibShift.Over.legal_two",
+          "solution": "SharpCount.lean#L107",
+          "solution_sha256": "44cedbf7da12cd2b2af10eab5613b022ff04d9ff2fa1968ddf2befe7a0acd745",
+          "statement_sha256": "0aae0b0126c78dbf97fff66152032352f939377e0478c85ae7b2f0a4b3053de0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ThresholdChallenge.lean#L86",
+          "declaration": "theorem zero_low (R : Type u_2) [CommSemiring R] [Nontrivial R]\n    (e : (4 : R) = 5) : IsLeast (ZeroDimensions R) 2",
+          "name": "FibShift.Over.zero_low",
+          "solution": "SharpCount.lean#L39",
+          "solution_sha256": "44cedbf7da12cd2b2af10eab5613b022ff04d9ff2fa1968ddf2befe7a0acd745",
+          "statement_sha256": "0b2ae4129f21742bff9235c62a96b952d9e231272c155d0f9bc1e05fc92b0a7b"
+        }
+      ],
+      "title": "Linear dimensions of Fibonacci shift counts over commutative semirings"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z03",
+  "tag": "fibonacci-shifts-v1.0.0",
+  "target_count": 23,
+  "title": "Fibonacci shifts and linear representations",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}
