@@ -1,23 +1,27 @@
-# Discrete Theory · Lean proofs
+# Finite experiments and certificate generators for automatic sequences
 
-This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each project has a fixed source commit, a comparison specification and its own build instructions.
+These programs reconstruct suffix witnesses, compare factors under different input conventions, check finite Tribonacci graphs and generate two fixed sets of Lean certificates.
 
-## Browse the collections
+## What each program checks
 
-The links below lead to the original source projects. Samples illustrate the scope of each collection.
+- [S5](components/S5/README.md) checks legal-suffix witnesses for 513 Fibonacci shifts and a finite calculation with addition capped at five. For the general theorems see the [Fibonacci collection](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0).
+- [S6](components/S6/README.md) treats two factor comparison experiments. Reachable pairs in a construction and the states of a minimal automaton measure different quantities. The aligned complete automata include the empty right language.
+- [S8](components/S8/README.md) checks selected finite graphs, neighbouring shifts and arithmetic using the exact [version 3 TeX source](https://aixiv.online/src/2612.10257v3) as data. Such checks alone give no asymptotic or minimal recurrence result.
+- [S11](components/S11/README.md) regenerates 39 certificate files or 41 with shifts 44 and 81. It does not generate later extensions or run Lean.
 
-|Collection|Example at its fixed revision|
-|---|---|
-|Fibonacci shifts and linear representations|[F1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd)|
-|Binary codes of length 48 and their column geometry|[P1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8)|
-|Binary codes of lengths 31 and 32|[B18](https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32)|
-|Cubic Boolean functions and bounds for binary codes|[B1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48)|
-|State counts for d-bonacci and Tribonacci shifts|[T2](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci)|
-|Factor comparisons and periodic layers|[T7R](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor)|
-|Colour-preserving switches and interpolation|[B13](https://github.com/Ranbaixin/three-weight-code-involutions/tree/13e2b7fdbfef9f06c5801627ee7016cc14a3825e/results/switch-motion)|
-|Dyadic oscillation of a sum of prime powers|[N1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation)|
-|Farthest cosets of punctured simplex codes|[B25](https://github.com/Ranbaixin/three-weight-code-involutions/tree/545de9f6c39a363af142080f3f0cd23e7b8b3e45/results/simplex-cosets)|
+## Source revisions
 
-## Credit and scope
+- [S5](components/S5/README.md) · [`4c38100251c410d155a53e7af5a67d3931de867f`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4c38100251c410d155a53e7af5a67d3931de867f)
+- [S6](components/S6/README.md) · [`d5ca3c77aea67979d74338c3c1a10bc096ed5651`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d5ca3c77aea67979d74338c3c1a10bc096ed5651)
+- [S8](components/S8/README.md) · [`57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b)
+- [S11](components/S11/README.md) · [`1c81874731edf902a26eaaace619e2756c6a7608`](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1c81874731edf902a26eaaace619e2756c6a7608)
 
-Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [MIT license](LICENSE). The collection records source versions and formal checks. No claim of priority or journal peer review is made.
+## Reproduction
+
+From the top directory of a clean copy run `python3 -IB check.py` with Python 3.10 or later. This offline check verifies the inventory. To reproduce any calculation, use a fresh copy of the individual directory and follow its README. Check the stated input versions and checksums first. The programs have different data requirements. Their results refer to specific inputs and counting conventions.
+
+## Citation and credits
+
+Use the release tag in [CITATION.cff](CITATION.cff) and cite the individual sources relevant to your work. [CONTENTS.json](CONTENTS.json) identifies the original commits. [CREDITS.md](CREDITS.md) records provenance and AI assistance.
+
+The software in this collection is distributed under the terms in [LICENSES.md](LICENSES.md).

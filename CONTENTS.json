@@ -1,0 +1,32 @@
+{
+  "edition": "U02",
+  "origins": {
+    "S11": {
+      "count": 5,
+      "revision": "1c81874731edf902a26eaaace619e2756c6a7608",
+      "tree": "ea304d014549c3b57d2f2665833c353f57b6077e",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1c81874731edf902a26eaaace619e2756c6a7608"
+    },
+    "S5": {
+      "count": 10,
+      "revision": "4c38100251c410d155a53e7af5a67d3931de867f",
+      "tree": "54555572ec6738acadd33d8d02621a51253abfb4",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4c38100251c410d155a53e7af5a67d3931de867f"
+    },
+    "S6": {
+      "count": 9,
+      "revision": "d5ca3c77aea67979d74338c3c1a10bc096ed5651",
+      "tree": "07991e3cd503e07887fd29ab110bca8d721377a2",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d5ca3c77aea67979d74338c3c1a10bc096ed5651"
+    },
+    "S8": {
+      "count": 13,
+      "revision": "57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b",
+      "tree": "dd559dd1775ee5b554c5b39eb1d98cd4af51ba23",
+      "url": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b"
+    }
+  },
+  "tag": "automata-reproduction-v1.0.0",
+  "title": "Finite experiments and certificate generators for automatic sequences",
+  "version": "1.0.0"
+}

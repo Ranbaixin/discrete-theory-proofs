@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for software development, prior work and AI use. See LICENSES.md for the terms applicable to each file."
+title: "Finite experiments and certificate generators for automatic sequences"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "These programs reconstruct suffix witnesses, compare factors under different input conventions, check finite Tribonacci graphs and generate two fixed sets of Lean certificates."
+keywords: ["discrete mathematics", "reproducible computation", "finite checks"]
