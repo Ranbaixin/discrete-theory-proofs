@@ -1,0 +1,1521 @@
+{
+  "collections": {
+    "Z01": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "2907385ec028fdb37041f42a716d7ae694c5eb8929bd5f368dd0041c3f8fa180",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/binary-codes-48-v1.0.0/SHA256SUMS"
+        },
+        "binary-codes-48-v1.0.0.zip": {
+          "sha256": "51bbddca51752a9009e0bd6b3e8c6d8abc952f4e1baa2386b3dee445c9cdfa59",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/binary-codes-48-v1.0.0/binary-codes-48-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/CATALOG.json",
+      "commit": "822fe6d5229d64ed12064119b7cece767b77251c",
+      "components": {
+        "B11R": {
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B11R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000151&version=1",
+          "revision": "6bf7ca0d2693bb620a53fc97b361f1eb0d81df24",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B11R/LineSharp.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line",
+          "targets": [
+            "noProjective43",
+            "lineMaximum"
+          ],
+          "title": "Four coordinate positions on an affine line in a binary code of length 48"
+        },
+        "B15": {
+          "direct": 6,
+          "ports": [
+            {
+              "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B15/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000092&version=1",
+          "revision": "bf874f1c308772527960d20506abfce3b35f74b4",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B15/PlaneSpectrum.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/bf874f1c308772527960d20506abfce3b35f74b4/results/flat-extensions",
+          "targets": [
+            "FlatPlane.gap",
+            "FlatPlane.both",
+            "FlatGap.doubles",
+            "FlatGap.fano",
+            "FlatGap.all_matched",
+            "FlatPlane.spectrum"
+          ],
+          "title": "The extension spectrum of six-position planes in binary codes of length 48"
+        },
+        "B2": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "5b0a63d6466fb7945584dff299e205c129858db7",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1528"
+            },
+            {
+              "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B2/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000131&version=1",
+          "revision": "3934af210549baf2634fa865643a2f10c584e88f",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B2/ExactSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4",
+          "targets": [
+            "collisionExtrema"
+          ],
+          "title": "Sharp column collision and central weight bounds at length 48"
+        },
+        "B3": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "5b0a63d6466fb7945584dff299e205c129858db7",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1528"
+            },
+            {
+              "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B3/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000028&version=1",
+          "revision": "bebc54f8fbc8b26e5ab3e537dbdce712a244a63e",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B3/PlaneSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six",
+          "targets": [
+            "planeMaximum"
+          ],
+          "title": "Six coordinate positions on an affine plane in the dual of a binary code"
+        },
+        "B9S": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B9S/README.md",
+          "registry": null,
+          "revision": "a9e42d8936228455bd95b872dfe47c54418d71a0",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/B9S/TranslateSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count",
+          "targets": [
+            "Triple48.totals"
+          ],
+          "title": "Translated column triples in binary codes of length 48 and dimension eight"
+        },
+        "C2-L": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "2f2ae08d111e87acc59331f70f0ba69a1afa01d4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1571"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/C2-L/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000149&version=1",
+          "revision": "5a26bf18f66075e6efeeed538b67d2afe33152e6",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/C2-L/Solution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy",
+          "targets": [
+            "Flag48.two_flags"
+          ],
+          "title": "Compatible optimal flags of two binary codes at length 48"
+        },
+        "P1": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "f04f2c54e06d0fffa0ccaba0f12fc61ea9cb6864",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1531"
+            },
+            {
+              "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/P1/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000080&version=1",
+          "revision": "07725e890628d3189b0e930a7cffec02674656d8",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/P1/CompleteSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8",
+          "targets": [
+            "ThreeWeight.maximum_arbitrary_columns",
+            "ThreeWeight.arbitrary_dimension_bound",
+            "ThreeWeight.maximum_arbitrary_three"
+          ],
+          "title": "A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28"
+        },
+        "P2m": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/P2m/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000026&version=1",
+          "revision": "1564bbd9686c0a7440ae3596ec4eedbd840dfe96",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/components/P2m/SharpSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/1564bbd9686c0a7440ae3596ec4eedbd840dfe96/results/selfsharp48",
+          "targets": [
+            "ThreeWeight.maximum_self_complementary_arbitrary"
+          ],
+          "title": "A sharp bound for doubly even self-complementary binary codes of length 48"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/822fe6d5229d64ed12064119b7cece767b77251c/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/binary-codes-48-v1.0.0",
+      "tag": "binary-codes-48-v1.0.0",
+      "title": "Binary codes of length 48 and their column geometry",
+      "version": "1.0.0"
+    },
+    "Z02": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "0bc2e2f5327c9ca82f6e89067e0d6a5c79a33cdefc260ec31d374c9ea98230ab",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/short-binary-codes-v1.0.0/SHA256SUMS"
+        },
+        "short-binary-codes-v1.0.0.zip": {
+          "sha256": "da7985c5d9585e847ae6b19b25ffbc77de6076bcdde5e7d3aff5dc0d41cb6761",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/short-binary-codes-v1.0.0/short-binary-codes-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/CATALOG.json",
+      "commit": "3f6b1fef0c61dcb946f52b30f83f9bcf97644594",
+      "components": {
+        "B18": {
+          "direct": 20,
+          "ports": [
+            {
+              "merge": "eed2f92e0674e982417f2b9ef56bad947f2a3654",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1529"
+            },
+            {
+              "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+            },
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B18/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000088&version=1",
+          "revision": "b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B18/Complete32.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32",
+          "targets": [
+            "ThreeWeight.General.square_bound",
+            "ThreeWeight.General.length32_pair_criterion",
+            "ThreeWeight.General.Sharp32.optimal",
+            "ThreeWeight.General.Sharp32.spectrum",
+            "ThreeWeight.General.Sharp32.extension_spec",
+            "ThreeWeight.General.Sharp32.selfComplementary",
+            "ThreeWeight.General.Sharp32.extended_spectrum",
+            "ThreeWeight.General.Sharp32.complement_iff",
+            "ThreeWeight.General.Sharp32.two_parents",
+            "ThreeWeight.General.Sharp32.equivalence_criterion",
+            "ThreeWeight.General.Sharp32.four_classes",
+            "ThreeWeight.General.Sharp32.class_size",
+            "ThreeWeight.General.Parent32.short_optimal",
+            "ThreeWeight.General.Parent32.forced",
+            "ThreeWeight.General.Parent32.optimal_parents",
+            "ThreeWeight.General.Group32.parent_automorphisms",
+            "ThreeWeight.General.Group32.complement_automorphisms",
+            "ThreeWeight.General.Group32.parent_count",
+            "ThreeWeight.General.Group32.complement_count",
+            "ThreeWeight.General.Group32.same_group"
+          ],
+          "title": "Four equivalence classes of extremal binary three-weight codes of length 32"
+        },
+        "B19": {
+          "direct": 28,
+          "ports": [
+            {
+              "merge": "eed2f92e0674e982417f2b9ef56bad947f2a3654",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1529"
+            },
+            {
+              "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+            },
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B19/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000089&version=1",
+          "revision": "70b018a91c5991613918af09e6b358010a866490",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B19/ShortSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31",
+          "targets": [
+            "ThreeWeight.General.Base31.forced",
+            "ThreeWeight.General.Distance31.optimal",
+            "ThreeWeight.General.Distance31.profile",
+            "ThreeWeight.General.Distance31.parent_iff",
+            "ThreeWeight.General.Distance31.unique_extension",
+            "ThreeWeight.General.Distance31.labelled_bijection",
+            "ThreeWeight.General.Distance31.symmetry",
+            "ThreeWeight.General.Distance31.cyclic_classes",
+            "ThreeWeight.General.Distance31.labelled_per_class",
+            "ThreeWeight.General.Distance31.labelled_count",
+            "ThreeWeight.General.CyclicMass.per_class",
+            "ThreeWeight.General.CyclicMass.all_cyclic",
+            "ThreeWeight.General.Distance31.radius",
+            "ThreeWeight.General.Distance31.deepest_iff",
+            "ThreeWeight.General.Distance31.outer_distances",
+            "ThreeWeight.General.Distance31.farthest_count",
+            "ThreeWeight.General.BinaryDual.macWilliams",
+            "ThreeWeight.General.BinaryDual.spectrum31",
+            "ThreeWeight.General.BinaryDual.spectrum32",
+            "ThreeWeight.General.BinaryDual.dual31",
+            "ThreeWeight.General.BinaryDual.dual32",
+            "ThreeWeight.General.BinaryDual.design31",
+            "ThreeWeight.General.BinaryDual.design32",
+            "ThreeWeight.General.BinaryDual.hamming",
+            "ThreeWeight.General.BinaryDual.packing31",
+            "ThreeWeight.General.BinaryDual.packing32",
+            "ThreeWeight.General.BinaryDual.radius31",
+            "ThreeWeight.General.BinaryDual.radius32"
+          ],
+          "title": "Optimal binary linear codes of length 31, their extensions and duals"
+        },
+        "B20R2": {
+          "direct": 30,
+          "ports": [
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B20R2/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000153&version=1",
+          "revision": "091ed00cb3a73479eff9cb6dc79dedcc3e699905",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B20R2/LayersSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32",
+          "targets": [
+            "ThreeWeight.Layers.Design32.point_design",
+            "ThreeWeight.Layers.Design32.pair_design",
+            "ThreeWeight.Layers.Design32.triple_design",
+            "ThreeWeight.Layers.Design32.intersection_numbers",
+            "ThreeWeight.Layers.Design32.split12_count",
+            "ThreeWeight.Layers.Design32.split16_count",
+            "ThreeWeight.Layers.Design32.split20_count",
+            "ThreeWeight.Layers.Design32.span_minimum",
+            "ThreeWeight.Layers.Mass32.nearest_counts",
+            "ThreeWeight.Layers.Odd32.all_odd",
+            "ThreeWeight.Layers.Deep32.distribution",
+            "ThreeWeight.Layers.Deep32.quotient_counts",
+            "ThreeWeight.Layers.Deep32.deepest",
+            "ThreeWeight.Layers.Deep32.deepest_count",
+            "ThreeWeight.Layers.Hit32.joint_count",
+            "ThreeWeight.Layers.Hit32.complete",
+            "ThreeWeight.Layers.Hit32.spectrum",
+            "ThreeWeight.Layers.Hit32.zero_criterion",
+            "ThreeWeight.Layers.Hyper32.all_hyperplanes",
+            "ThreeWeight.Layers.Hyper32.cover_bound",
+            "ThreeWeight.Layers.Hyper32.extendible",
+            "ThreeWeight.Layers.Hyper32.no_constant",
+            "ThreeWeight.Layers.Hyper32.one_or_two",
+            "ThreeWeight.Layers.Hyper32.five_classes",
+            "ThreeWeight.Layers.Hyper32.nine_classes",
+            "ThreeWeight.Layers.Hyper32.classification",
+            "ThreeWeight.Layers.Hyper32.catalogue",
+            "ThreeWeight.Layers.Hyper32.labelled",
+            "ThreeWeight.Layers.Hyper32.boundary",
+            "ThreeWeight.Layers.Peer32.degrees"
+          ],
+          "title": "Extendible binary codes of length 32, their covering layers and their parents"
+        },
+        "B21": {
+          "direct": 23,
+          "ports": [
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B21/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000090&version=1",
+          "revision": "71a6fc80472392de89286a99d0f87ee7c3a3ab7a",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B21/GeometrySolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32",
+          "targets": [
+            "ThreeWeight.Geometry.inhabited_graph",
+            "ThreeWeight.Geometry.swap_criterion",
+            "ThreeWeight.Geometry.within_components",
+            "ThreeWeight.Geometry.connected",
+            "ThreeWeight.Geometry.bipartite",
+            "ThreeWeight.Geometry.core_chart",
+            "ThreeWeight.Geometry.core_size",
+            "ThreeWeight.Geometry.core_weight",
+            "ThreeWeight.Geometry.component_core",
+            "ThreeWeight.Geometry.core_within",
+            "ThreeWeight.Geometry.part_count",
+            "ThreeWeight.Geometry.arcs",
+            "ThreeWeight.Geometry.diameter_bound",
+            "ThreeWeight.Geometry.opposite_vertex",
+            "ThreeWeight.Geometry.opposite_iff",
+            "ThreeWeight.Geometry.opposite_across",
+            "ThreeWeight.Geometry.meet_far",
+            "ThreeWeight.Geometry.reverse_edge",
+            "ThreeWeight.Geometry.symmetry_count",
+            "ThreeWeight.Geometry.coordinate_iff",
+            "ThreeWeight.Geometry.distance_profile",
+            "ThreeWeight.Geometry.second_split",
+            "ThreeWeight.Geometry.unequal_intersections"
+          ],
+          "title": "Intersections, antipodes and graph symmetries of binary codes of length 32"
+        },
+        "B22": {
+          "direct": 15,
+          "ports": [
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B22/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000091&version=1",
+          "revision": "a698599030e59dee7168becbcb9f56ae8c2a66da",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B22/MissedSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32",
+          "targets": [
+            "ThreeWeight.Missed.classification",
+            "ThreeWeight.Missed.gap_iff",
+            "ThreeWeight.Missed.positions",
+            "ThreeWeight.Missed.triple_test",
+            "ThreeWeight.Missed.mass",
+            "ThreeWeight.Missed.mass_by_type",
+            "ThreeWeight.Missed.mass_by_triple",
+            "ThreeWeight.Missed.weights",
+            "ThreeWeight.Missed.enumerator",
+            "ThreeWeight.Missed.radius",
+            "ThreeWeight.Missed.farthest",
+            "ThreeWeight.Missed.farthest_count",
+            "ThreeWeight.Missed.last_pair",
+            "ThreeWeight.Missed.penultimate",
+            "ThreeWeight.Missed.layer_count"
+          ],
+          "title": "A missing position in the minimum supports of binary codes of length 32"
+        },
+        "B23": {
+          "direct": 23,
+          "ports": [
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B23/README.md",
+          "registry": null,
+          "revision": "db890ac47b84a4d1ed8899e8f895e06d86dad8e1",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B23/RecoverySolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32",
+          "targets": [
+            "ThreeWeight.Recovery.character_test",
+            "ThreeWeight.Recovery.odd_failure",
+            "ThreeWeight.Recovery.criterion",
+            "ThreeWeight.Recovery.recognition",
+            "ThreeWeight.Recovery.strict_cutoff",
+            "ThreeWeight.Recovery.strict_distance",
+            "ThreeWeight.Recovery.span",
+            "ThreeWeight.Recovery.dimension",
+            "ThreeWeight.Recovery.classification",
+            "ThreeWeight.Recovery.scalar_test",
+            "ThreeWeight.Recovery.spectrum",
+            "ThreeWeight.Recovery.realization",
+            "ThreeWeight.Recovery.inequivalent",
+            "ThreeWeight.Recovery.multiplicity",
+            "ThreeWeight.Recovery.parent_count",
+            "ThreeWeight.Recovery.unique_mass",
+            "ThreeWeight.Recovery.ambiguous_mass",
+            "ThreeWeight.Recovery.span_cover",
+            "ThreeWeight.Recovery.deep_iff",
+            "ThreeWeight.Recovery.deep_counts",
+            "ThreeWeight.Recovery.leaders",
+            "ThreeWeight.Recovery.all_leaders",
+            "ThreeWeight.Recovery.zero_case"
+          ],
+          "title": "Reconstructing binary codes of length 32 from their minimum supports"
+        },
+        "B24": {
+          "direct": 13,
+          "ports": [
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B24/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000154&version=1",
+          "revision": "25b8b64c79877e19a6fe0eb375bc4f3728d39cf3",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B24/RanksSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32",
+          "targets": [
+            "ThreeWeight.Ranks.projection",
+            "ThreeWeight.Ranks.light_multiplicity",
+            "ThreeWeight.Ranks.two_moments",
+            "ThreeWeight.Ranks.quotient",
+            "ThreeWeight.Ranks.generate",
+            "ThreeWeight.Ranks.drop_two",
+            "ThreeWeight.Ranks.interval31",
+            "ThreeWeight.Ranks.gap_at_five",
+            "ThreeWeight.Ranks.restrict_rank",
+            "ThreeWeight.Ranks.spectrum32",
+            "ThreeWeight.Ranks.threshold32",
+            "ThreeWeight.Ranks.spectrum31",
+            "ThreeWeight.Ranks.extremal31"
+          ],
+          "title": "Ranks of weight-twelve spans in subcodes of binary codes of lengths 31 and 32"
+        },
+        "B26": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "f6391229b97ffcdee3e0cbbb76f4b9b6837d8e76",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1738"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B26/README.md",
+          "registry": null,
+          "revision": "dbfbb517be3f051eccdff2f452f9ed54a82f1bb0",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/components/B26/Solution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/dbfbb517be3f051eccdff2f452f9ed54a82f1bb0/results/edge32",
+          "targets": [
+            "ThreeWeight.Edge32Comparison.collision",
+            "ThreeWeight.Edge32Comparison.sharp",
+            "ThreeWeight.Edge32Comparison.maximal_of_spectrum"
+          ],
+          "title": "Four-point transversals of binary codes of length 32"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/3f6b1fef0c61dcb946f52b30f83f9bcf97644594/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/short-binary-codes-v1.0.0",
+      "tag": "short-binary-codes-v1.0.0",
+      "title": "Binary codes of lengths 31 and 32",
+      "version": "1.0.0"
+    },
+    "Z03": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "a388018282427e157de75f1a6c1b4abe1fca18c39c1c2f3e038ac1f5c817fde9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/fibonacci-shifts-v1.0.0/SHA256SUMS"
+        },
+        "fibonacci-shifts-v1.0.0.zip": {
+          "sha256": "a29755e00fea64099012afd9cc7146cd6635c19b729d1d56a40685ce4591822e",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/fibonacci-shifts-v1.0.0/fibonacci-shifts-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/CATALOG.json",
+      "commit": "18457710c3d816eea980468eaee05874131495d1",
+      "components": {
+        "F1": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "869c2f9382bc4f211ae677ae48fe31542261a837",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1525"
+            },
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F1/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000029&version=1",
+          "revision": "39effc94c79cf8218fb2514ee0cf3827a934e4cc",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F1/Solution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd",
+          "targets": [
+            "FibShift.exact_msd",
+            "FibShift.small_msd",
+            "FibShift.fibonacci_regular",
+            "FibShift.exact_domain",
+            "FibShift.morphic_word"
+          ],
+          "title": "Common suffixes and the exact state complexity of Fibonacci shifts"
+        },
+        "F2": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F2/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000027&version=1",
+          "revision": "ede20e6a9c08dd05a027da039ea859802c85f6d4",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F2/Hankel.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/ede20e6a9c08dd05a027da039ea859802c85f6d4/results/fibonacci-nine",
+          "targets": [
+            "FibShift.ZeroExtension.minimal_dimension"
+          ],
+          "title": "The zero-extended state complexity of Fibonacci shifts has least linear dimension nine"
+        },
+        "F3": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F3/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000159&version=1",
+          "revision": "3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F3/OverRing.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring",
+          "targets": [
+            "FibShift.LegalSeries.minimal_dimension",
+            "FibShift.Over.minimal_zero",
+            "FibShift.Over.minimal_legal"
+          ],
+          "title": "Linear dimensions six and nine for the state complexity of Fibonacci shifts"
+        },
+        "F4": {
+          "direct": 6,
+          "ports": [
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F4/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000160&version=1",
+          "revision": "4519c5a357499249b727accfb11424924063e07b",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F4/Distribution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution",
+          "targets": [
+            "FibShift.Distribution.bounds",
+            "FibShift.Distribution.endpoints",
+            "FibShift.Distribution.last_iff",
+            "FibShift.Distribution.tail",
+            "FibShift.Distribution.frequency",
+            "FibShift.Distribution.total"
+          ],
+          "title": "The distribution of state counts for shifts of the Fibonacci word"
+        },
+        "F5": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F5/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000161&version=1",
+          "revision": "91e939f73808391b7521237fceb88a0fe1583f18",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F5/Aggregate.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix",
+          "targets": [
+            "FibShift.Distribution.all_prefixes",
+            "FibShift.Distribution.outside",
+            "FibShift.Distribution.cutoff_weights"
+          ],
+          "title": "Exact counts and sums for Fibonacci shifts up to any cutoff"
+        },
+        "F6": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "127fee5c487c184b862ed580104ebc8e5e6c7d14",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1573"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F6/README.md",
+          "registry": null,
+          "revision": "333ed3351e4d861eb4aee74f33034c6c95802286",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/components/F6/SharpCount.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold",
+          "targets": [
+            "FibShift.Over.zero_separated",
+            "FibShift.Over.legal_separated",
+            "FibShift.Over.one_iff",
+            "FibShift.Over.legal_two",
+            "FibShift.Over.zero_low"
+          ],
+          "title": "Linear dimensions of Fibonacci shift counts over commutative semirings"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/18457710c3d816eea980468eaee05874131495d1/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0",
+      "tag": "fibonacci-shifts-v1.0.0",
+      "title": "Fibonacci shifts and linear representations",
+      "version": "1.0.0"
+    },
+    "Z04": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "8dae28ce34d47b8a3d8fc6550e7270b7621a8b15a4cc9d7cb981eed0b1aed955",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/dbonacci-shifts-v1.0.0/SHA256SUMS"
+        },
+        "dbonacci-shifts-v1.0.0.zip": {
+          "sha256": "45b2b49f577261d1b774c7d2e8f7990c02bdf10273eb7ec26d76601cfc796285",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/dbonacci-shifts-v1.0.0/dbonacci-shifts-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/CATALOG.json",
+      "commit": "a8ffea27ee48d30758e3bc326c5364d7a28a9afe",
+      "components": {
+        "T16": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+            },
+            {
+              "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+            },
+            {
+              "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T16/README.md",
+          "registry": null,
+          "revision": "9ea6455fc12758402cbd674c97f15051b246ad48",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T16/ProbeCount.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes",
+          "targets": [
+            "Multinacci.Probes.one_probe",
+            "Multinacci.Probes.unique_small",
+            "Multinacci.Probes.exactly_two",
+            "Multinacci.Probes.width"
+          ],
+          "title": "Classifying all single-suffix phase tests for shifted d-bonacci words"
+        },
+        "T2": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+            },
+            {
+              "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+            },
+            {
+              "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T2/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000066&version=1",
+          "revision": "1d1e342657ac8c63e853f5c5dca45243c05b5412",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T2/MultiSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci",
+          "targets": [
+            "Multinacci.logarithmic",
+            "Multinacci.lower",
+            "Multinacci.fibonacci"
+          ],
+          "title": "State lower bounds for positive shifts of d-bonacci words"
+        },
+        "T21": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T21/README.md",
+          "registry": null,
+          "revision": "2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T21/BoundsSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints",
+          "targets": [
+            "Multinacci.Dyadic.exact_one",
+            "Multinacci.Dyadic.exact_two",
+            "Multinacci.CanonicalPoint.weight_bound",
+            "Multinacci.CanonicalPoint.tribonacci_weight_bound"
+          ],
+          "title": "Two exact shifts and a place-value bound for d-bonacci words"
+        },
+        "T3R": {
+          "direct": 6,
+          "ports": [
+            {
+              "merge": "133995f95f0997e8541e84d23fe17d6f5014495f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1634"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T3R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000205&version=1",
+          "revision": "5282d57149639e2db2e5039d5873de0f95c7e12f",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T3R/Solution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts",
+          "targets": [
+            "Tribonacci.Shift33.exact_count",
+            "Tribonacci.Shift34.exact_count",
+            "Tribonacci.Shift43.exact_count",
+            "Tribonacci.Shift45.exact_count",
+            "Tribonacci.Shift80.exact_count",
+            "Tribonacci.Shift82.exact_count"
+          ],
+          "title": "Six exact live-state counts for shifted Tribonacci words"
+        },
+        "T4": {
+          "direct": 0,
+          "ports": [],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T4/README.md",
+          "registry": null,
+          "revision": "135682b6be15213a688de9c9942d98e2bc820b4e",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T4/Canonical.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/135682b6be15213a688de9c9942d98e2bc820b4e/results/canonical",
+          "targets": [
+            "Tribonacci.Canonical.lower"
+          ],
+          "title": "A Tribonacci state lower bound using only canonical inputs"
+        },
+        "T5R": {
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+            },
+            {
+              "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T5R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000206&version=1",
+          "revision": "a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T5R/CutoffSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late",
+          "targets": [
+            "Multinacci.Late.cutoff",
+            "Multinacci.Late.precise"
+          ],
+          "title": "The last distinguishing suffix length for equal phases of shifted d-bonacci words"
+        },
+        "T6": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+            },
+            {
+              "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+            },
+            {
+              "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T6/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000045&version=1",
+          "revision": "655e9385823f5ac940350f0828510bb4e4028d7c",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/T6/PointSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical",
+          "targets": [
+            "Multinacci.CanonicalPoint.complete",
+            "Multinacci.CanonicalPoint.same_budget",
+            "Multinacci.CanonicalPoint.full_bound",
+            "Multinacci.CanonicalPoint.inclusive"
+          ],
+          "title": "Positive canonical inputs preserve the state complexity of shifted d-bonacci words"
+        },
+        "TRI33": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "133995f95f0997e8541e84d23fe17d6f5014495f",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1634"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/TRI33/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000104&version=1",
+          "revision": "5bd53a7a0236dd1152188a89e456fd9d1bf91b8f",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/components/TRI33/Solution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f",
+          "targets": [
+            "Tribonacci.numeral_weights",
+            "Tribonacci.exact_first_33",
+            "Tribonacci.strict_drop"
+          ],
+          "title": "Tribonacci shifts 0 through 32"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/a8ffea27ee48d30758e3bc326c5364d7a28a9afe/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0",
+      "tag": "dbonacci-shifts-v1.0.0",
+      "title": "State counts for d-bonacci and Tribonacci shifts",
+      "version": "1.0.0"
+    },
+    "Z05": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "d8d0724645716f3a89c57aa50da66b5868304df0f439e7501a0c58f0844cdba8",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/factor-comparisons-v1.0.0/SHA256SUMS"
+        },
+        "factor-comparisons-v1.0.0.zip": {
+          "sha256": "f30e8ba8b6b901c624b87a0e57bf801a91a3eecd8088d86a1b9a7e0bd63127b2",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/factor-comparisons-v1.0.0/factor-comparisons-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/CATALOG.json",
+      "commit": "0ff426471a3b53d3d51711ce8bd4a38f14ac179f",
+      "components": {
+        "T10R": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T10R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000150&version=1",
+          "revision": "96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T10R/Quartic.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1/results/power-marker",
+          "targets": [
+            "FactorBound.PowerTests.generator_minimum",
+            "FactorBound.PowerTests.quartic",
+            "FactorBound.PowerTests.upper",
+            "FactorBound.Live.totalize"
+          ],
+          "title": "Quartic state complexity of factor equality for periodic markers"
+        },
+        "T11": {
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T11/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000177&version=1",
+          "revision": "e06be6d88465821465c95f816ecce19289cd8513",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T11/ExactPower.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/e06be6d88465821465c95f816ecce19289cd8513/results/marker-exact",
+          "targets": [
+            "MarkerExact.lower",
+            "MarkerExact.attain"
+          ],
+          "title": "Exact state counts for factor equality in a periodic sequence"
+        },
+        "T13": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+            },
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T13/README.md",
+          "registry": null,
+          "revision": "834818f726cb638a1648ba3bae0c3016ae3e0ad4",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T13/Palette.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette",
+          "targets": [
+            "FactorBound.Many.partitions",
+            "FactorBound.Many.rows",
+            "FactorBound.many_factorials",
+            "FactorBound.Many.palette"
+          ],
+          "title": "Transversal partitions force large factor-equality automata"
+        },
+        "T14R": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "e81a90e95480c78dac01e011f9a353f090808033",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1568"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T14R/README.md",
+          "registry": null,
+          "revision": "dc10de79c4f2e589aca7cfc2709cca9898e381b9",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T14R/Profiles.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables",
+          "targets": [
+            "DiscreteTheory.Rows.extremal_overlap",
+            "DiscreteTheory.Rows.isolated_bound",
+            "DiscreteTheory.Rows.cyclic_pulses",
+            "DiscreteTheory.Rows.all_shifts",
+            "DiscreteTheory.Rows.response_bound"
+          ],
+          "title": "Longest row overlaps and factor equality at prescribed widths"
+        },
+        "T15": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "e81a90e95480c78dac01e011f9a353f090808033",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1568"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T15/README.md",
+          "registry": null,
+          "revision": "31485ba5e62dae3602db21609ec5a418151ad12c",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T15/TwoStarts.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks",
+          "targets": [
+            "DiscreteTheory.Rows.optimal_mask",
+            "DiscreteTheory.Rows.weak_mask",
+            "DiscreteTheory.Rows.fixed_start",
+            "DiscreteTheory.Rows.optimal_at",
+            "DiscreteTheory.Rows.optimal_two"
+          ],
+          "title": "Sharp position tests for a promised occurrence"
+        },
+        "T17": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T17/README.md",
+          "registry": null,
+          "revision": "a3d2bb79866b1608be26adcc9d057c3e555aa4d4",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T17/Boundaries.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a3d2bb79866b1608be26adcc9d057c3e555aa4d4/results/marker-widths",
+          "targets": [
+            "MarkerWindows.zero_size",
+            "MarkerWindows.full_size",
+            "MarkerWindows.late_size",
+            "MarkerWindows.lower",
+            "MarkerWindows.tight"
+          ],
+          "title": "When boundary layers determine the cost of factor equality for periodic markers"
+        },
+        "T18R": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "089fac56110ec66c4f789ef8e5fb7f6657aefb3d",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1554"
+            },
+            {
+              "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T18R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000149&version=1",
+          "revision": "176f0ee3dc47337d934a1363215ab21042bfef7d",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T18R/WidthTheorems.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods",
+          "targets": [
+            "ExactWidth.uniform_shift",
+            "ExactWidth.onset_bound",
+            "ExactWidth.tight",
+            "ExactWidth.cyclic_test",
+            "ExactWidth.period_120"
+          ],
+          "title": "A sharp onset bound for exact-length state equivalence"
+        },
+        "T19R3": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T19R3/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000204&version=1",
+          "revision": "9d36bdc1b813ad7b08b1f2df49d51a4378a655d6",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T19R3/LayerOrbit.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9d36bdc1b813ad7b08b1f2df49d51a4378a655d6/results/layer-cycles",
+          "targets": [
+            "NP13.classify",
+            "NP13.exact_permutation",
+            "NP13.Paper.original"
+          ],
+          "title": "Repeated relations and permutation periods of uniform substitutions"
+        },
+        "T20": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "a9adbcf5bc03906bd4d4cd0ef9b2030e885acab9",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1527"
+            },
+            {
+              "merge": "089fac56110ec66c4f789ef8e5fb7f6657aefb3d",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1554"
+            },
+            {
+              "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T20/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000150&version=1",
+          "revision": "f8373ce5d03797aa3504b903ff6aa6bb87b5d551",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T20/LayerAlgorithm.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver",
+          "targets": [
+            "NP13.measure_spec",
+            "NP13.analyse",
+            "NP13.query_bound",
+            "NP13.at_certificate_iff"
+          ],
+          "title": "Computing the exact orbit of coded block relations"
+        },
+        "T22": {
+          "direct": 7,
+          "ports": [
+            {
+              "merge": "7543caefc8a278ea40cdd9ba779141584cbcd1ee",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1706"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T22/README.md",
+          "registry": null,
+          "revision": "752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T22/LayerSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/752829cd9c26cd2d26ca797dbad7e5b0ee9ed19b/results/layer-checkpoints",
+          "targets": [
+            "NP13.weight_dilate",
+            "NP13.weight_of_blocks",
+            "NP13.subexponential",
+            "NP13.layer_subexp_of_blocks",
+            "NP13.permuted_period",
+            "NP13.permuted_bound",
+            "NP13.permuted_subexponential"
+          ],
+          "title": "Period costs and permutation columns for coded uniform substitutions"
+        },
+        "T7-U": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+            },
+            {
+              "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+            },
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T7-U/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000034&version=1",
+          "revision": "d2c9dfe7c0ddcf791a863e443396fc201974911c",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T7-U/Solution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d2c9dfe7c0ddcf791a863e443396fc201974911c/results/factor-profile",
+          "targets": [
+            "FactorBound.factor_upper"
+          ],
+          "title": "A partition bound for factor equality in automatic sequences"
+        },
+        "T7R": {
+          "direct": 0,
+          "ports": [],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T7R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000210&version=1",
+          "revision": "34052ea4e96e071fc086a94aa5dbf58d905f59ea",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T7R/FactorEqualityLower.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor",
+          "targets": [
+            "FactorEquality.p_state_input",
+            "FactorEquality.quadratic_lower",
+            "FactorEquality.worst_case_lower"
+          ],
+          "title": "A quadratic lower bound for factor equality in binary automatic sequences"
+        },
+        "T8": {
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+            },
+            {
+              "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+            },
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T8/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000162&version=1",
+          "revision": "a1b3b43518e3854410e6395f62e6b143078d0b93",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T8/LowerSolution.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower",
+          "targets": [
+            "FactorBound.factorial_lower",
+            "FactorBound.binary_lower"
+          ],
+          "title": "Lower bounds for comparing factors of automatic sequences"
+        },
+        "T9": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "7289281f88ccbbed71a5917403f0f9a83c8af195",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1526"
+            },
+            {
+              "merge": "d19f44c49a9ee57bea7f7fea95bab2f08f8ca47e",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1547"
+            },
+            {
+              "merge": "5be6737e5bb2f93d18c78c4092e7fb3bdf859731",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1633"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T9/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000163&version=1",
+          "revision": "54d9b85026a03c31fe3311bbf34faae5fda00fd1",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/components/T9/FactorOrder.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order",
+          "targets": [
+            "FactorBound.Unanimity.lcm_lower",
+            "FactorBound.Unanimity.phase_lower",
+            "FactorBound.above_landau"
+          ],
+          "title": "Fixed-base factor comparison beyond the maximum order of a permutation"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/0ff426471a3b53d3d51711ce8bd4a38f14ac179f/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/factor-comparisons-v1.0.0",
+      "tag": "factor-comparisons-v1.0.0",
+      "title": "Factor comparisons and periodic layers",
+      "version": "1.0.0"
+    },
+    "Z06": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "c03d21384dc7d143cc941d1af8f3ad207ae914282ebc5e912b51c3870f3bbbb9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/colour-switches-v1.0.0/SHA256SUMS"
+        },
+        "colour-switches-v1.0.0.zip": {
+          "sha256": "8b438df1fc31518ec9c2171f7ddceae297a7d2e9f1358b65f051563b8cb5b176",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/colour-switches-v1.0.0/colour-switches-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/CATALOG.json",
+      "commit": "7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b",
+      "components": {
+        "B13": {
+          "direct": 7,
+          "ports": [
+            {
+              "merge": "99ebc83d7d8d7ca4935ff4c49fecc0f1602585ad",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1574"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/components/B13/README.md",
+          "registry": null,
+          "revision": "13e2b7fdbfef9f06c5801627ee7016cc14a3825e",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/components/B13/AllMinima.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/13e2b7fdbfef9f06c5801627ee7016cc14a3825e/results/switch-motion",
+          "targets": [
+            "DiscreteTheory.Motion.criterion",
+            "DiscreteTheory.Motion.minimum",
+            "DiscreteTheory.Motion.minimizers",
+            "DiscreteTheory.Motion.quarter_switch",
+            "DiscreteTheory.Motion.lower",
+            "DiscreteTheory.Motion.classification",
+            "DiscreteTheory.Motion.exact_test"
+          ],
+          "title": "Minimum motion and coset switches on binary groups"
+        },
+        "B14": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "99ebc83d7d8d7ca4935ff4c49fecc0f1602585ad",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1574"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/components/B14/README.md",
+          "registry": null,
+          "revision": "0bf846eaf0b831ebd86f49e3dc311b6c182b1764",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/components/B14/Arity.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/0bf846eaf0b831ebd86f49e3dc311b6c182b1764/results/switch-arity",
+          "targets": [
+            "DiscreteTheory.Motion.linear_on_pairs",
+            "DiscreteTheory.Motion.independent_test",
+            "DiscreteTheory.Motion.cutoff"
+          ],
+          "title": "Pair interpolation and independent triples for switches on binary groups"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/7c69f7b1a12d69d39dbd3cfb96a45ac4af8fe00b/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/colour-switches-v1.0.0",
+      "tag": "colour-switches-v1.0.0",
+      "title": "Colour-preserving switches and interpolation",
+      "version": "1.0.0"
+    },
+    "Z07": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "2a9604b0f8c49ae363a55147947e9242474cf89ade81f33d64fb6067235c3cef",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/prime-power-sums-v1.0.0/SHA256SUMS"
+        },
+        "prime-power-sums-v1.0.0.zip": {
+          "sha256": "38a5c6bf8938e496b44ac89da75107eb1ac1c9991b33d835cb73e26fab6e3573",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/prime-power-sums-v1.0.0/prime-power-sums-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/2b21be26795fec76961d9c2a6695cd943f63af80/CATALOG.json",
+      "commit": "2b21be26795fec76961d9c2a6695cd943f63af80",
+      "components": {
+        "N1": {
+          "direct": 0,
+          "ports": [],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/2b21be26795fec76961d9c2a6695cd943f63af80/components/N1/README.md",
+          "registry": null,
+          "revision": "56c35d8a8bb03e458a2beb24ba290d71daf318e6",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/2b21be26795fec76961d9c2a6695cd943f63af80/components/N1/Oscillation.lean",
+          "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation",
+          "targets": [
+            "PrimePowerOsc.dyadic_mean",
+            "PrimePowerOsc.density",
+            "PrimePowerOsc.small",
+            "PrimePowerOsc.plateaux",
+            "PrimePowerOsc.no_escape"
+          ],
+          "title": "Dyadic oscillation of a sum of maximal prime powers"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/2b21be26795fec76961d9c2a6695cd943f63af80/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/2b21be26795fec76961d9c2a6695cd943f63af80/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/prime-power-sums-v1.0.0",
+      "tag": "prime-power-sums-v1.0.0",
+      "title": "Dyadic oscillation of a sum of prime powers",
+      "version": "1.0.0"
+    },
+    "Z08": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "d621e4490f0138635e672362f2aa84f0a6d549180da77d0bec559cb3a24eb169",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/boolean-and-code-bounds-v1.0.0/SHA256SUMS"
+        },
+        "boolean-and-code-bounds-v1.0.0.zip": {
+          "sha256": "07bc12d6d1f04e830a6d1dfc5a87850ea05323d330dc07116991a45e5729289f",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/boolean-and-code-bounds-v1.0.0/boolean-and-code-bounds-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/CATALOG.json",
+      "commit": "e3b35f2316e7ea919aad54205e6bfb605fb8705d",
+      "components": {
+        "B1": {
+          "direct": 1,
+          "ports": [
+            {
+              "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B1/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000025&version=1",
+          "revision": "20f65804df4f29a3df11abf5afcaf6beea2726ee",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B1/ExactSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48",
+          "targets": [
+            "ThreeWeight.Unrestricted.Four.exact_classification"
+          ],
+          "title": "Four affine classes of cubic signs with 164 positive values in nine variables"
+        },
+        "B12": {
+          "direct": 2,
+          "ports": [
+            {
+              "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+            },
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B12/README.md",
+          "registry": null,
+          "revision": "5b32b9dbdf925235100af43c76c2f71bd57337f9",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B12/ExactRange.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum",
+          "targets": [
+            "ThreeWeight.General.Pairs.maximum",
+            "ThreeWeight.General.Pairs.spectrum"
+          ],
+          "title": "Sharp dimensions of binary codes of length t(t-1) with three allowed weights"
+        },
+        "B16": {
+          "direct": 5,
+          "ports": [
+            {
+              "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000157&version=1",
+          "revision": "9751004c469015f77bfb67bb945adad39dc65884",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/Distance42.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42",
+          "targets": [
+            "FlatGap.high_weight_four",
+            "FlatGap.four_attained",
+            "FlatGap.four_attained_six",
+            "FlatGap.rigidity",
+            "FlatGap.distance_spectrum"
+          ],
+          "title": "Weight 28 in binary codes of length 42 and minimum distance at least 20"
+        },
+        "B17": {
+          "direct": 3,
+          "ports": [
+            {
+              "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B17/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000188&version=1",
+          "revision": "251a294fe87b3eaf2bb4e3abfbe304702c2e404d",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B17/HeavySpectrum.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/251a294fe87b3eaf2bb4e3abfbe304702c2e404d/results/heavy42",
+          "targets": [
+            "HeavySpectrum.spectrum",
+            "HeavySpectrum.projected",
+            "HeavySpectrum.unique"
+          ],
+          "title": "The joint spectrum of a heavy word and the positive weight-28 frequency in length 42"
+        },
+        "B6R": {
+          "direct": 4,
+          "ports": [
+            {
+              "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B6R/README.md",
+          "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000214&version=1",
+          "revision": "eb1a92e5d3e83e8ee8245fb05d8d3264d148740d",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B6R/TwistSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/eb1a92e5d3e83e8ee8245fb05d8d3264d148740d/results/twist48",
+          "targets": [
+            "SliceStatement.Unrestricted.Twist.six_split",
+            "SliceStatement.Unrestricted.Twist.profiles_at",
+            "SliceStatement.Unrestricted.Twist.triples",
+            "SliceStatement.Unrestricted.Twist.bias"
+          ],
+          "title": "Six-dimensional sections of cubic signs of sum -184"
+        },
+        "B8R2": {
+          "direct": 6,
+          "ports": [
+            {
+              "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+            },
+            {
+              "merge": "a879220b5004d95aebe041948b493dca9e623472",
+              "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+            }
+          ],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B8R2/README.md",
+          "registry": null,
+          "revision": "b3d9404e59256f296b92d05609049e7417ad46c5",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B8R2/CentralSolution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments",
+          "targets": [
+            "ThreeWeight.General.dimension_obstruction",
+            "ThreeWeight.General.cubic_divisibility",
+            "ThreeWeight.General.length32",
+            "ThreeWeight.General.length40",
+            "ThreeWeight.General.length96",
+            "ThreeWeight.General.ruledOut"
+          ],
+          "title": "Dimension and divisibility obstructions for binary central weight sets"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/boolean-and-code-bounds-v1.0.0",
+      "tag": "boolean-and-code-bounds-v1.0.0",
+      "title": "Cubic Boolean functions and bounds for binary codes",
+      "version": "1.0.0"
+    },
+    "Z09": {
+      "assets": {
+        "SHA256SUMS": {
+          "sha256": "c810318103cf37eec5a9bc4e6619a65675b56863b4fb36c74f635f43c150fd27",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/simplex-cosets-v1.0.0/SHA256SUMS"
+        },
+        "simplex-cosets-v1.0.0.zip": {
+          "sha256": "c93d39a8c22ae48eba435f048a9320a8bdd35fa4e7921224df6ded951dafb4b9",
+          "url": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/simplex-cosets-v1.0.0/simplex-cosets-v1.0.0.zip"
+        }
+      },
+      "catalogue": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/CATALOG.json",
+      "commit": "f75d763aa32b7e258293acdec8ade9ccba7551f0",
+      "components": {
+        "B25": {
+          "direct": 0,
+          "ports": [],
+          "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/README.md",
+          "registry": null,
+          "revision": "545de9f6c39a363af142080f3f0cd23e7b8b3e45",
+          "solution_entry": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/components/B25/Solution.lean",
+          "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/545de9f6c39a363af142080f3f0cd23e7b8b3e45/results/simplex-cosets",
+          "targets": [
+            "PuncturedSimplex.exact_counts",
+            "PuncturedSimplex.check_spectrum"
+          ],
+          "title": "Farthest cosets of punctured binary simplex codes"
+        }
+      },
+      "declarations": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/THEOREMS.md",
+      "readme": "https://github.com/Ranbaixin/discrete-theory-proofs/blob/f75d763aa32b7e258293acdec8ade9ccba7551f0/README.md",
+      "release": "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/simplex-cosets-v1.0.0",
+      "tag": "simplex-cosets-v1.0.0",
+      "title": "Farthest cosets of punctured simplex codes",
+      "version": "1.0.0"
+    }
+  },
+  "format": 1
+}
