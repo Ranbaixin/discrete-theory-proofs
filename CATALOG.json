@@ -1,0 +1,2195 @@
+{
+  "components": {
+    "B18": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "eed2f92e0674e982417f2b9ef56bad947f2a3654",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1529"
+        },
+        {
+          "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+        },
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 20,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000088&version=1",
+      "revision": "b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32",
+      "summary": "Binary linear codes of length 32 with all nonzero weights in {12,16,20} have dimension at most ten. At dimension ten there are precisely four classes under permutations of all 32 positions. The class of the extension by the all-ones word and the number of zero positions together form a complete invariant. Each optimal parent contains 1024 complements in two orbits of sizes 992 and 32. The solution also classifies binary [32,11] codes of minimum distance at least twelve under that hypothesis alone, proves optimality and determines automorphism orders and labelled counts. It includes a general square bound with an equality criterion and a sharp dimension bound of nine in length 19 at minimum distance at least six.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L29",
+          "declaration": "theorem square_bound (C : Space n) (hn : 2 < n)\n    (hw : ∀ w : C, w ≠ 0 →\n      (n : ℤ) - 2 * wt w.val = 0 ∨ ((n : ℤ) - 2 * wt w.val)^2 = 2 * n) :\n    2 ^ Module.finrank (ZMod 2) C ≤ n ^ 2 ∧\n      (2 ^ Module.finrank (ZMod 2) C = n ^ 2 ↔ PairSumsDistinct C)",
+          "name": "ThreeWeight.General.square_bound",
+          "solution": "PairRigidity.lean#L24",
+          "solution_sha256": "8b6af770deaa78e8e0bd321e75efbefa88e09a1b927843498d07b2055278c503",
+          "statement_sha256": "5034f658c30532e52722e00137807fbd9bd866f2812398cdb02ca0261995bad5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L35",
+          "declaration": "theorem length32_pair_criterion (C : Space 32)\n    (hw : ∀ w : C, w ≠ 0 → wt w.val = 12 ∨ wt w.val = 16 ∨ wt w.val = 20) :\n    Module.finrank (ZMod 2) C = 10 ↔ PairSumsDistinct C",
+          "name": "ThreeWeight.General.length32_pair_criterion",
+          "solution": "PairRigidity.lean#L147",
+          "solution_sha256": "8b6af770deaa78e8e0bd321e75efbefa88e09a1b927843498d07b2055278c503",
+          "statement_sha256": "749857e8b42cf9b118fdc29f7e03d47a1dd6e777a1131c17d344744a698e76ae"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L51",
+          "declaration": "theorem optimal :\n    (∀ C : Space 32, Allowed C → Module.finrank (ZMod 2) C ≤ 10) ∧\n    ∃ C : Space 32, Allowed C ∧ Module.finrank (ZMod 2) C = 10 ∧\n      Projective C ∧ AllThree C",
+          "name": "ThreeWeight.General.Sharp32.optimal",
+          "solution": "Sharp32.lean#L185",
+          "solution_sha256": "d2541e3ebc3eece4f1ba4a35f4c66920aaf5af1931590886e6ec965b75d0a95f",
+          "statement_sha256": "4b887ef0293ff0e386c7b320f1571bb65a17e6b092afb19e75d73844971f86f2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L97",
+          "declaration": "theorem spectrum (C : Space 32) (hw : Allowed C) (hk : Module.finrank (ZMod 2) C = 10) :\n    Realizes C 0 246 527 250 ∨ Realizes C 1 310 527 186",
+          "name": "ThreeWeight.General.Sharp32.spectrum",
+          "solution": "Distribution32.lean#L43",
+          "solution_sha256": "74b9ea8e2fdb48e61a690e3452a363b68b522461ebb58c7d375c5a70e5ec342c",
+          "statement_sha256": "1d2ed5e062c2d7ee34333ef48f7575e0f5c6806be051ea7ba6cd7abd431391bb"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L100",
+          "declaration": "theorem extension_spec (C : Space 32) (hw : Allowed C) (hk : Module.finrank (ZMod 2) C = 10) :\n    ExtendedAllowed (extension C) ∧ Module.finrank (ZMod 2) (extension C) = 11",
+          "name": "ThreeWeight.General.Sharp32.extension_spec",
+          "solution": "Complement32Basic.lean#L83",
+          "solution_sha256": "9e6f9bb0e02ed84dfe0bc6592fa15b0cd19352cc019ca0975b22673f58245c51",
+          "statement_sha256": "a44633aaa1f69ddbec4ffa47ca262bccc4e160ca14e35368b8d3ec76ff292994"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L103",
+          "declaration": "theorem selfComplementary (D : Space 32) (hd : ExtendedAllowed D)\n    (hk : Module.finrank (ZMod 2) D = 11) : ComplementCounts D",
+          "name": "ThreeWeight.General.Sharp32.selfComplementary",
+          "solution": "Complement32Count.lean#L115",
+          "solution_sha256": "bf4e3437579d43324d42b6a9eeb86fbed8e1133e1078b2106604068cdad28f33",
+          "statement_sha256": "328763ebeed9a79abde013769fad7974f247d22b11de815507e39518a3d9f8d0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L106",
+          "declaration": "theorem extended_spectrum (D : Space 32) (hd : ExtendedAllowed D)\n    (hk : Module.finrank (ZMod 2) D = 11) : ExtendedSpectrum D",
+          "name": "ThreeWeight.General.Sharp32.extended_spectrum",
+          "solution": "Complement32.lean#L86",
+          "solution_sha256": "e4ba217bfb41fb806352fcff042e710fb71e62c0ab4eb8de7b638d1410862b5a",
+          "statement_sha256": "fc864662d516b686d773b82a1cf0def242b711df27f45c144d0e807bc3e287ee"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L109",
+          "declaration": "theorem complement_iff (D : Space 32) (hd : ExtendedAllowed D)\n    (hk : Module.finrank (ZMod 2) D = 11) (E : Space 32) :\n    IsComplement D E ↔ E ≤ D ∧ Allowed E ∧ Module.finrank (ZMod 2) E = 10",
+          "name": "ThreeWeight.General.Sharp32.complement_iff",
+          "solution": "Complement32.lean#L95",
+          "solution_sha256": "e4ba217bfb41fb806352fcff042e710fb71e62c0ab4eb8de7b638d1410862b5a",
+          "statement_sha256": "7ecbc0f546940a4beb355c411ae4e60dad049ebf3bb968235333e4ecfd31f036"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L113",
+          "declaration": "theorem two_parents :\n    ∃ D D' : Space 32, ExtendedAllowed D ∧ Module.finrank (ZMod 2) D = 11 ∧\n    ExtendedAllowed D' ∧ Module.finrank (ZMod 2) D' = 11 ∧ ¬ Equivalent D D' ∧\n    ∀ E : Space 32, ExtendedAllowed E → Module.finrank (ZMod 2) E = 11 →\n      Equivalent E D ∨ Equivalent E D'",
+          "name": "ThreeWeight.General.Sharp32.two_parents",
+          "solution": "Four32.lean#L34",
+          "solution_sha256": "c3012a7125907cc69715aa8a7a65307623832e206d77b90f1fe4cf04d0433ba6",
+          "statement_sha256": "c6509bf29b0f9c2b3102d32ce7909b8d84917bb9d721b8247f7a1a40ed5f3256"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L119",
+          "declaration": "theorem equivalence_criterion (C E : Space 32)\n    (hc : Allowed C) (_kc : Module.finrank (ZMod 2) C = 10)\n    (he : Allowed E) (ke : Module.finrank (ZMod 2) E = 10) :\n    Equivalent C E ↔ Equivalent (extension C) (extension E) ∧ zeros C = zeros E",
+          "name": "ThreeWeight.General.Sharp32.equivalence_criterion",
+          "solution": "Four32.lean#L55",
+          "solution_sha256": "c3012a7125907cc69715aa8a7a65307623832e206d77b90f1fe4cf04d0433ba6",
+          "statement_sha256": "75e483401091b7250c0a6e39016d85b34f06703c46454b53648db85e4bda9a53"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L124",
+          "declaration": "theorem four_classes :\n    ∃ R : Fin 4 → Space 32,\n      (∀ i, Allowed (R i) ∧ Module.finrank (ZMod 2) (R i) = 10 ∧ zeros (R i) = i.val % 2) ∧\n      (∀ i j, Equivalent (R i) (R j) → i = j) ∧\n      ∀ C : Space 32, Allowed C → Module.finrank (ZMod 2) C = 10 →\n        ∃! i, Equivalent C (R i)",
+          "name": "ThreeWeight.General.Sharp32.four_classes",
+          "solution": "Four32.lean#L114",
+          "solution_sha256": "c3012a7125907cc69715aa8a7a65307623832e206d77b90f1fe4cf04d0433ba6",
+          "statement_sha256": "eaec74e187e517ef98186310e67ebb4d8892242113b55d5637d0859e0e1e2adc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L131",
+          "declaration": "theorem class_size (D : Space 32) (hd : ExtendedAllowed D)\n    (hk : Module.finrank (ZMod 2) D = 11) (C : Space 32) (hc : IsComplement D C) :\n    Nat.card {E : Space 32 // IsComplement D E ∧ Equivalent E C} =\n      if zeros C = 0 then 992 else 32",
+          "name": "ThreeWeight.General.Sharp32.class_size",
+          "solution": "ClassSize32.lean#L12",
+          "solution_sha256": "61379a7552094b62b68dce5d92e98ebaaadd409d93e9c66313e1c7264e130025",
+          "statement_sha256": "4469949c324135110571474c18c763dc902f77a6e4c7b378d2217cdc7d3b4a29"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L142",
+          "declaration": "theorem short_optimal :\n    (∀ C : Space 19, (∀ x : C, x ≠ 0 → 6 ≤ wt x.val) →\n      Module.finrank (ZMod 2) C ≤ 9) ∧\n    ∃ C : Space 19, (∀ x : C, x ≠ 0 → 6 ≤ wt x.val) ∧\n      Module.finrank (ZMod 2) C = 9 ∧ (∃ x : C, wt x.val = 6)",
+          "name": "ThreeWeight.General.Parent32.short_optimal",
+          "solution": "All32.lean#L16",
+          "solution_sha256": "a9ba090905bcb0168763c8461c16f420578b17595eb6dc84fb69748aab986268",
+          "statement_sha256": "63d31fc689ce480cc994b7358cd38ff9f5d88faae0f912e1e99a5ff06ed16d1a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L148",
+          "declaration": "theorem forced (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) :\n    ExtendedAllowed D",
+          "name": "ThreeWeight.General.Parent32.forced",
+          "solution": "All32.lean#L31",
+          "solution_sha256": "a9ba090905bcb0168763c8461c16f420578b17595eb6dc84fb69748aab986268",
+          "statement_sha256": "c7c1ecd6a6708a1048995e09bf46ebe1f757a566b0c2352599449995efdce4f4"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L152",
+          "declaration": "theorem optimal_parents :\n    (∀ D : Space 32, (∀ x : D, x ≠ 0 → 12 ≤ wt x.val) →\n      Module.finrank (ZMod 2) D ≤ 11) ∧\n    ∃ R : Fin 2 → Space 32,\n      (∀ i, (∀ x : R i, x ≠ 0 → 12 ≤ wt x.val) ∧\n        Module.finrank (ZMod 2) (R i) = 11 ∧ (∃ x : R i, wt x.val = 12)) ∧\n      (∀ i j, Equivalent (R i) (R j) → i = j) ∧\n      ∀ D : Space 32, (∀ x : D, x ≠ 0 → 12 ≤ wt x.val) →\n        Module.finrank (ZMod 2) D = 11 → ∃! i, Equivalent D (R i)",
+          "name": "ThreeWeight.General.Parent32.optimal_parents",
+          "solution": "All32.lean#L37",
+          "solution_sha256": "a9ba090905bcb0168763c8461c16f420578b17595eb6dc84fb69748aab986268",
+          "statement_sha256": "cd6c41ecf350d25fca88734afdee166da57b7d970469f2718998aef7204e3602"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L174",
+          "declaration": "theorem parent_automorphisms (D : Space 32)\n    (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val) (hk : Module.finrank (ZMod 2) D = 11) :\n    order D = 4960",
+          "name": "ThreeWeight.General.Group32.parent_automorphisms",
+          "solution": "Complete32.lean#L20",
+          "solution_sha256": "35205edfb12aadf99ce194603392d3ce5c4b0daf2c8a826bbb0fc5641bea1165",
+          "statement_sha256": "b657a1ba69468f7abbddb10a6930bfb1e7c5167e522c5761172bc4b89f9ed5c1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L178",
+          "declaration": "theorem complement_automorphisms (C : Space 32) (hc : Allowed C)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    order C = if zeros C = 0 then 5 else 155",
+          "name": "ThreeWeight.General.Group32.complement_automorphisms",
+          "solution": "Complete32.lean#L25",
+          "solution_sha256": "35205edfb12aadf99ce194603392d3ce5c4b0daf2c8a826bbb0fc5641bea1165",
+          "statement_sha256": "7544fc6af45e3171123b45a7d9dfcebbcd0fcd7d919c92b14430bb0b5a79722e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L182",
+          "declaration": "theorem parent_count :\n    Nat.card {D : Space 32 // (∀ x : D, x ≠ 0 → 12 ≤ wt x.val) ∧\n      Module.finrank (ZMod 2) D = 11} * 4960 = 2 * Nat.factorial 32",
+          "name": "ThreeWeight.General.Group32.parent_count",
+          "solution": "Complete32.lean#L30",
+          "solution_sha256": "35205edfb12aadf99ce194603392d3ce5c4b0daf2c8a826bbb0fc5641bea1165",
+          "statement_sha256": "5c69b8dd293021bded8f27440a1aa521ece7e8b6836e2414ced69c20a9764881"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L186",
+          "declaration": "theorem complement_count (z : Fin 2) :\n    Nat.card {C : Space 32 // Allowed C ∧ Module.finrank (ZMod 2) C = 10 ∧ zeros C = z.val} *\n      (if z.val = 0 then 5 else 155) = 2 * Nat.factorial 32",
+          "name": "ThreeWeight.General.Group32.complement_count",
+          "solution": "Complete32.lean#L35",
+          "solution_sha256": "35205edfb12aadf99ce194603392d3ce5c4b0daf2c8a826bbb0fc5641bea1165",
+          "statement_sha256": "1374ae2dae2c57fecc2e92d87027b54c260407d8f85946d0e7c89f015d9032df"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "AllChallenge.lean#L190",
+          "declaration": "theorem same_group :\n    ∃ D E : Space 32,\n      (∀ x : D, x ≠ 0 → 12 ≤ wt x.val) ∧ Module.finrank (ZMod 2) D = 11 ∧\n      (∀ x : E, x ≠ 0 → 12 ≤ wt x.val) ∧ Module.finrank (ZMod 2) E = 11 ∧\n      ¬ Equivalent D E ∧\n      ∀ p : Equiv.Perm (Fin 32),\n        (∀ w : Fin 32 → ZMod 2, w ∈ D ↔ (fun i => w (p i)) ∈ D) ↔\n        (∀ w : Fin 32 → ZMod 2, w ∈ E ↔ (fun i => w (p i)) ∈ E)",
+          "name": "ThreeWeight.General.Group32.same_group",
+          "solution": "Complete32.lean#L42",
+          "solution_sha256": "35205edfb12aadf99ce194603392d3ce5c4b0daf2c8a826bbb0fc5641bea1165",
+          "statement_sha256": "d2f3be5c158493ec15ffd5aadc490b9e73c00a9c2340b5db9b05e964a716c6f2"
+        }
+      ],
+      "title": "Four equivalence classes of extremal binary three-weight codes of length 32"
+    },
+    "B19": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "eed2f92e0674e982417f2b9ef56bad947f2a3654",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1529"
+        },
+        {
+          "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+        },
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 28,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000089&version=1",
+      "revision": "70b018a91c5991613918af09e6b358010a866490",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31",
+      "summary": "Binary linear codes of length 31 and minimum distance at least twelve have dimension at most ten. There are two classes attaining ten and twelve labelled cyclic codes among the optima. Each optimum has a unique extension at a specified new zero position to a dimension-eleven parent of distance at least twelve. We prove the weight restrictions, class sizes, automorphism orders, covering radius eleven and the description of the deepest coset. For the duals of the optima in lengths 31 and 32 we determine the full spectra, the designs of minimum supports and the covering radii three and four.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L31",
+          "declaration": "theorem forced (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    ∀ x : C, x ≠ 0 → wt x.val = 12 ∨ wt x.val = 16 ∨ wt x.val = 20",
+          "name": "ThreeWeight.General.Base31.forced",
+          "solution": "Force31.lean#L13",
+          "solution_sha256": "1563847a31a3a47331f12e29545234ffe7fdb98c004d3f42d92aeeb9d7bee1f1",
+          "statement_sha256": "c5d9f040674bda6ddaa99b1811f27e4de81196a61a1bf80c9657eb2ccb59d22b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L88",
+          "declaration": "theorem optimal :\n    (∀ C : Space 31, far C → Module.finrank (ZMod 2) C ≤ 10) ∧\n    ∃ R : Fin 2 → Space 31,\n      (∀ i, far (R i) ∧ Module.finrank (ZMod 2) (R i) = 10 ∧\n        countAt31 (R i) 12 = 310 ∧ countAt31 (R i) 16 = 527 ∧ countAt31 (R i) 20 = 186) ∧\n      (∀ i j, Equivalent31 (R i) (R j) → i = j) ∧\n      ∀ C : Space 31, far C → Module.finrank (ZMod 2) C = 10 →\n        ∃! i, Equivalent31 C (R i)",
+          "name": "ThreeWeight.General.Distance31.optimal",
+          "solution": "Distance31.lean#L40",
+          "solution_sha256": "1e1049ae82da2dca9dd2f5dd36038777633b96271fce878a1ec124bb6687358a",
+          "statement_sha256": "cf4663eaa7bb2ea040c24cd2bc77f1daaf105924653cc8b78b600148ab2098e2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L97",
+          "declaration": "theorem profile (C : Space 31) (hd : far C) (hk : Module.finrank (ZMod 2) C = 10) :\n    countAt31 C 12 = 310 ∧ countAt31 C 16 = 527 ∧ countAt31 C 20 = 186 ∧\n    (∀ i : Fin 31, ∃ x : C, x.val i ≠ 0) ∧\n    (∀ i j : Fin 31, i ≠ j → ∃ x : C, x.val i ≠ x.val j)",
+          "name": "ThreeWeight.General.Distance31.profile",
+          "solution": "Structure31.lean#L14",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "f0245194ed66c3151ac9c793e1c1b8a0b2db1e0cdfb20980bb17d575201ea76f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L102",
+          "declaration": "theorem parent_iff (C D : Space 31)\n    (hc : far C) (kc : Module.finrank (ZMod 2) C = 10)\n    (hd : far D) (kd : Module.finrank (ZMod 2) D = 10) :\n    Equivalent31 C D ↔ Equivalent (extension (pad C)) (extension (pad D))",
+          "name": "ThreeWeight.General.Distance31.parent_iff",
+          "solution": "Structure31.lean#L22",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "9db308eb92e0d12402fc747b10b8bd1d267358e3bf547852a39037b5950ef450"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L107",
+          "declaration": "theorem unique_extension (C : Space 31) (hd : far C)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    ∃! D : Space 32, far D ∧ Module.finrank (ZMod 2) D = 11 ∧ pad C ≤ D",
+          "name": "ThreeWeight.General.Distance31.unique_extension",
+          "solution": "Distance31.lean#L115",
+          "solution_sha256": "1e1049ae82da2dca9dd2f5dd36038777633b96271fce878a1ec124bb6687358a",
+          "statement_sha256": "bfbad658e103100af43d859d95747f1c4d54cc4a02c0c082c60da59e9c025e5f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L111",
+          "declaration": "theorem labelled_bijection :\n    ∃ e : {C : Space 31 // far C ∧ Module.finrank (ZMod 2) C = 10} ≃\n      {D : Space 32 // far D ∧ Module.finrank (ZMod 2) D = 11},\n      (∀ C, (e C).val = extension (pad C.val)) ∧\n      (∀ D, (e.symm D).val = shorten D.val)",
+          "name": "ThreeWeight.General.Distance31.labelled_bijection",
+          "solution": "Distance31.lean#L134",
+          "solution_sha256": "1e1049ae82da2dca9dd2f5dd36038777633b96271fce878a1ec124bb6687358a",
+          "statement_sha256": "93f9a3aed928e62c4f372e6f2537ea4f4e4544b4281cba457dbd0d7fc2bf3f5a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L117",
+          "declaration": "theorem symmetry (C : Space 31) (hd : far C) (hk : Module.finrank (ZMod 2) C = 10) :\n    order31 C = 155 ∧ ∃ p : Equiv.Perm (Fin 31),\n      (∀ w : Fin 31 → ZMod 2, w ∈ C ↔ (fun i => w (p i)) ∈ C) ∧\n      orderOf p = 31 ∧ p.IsCycle ∧\n      ∀ i j : Fin 31, ∃ k : ℕ, k < 31 ∧ (p ^ k) i = j",
+          "name": "ThreeWeight.General.Distance31.symmetry",
+          "solution": "Structure31.lean#L28",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "6dbb6d8acc34152cc6cdd5612ede48f2edb42b5b7bbcebd9bc2159f1a7affd09"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L123",
+          "declaration": "theorem cyclic_classes :\n    ∃ R : Fin 2 → Space 31,\n      (∀ i, far (R i) ∧ Module.finrank (ZMod 2) (R i) = 10 ∧ Cyclic31 (R i)) ∧\n      (∀ i j, Equivalent31 (R i) (R j) → i = j) ∧\n      ∀ C : Space 31, far C → Module.finrank (ZMod 2) C = 10 →\n        ∃! i, Equivalent31 C (R i)",
+          "name": "ThreeWeight.General.Distance31.cyclic_classes",
+          "solution": "Structure31.lean#L37",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "5579b01d13b0c7fcf0135868c21128da7bca521ece5d7e8df210ceb95617a31f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L130",
+          "declaration": "theorem labelled_per_class (C : Space 31) (hd : far C)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    Nat.card {D : Space 31 // Equivalent31 C D} * 155 = Nat.factorial 31",
+          "name": "ThreeWeight.General.Distance31.labelled_per_class",
+          "solution": "Structure31.lean#L47",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "4116b81a6b2c1ed46b2706b4c8430a63254f827fa9a9b68b6e268a18852039a7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L134",
+          "declaration": "theorem labelled_count :\n    Nat.card {C : Space 31 // far C ∧ Module.finrank (ZMod 2) C = 10} * 155 =\n      2 * Nat.factorial 31",
+          "name": "ThreeWeight.General.Distance31.labelled_count",
+          "solution": "Structure31.lean#L52",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "acd57dce8a21907c86b78bdfecbf05f8ea49d1aee1372edafc724d2f306b10e8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L142",
+          "declaration": "theorem per_class (C : Space 31) (hd : far C) (hk : Module.finrank (ZMod 2) C = 10) :\n    Nat.card {D : Space 31 // Equivalent31 C D ∧ Cyclic31 D} = 6",
+          "name": "ThreeWeight.General.CyclicMass.per_class",
+          "solution": "CyclicCount.lean#L28",
+          "solution_sha256": "f3fbbba45de9e76d0b7d92b2ad3ed09dd25713274f3f6a38b192691fcd5abb8d",
+          "statement_sha256": "d699b839b04627131d3a1dd40409a0e0bf9988593740cfe66faf2687df3b6f6d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L145",
+          "declaration": "theorem all_cyclic :\n    Nat.card {C : Space 31 // far C ∧ Module.finrank (ZMod 2) C = 10 ∧ Cyclic31 C} = 12",
+          "name": "ThreeWeight.General.CyclicMass.all_cyclic",
+          "solution": "CyclicCount.lean#L63",
+          "solution_sha256": "f3fbbba45de9e76d0b7d92b2ad3ed09dd25713274f3f6a38b192691fcd5abb8d",
+          "statement_sha256": "707c329bed11292e910bf7a3eb61deaecb3185df7bded7341ba020993cae15e3"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L162",
+          "declaration": "theorem radius :\n    (∀ y : Word, ∃ x : C, wt (x.val + y) ≤ 11) ∧\n    (∃ y : Word, ∀ x : C, 11 ≤ wt (x.val + y))",
+          "name": "ThreeWeight.General.Distance31.radius",
+          "solution": "Radius31.lean#L150",
+          "solution_sha256": "707503fc914b284adf03df9d0915a246831f277ce84ede129df7dd792024b546",
+          "statement_sha256": "7eb3b91ecba79a7c21c390920d8032d8e23c072e2c6da0a392906a61dc476dc6"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L167",
+          "declaration": "theorem deepest_iff (y : Word) :\n    (∀ x : C, 11 ≤ wt (x.val + y)) ↔ anti y ∈ C",
+          "name": "ThreeWeight.General.Distance31.deepest_iff",
+          "solution": "Radius31.lean#L84",
+          "solution_sha256": "707503fc914b284adf03df9d0915a246831f277ce84ede129df7dd792024b546",
+          "statement_sha256": "e0027a6e988b3878aec25cb87c4f29e8b47e5c46e336d36270657d6956610484"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L170",
+          "declaration": "theorem outer_distances (C : Space 31) (hd : far C) (hk : Module.finrank (ZMod 2) C = 10)\n    (y : Word) (hy : ∀ x : C, 11 ≤ wt (x.val + y)) :\n    neighbours C y 11 = 186 ∧ neighbours C y 15 = 527 ∧\n      neighbours C y 19 = 310 ∧ neighbours C y 31 = 1",
+          "name": "ThreeWeight.General.Distance31.outer_distances",
+          "solution": "Structure31.lean#L63",
+          "solution_sha256": "5638c7b55610516d42ce80167abf4ca76087a5369e2eed4da92672e9aa14a4a3",
+          "statement_sha256": "83f132ba8d33e73fe55a76ffb03fbd659ffed7d29331d63a415bf92b7a1fca45"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L176",
+          "declaration": "theorem farthest_count :\n    Nat.card {y : Word // ∀ x : C, 11 ≤ wt (x.val + y)} = 1024",
+          "name": "ThreeWeight.General.Distance31.farthest_count",
+          "solution": "Radius31.lean#L172",
+          "solution_sha256": "707503fc914b284adf03df9d0915a246831f277ce84ede129df7dd792024b546",
+          "statement_sha256": "88d6b28183bf739170abbed88a765bbe88918553751a5ef65e8320edfb765e82"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L219",
+          "declaration": "theorem macWilliams (C : Space n) [Fintype C] (k : ℕ) :\n    (∑ x : C, kraw n (wt x.val) k) =\n      (2 : ℤ)^Module.finrank (ZMod 2) C * weightCount (dual C) k",
+          "name": "ThreeWeight.General.BinaryDual.macWilliams",
+          "solution": "DualMacWilliams.lean#L171",
+          "solution_sha256": "844350e7d85f26e1d45ebfb4188e6a26e5b82c915f6ba562dfdd4e1b6d2e4b06",
+          "statement_sha256": "b9330dd0072a47a923eb809b8e48029cd08192db4a40c1ab0ee4c55b2f81a343"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L223",
+          "declaration": "theorem spectrum31 (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) (k : ℕ) :\n    weightCount (dual C) k = profile31.getD k 0",
+          "name": "ThreeWeight.General.BinaryDual.spectrum31",
+          "solution": "DualDistance.lean#L57",
+          "solution_sha256": "6417fae0674aba4efa98cdd11f9a2adb03d6ab0d4a3891fe8fa553a35882ccf2",
+          "statement_sha256": "7f5103d0a8635a297f4c156d69683f35addb20a110cf4023b8d1536b2decec51"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L227",
+          "declaration": "theorem spectrum32 (C : Space 32) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 11) (k : ℕ) :\n    weightCount (dual C) k = profile32.getD k 0",
+          "name": "ThreeWeight.General.BinaryDual.spectrum32",
+          "solution": "DualDistance.lean#L80",
+          "solution_sha256": "6417fae0674aba4efa98cdd11f9a2adb03d6ab0d4a3891fe8fa553a35882ccf2",
+          "statement_sha256": "ee5aa0a90c47fe53ca8498ef8479898dc09090ce60f48e827e75cc5f6e471d3b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L231",
+          "declaration": "theorem dual31 (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    (∀ x : dual C, x ≠ 0 → 5 ≤ wt x.val) ∧\n    (∃ x : dual C, wt x.val = 5) ∧ weightCount (dual C) 5 = 186",
+          "name": "ThreeWeight.General.BinaryDual.dual31",
+          "solution": "DualDistance.lean#L121",
+          "solution_sha256": "6417fae0674aba4efa98cdd11f9a2adb03d6ab0d4a3891fe8fa553a35882ccf2",
+          "statement_sha256": "9fee7927dc514c6d5bc196e8b02ca7161ecbbbee9d799da363715c7dfa237206"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L236",
+          "declaration": "theorem dual32 (C : Space 32) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 11) :\n    (∀ x : dual C, x ≠ 0 → 6 ≤ wt x.val) ∧\n    (∃ x : dual C, wt x.val = 6) ∧ weightCount (dual C) 6 = 992",
+          "name": "ThreeWeight.General.BinaryDual.dual32",
+          "solution": "DualDistance.lean#L127",
+          "solution_sha256": "6417fae0674aba4efa98cdd11f9a2adb03d6ab0d4a3891fe8fa553a35882ccf2",
+          "statement_sha256": "676a763cbbcd1114aceba57398f8b7c4bf1bf0fe63d8626ece1b80b74a481d80"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L241",
+          "declaration": "theorem design31 (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) (T : Finset (Fin 31)) (ht : T.card = 2) :\n    (blocksThrough C 5 T).card = 4",
+          "name": "ThreeWeight.General.BinaryDual.design31",
+          "solution": "DualDesign.lean#L57",
+          "solution_sha256": "1f82978a5a4d9e4f16cb4c4348e73fd634945ca83af5ad23898b7bb4b4eaaa9d",
+          "statement_sha256": "f0e35ea47e9b819220c10cf8e0a5f12a835d36d7a785e7b7721620b58d29f51d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L245",
+          "declaration": "theorem design32 (C : Space 32) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 11) (T : Finset (Fin 32)) (ht : T.card = 3) :\n    (blocksThrough C 6 T).card = 4",
+          "name": "ThreeWeight.General.BinaryDual.design32",
+          "solution": "DualDesign.lean#L76",
+          "solution_sha256": "1f82978a5a4d9e4f16cb4c4348e73fd634945ca83af5ad23898b7bb4b4eaaa9d",
+          "statement_sha256": "33bfa4b945aedd1e771dceb6c80360e8a342c006bd9361c422dcd7c5de47a9ff"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L253",
+          "declaration": "theorem hamming (x y : Fin n → ZMod 2) :\n    wt (x + y) = (univ.filter fun i => x i ≠ y i).card",
+          "name": "ThreeWeight.General.BinaryDual.hamming",
+          "solution": "DualRadius.lean#L22",
+          "solution_sha256": "eff78fa255a68dbbd039ff7a3f0d9b2977bc8090ed28d5fa551915ecc170e979",
+          "statement_sha256": "c1323dda2af67ec05a20202d813b2964293ef3a8a6eda7b0752e081f3283c409"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L256",
+          "declaration": "theorem packing31 (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) (y : Fin 31 → ZMod 2) :\n    let N := neighbours (dual C) y\n    N 3 + N 2 + 5 * N 1 + 5 * N 0 = 5",
+          "name": "ThreeWeight.General.BinaryDual.packing31",
+          "solution": "DualRadius.lean#L85",
+          "solution_sha256": "eff78fa255a68dbbd039ff7a3f0d9b2977bc8090ed28d5fa551915ecc170e979",
+          "statement_sha256": "2de447758a953b44f035e3aaa0c982375dd63a591886b4e751746ba2093e9879"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L261",
+          "declaration": "theorem packing32 (C : Space 32) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 11) (y : Fin 32 → ZMod 2) :\n    let N := neighbours (dual C) y\n    N 4 + 8 * N 3 + 10 * N 2 + 40 * N 1 + 40 * N 0 = 40",
+          "name": "ThreeWeight.General.BinaryDual.packing32",
+          "solution": "DualRadius.lean#L121",
+          "solution_sha256": "eff78fa255a68dbbd039ff7a3f0d9b2977bc8090ed28d5fa551915ecc170e979",
+          "statement_sha256": "f2ca89d11f557d0eb57bb2a314460055760372c460687e3e58639663f05f1018"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L266",
+          "declaration": "theorem radius31 (C : Space 31) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 10) :\n    (∀ y : Fin 31 → ZMod 2, ∃ x : dual C, wt (x.val + y) ≤ 3) ∧\n    (∃ y : Fin 31 → ZMod 2, ∀ x : dual C, 3 ≤ wt (x.val + y)) ∧\n    (∀ y : Fin 31 → ZMod 2, (∀ x : dual C, 3 ≤ wt (x.val + y)) →\n      neighbours (dual C) y 3 = 5)",
+          "name": "ThreeWeight.General.BinaryDual.radius31",
+          "solution": "DualRadius.lean#L167",
+          "solution_sha256": "eff78fa255a68dbbd039ff7a3f0d9b2977bc8090ed28d5fa551915ecc170e979",
+          "statement_sha256": "12e6add0192e70ba9864392d406de6292730cb935bc91da2e16865ea77fd62e2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ShortChallenge.lean#L273",
+          "declaration": "theorem radius32 (C : Space 32) (hd : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) C = 11) :\n    (∀ y : Fin 32 → ZMod 2, ∃ x : dual C, wt (x.val + y) ≤ 4) ∧\n    (∃ y : Fin 32 → ZMod 2, ∀ x : dual C, 4 ≤ wt (x.val + y)) ∧\n    (∀ y : Fin 32 → ZMod 2, (∀ x : dual C, 4 ≤ wt (x.val + y)) →\n      neighbours (dual C) y 4 = 40)",
+          "name": "ThreeWeight.General.BinaryDual.radius32",
+          "solution": "DualRadius.lean#L196",
+          "solution_sha256": "eff78fa255a68dbbd039ff7a3f0d9b2977bc8090ed28d5fa551915ecc170e979",
+          "statement_sha256": "0abd321498a10a42ebaec8dcc02d7dd1c31b12f19a8580ace90dc63694139f94"
+        }
+      ],
+      "title": "Optimal binary linear codes of length 31, their extensions and duals"
+    },
+    "B20R2": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 30,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000153&version=1",
+      "revision": "091ed00cb3a73479eff9cb6dc79dedcc3e699905",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32",
+      "summary": "Every binary linear code of length 32, dimension ten and minimum distance at least 12 has covering radius at most 12. Equality holds exactly when an eleven-dimensional code of minimum distance at least 12 contains it on the same coordinates. The number of four-sets meeting every weight-20 support distinguishes the nine equality classes. Equal weight enumerators need not imply equal extendibility. We count labelled parents and determine the distance layers. In each parent, the minimum-weight supports form a 3-(32,12,22) design. Each block meets 60, 255 and 180 other blocks in 2, 4 and 6 points, respectively. Each labelled parent intersects 496 other parents of its own permutation type and 31 of the other type in dimension ten.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L76",
+          "declaration": "theorem point_design (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (i : Fin 32) :\n    Nat.card {x : D // wt x.val = 12 ∧ i ∈ supp x.val} = 186",
+          "name": "ThreeWeight.Layers.Design32.point_design",
+          "solution": "LayersSolution.lean#L71",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "e10fbd64c00ef64972c9ecb137eee84a6d0e5daeee066d24a44378c12afbc146"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L80",
+          "declaration": "theorem pair_design (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (i j : Fin 32) (hij : i ≠ j) :\n    Nat.card {x : D // wt x.val = 12 ∧ i ∈ supp x.val ∧ j ∈ supp x.val} = 66",
+          "name": "ThreeWeight.Layers.Design32.pair_design",
+          "solution": "LayersSolution.lean#L76",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "d31ccb5ada1d0ff9796b3eb9865d2a5282ea2435aa3ba28ce6baa37e544446b6"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L84",
+          "declaration": "theorem triple_design (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (i j k : Fin 32)\n    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :\n    Nat.card {x : D // wt x.val = 12 ∧ i ∈ supp x.val ∧\n      j ∈ supp x.val ∧ k ∈ supp x.val} = 22",
+          "name": "ThreeWeight.Layers.Design32.triple_design",
+          "solution": "LayersSolution.lean#L81",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "9035c79a5b7b2f41dca0d016547f7bb0acc444f67bcf2c1b8b6ae1b34c02bca1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L90",
+          "declaration": "theorem intersection_numbers (D : Space 32)\n    (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (a : D) (ha : wt a.val = 12) :\n    Nat.card {b : D // wt b.val = 12 ∧ (supp a.val ∩ supp b.val).card = 2} = 60 ∧\n    Nat.card {b : D // wt b.val = 12 ∧ (supp a.val ∩ supp b.val).card = 4} = 255 ∧\n    Nat.card {b : D // wt b.val = 12 ∧ (supp a.val ∩ supp b.val).card = 6} = 180",
+          "name": "ThreeWeight.Layers.Design32.intersection_numbers",
+          "solution": "LayersSolution.lean#L88",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "3e6a1e68e5ff0a175e0116b24fbcc9c0d7290e982eb8f20a30f5b763a5def2c0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L97",
+          "declaration": "theorem split12_count (D : Space 32)\n    (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (w : D) (hw : wt w.val = 12) :\n    Nat.card {x : D // wt x.val = 12 ∧ wt (x.val + w.val) = 12} = 180",
+          "name": "ThreeWeight.Layers.Design32.split12_count",
+          "solution": "LayersSolution.lean#L96",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "09f9073575bfccf73fc29004ae1f843d66f8d60509ea52d580fd804e6f2df04c"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L102",
+          "declaration": "theorem split16_count (D : Space 32)\n    (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (w : D) (hw : wt w.val = 16) :\n    Nat.card {x : D // wt x.val = 12 ∧ wt (x.val + w.val) = 12} = 120",
+          "name": "ThreeWeight.Layers.Design32.split16_count",
+          "solution": "LayersSolution.lean#L102",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "fc731e34276f0212e3c9d2e861967c9fd254bebb12dd8ec295f232d42b01ffc8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L107",
+          "declaration": "theorem split20_count (D : Space 32)\n    (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) (w : D) (hw : wt w.val = 20) :\n    Nat.card {x : D // wt x.val = 12 ∧ wt (x.val + w.val) = 12} = 60",
+          "name": "ThreeWeight.Layers.Design32.split20_count",
+          "solution": "LayersSolution.lean#L108",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "c3e139c64dc4ff16e23ed600c3d2f7d901483a03ea88521d23427ac1e9596291"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L112",
+          "declaration": "theorem span_minimum (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) :\n    Submodule.span (ZMod 2) {w : W | w ∈ D ∧ wt w = 12} = D",
+          "name": "ThreeWeight.Layers.Design32.span_minimum",
+          "solution": "LayersSolution.lean#L114",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "7f7cc227a1a2225d89de0614ab0e6e93331754790d904de48516b6fda1a1329d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L133",
+          "declaration": "theorem nearest_counts (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) :\n    Nat.card {y : W // multi D y = 1} = 492528 * 2048 ∧\n    Nat.card {y : W // multi D y = 2} = 184512 * 2048 ∧\n    Nat.card {y : W // multi D y = 3} = 14880 * 2048",
+          "name": "ThreeWeight.Layers.Mass32.nearest_counts",
+          "solution": "LayersSolution.lean#L137",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "020c0f9ee91fcfc8a34b9ae1abb1dd1b5b541b2297a5879ef86f7d0420f038a3"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L144",
+          "declaration": "theorem all_odd (D : Space 32) (hd : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (hk : Module.finrank (ZMod 2) D = 11) : OddBound D",
+          "name": "ThreeWeight.Layers.Odd32.all_odd",
+          "solution": "LayersSolution.lean#L150",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "7bc4aefdb8d66adcc9d7310e845cbb17db2c01372d505fe9373b01e9f0a8b52d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L152",
+          "declaration": "theorem distribution (D : Space 32) (hd : far D) (hk : Module.finrank (ZMod 2) D = 11) :\n    (∀ y : W, ∃ x : D, wt (x.val + y) ≤ 8) ∧\n    (∃ y : W, ∀ x : D, 8 ≤ wt (x.val + y)) ∧\n    (∀ j : ℕ, Nat.card {y : W // layer D y j} = profile.getD j 0 * 2048)",
+          "name": "ThreeWeight.Layers.Deep32.distribution",
+          "solution": "LayersSolution.lean#L160",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "0e87b4badfd37018876f431504f0decd20beccfdcc980ebfd8ec7f728769c971"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L157",
+          "declaration": "theorem quotient_counts (D : Space 32) (hd : far D)\n    (hk : Module.finrank (ZMod 2) D = 11) (j : ℕ) :\n    Nat.card {s : W ⧸ D // ∃ y : W, D.mkQ y = s ∧ layer D y j} =\n      [1,32,496,4960,35960,201376,691920,842208,320199].getD j 0",
+          "name": "ThreeWeight.Layers.Deep32.quotient_counts",
+          "solution": "LayersSolution.lean#L166",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "3a93adaee4d6223ea284b5d45f64439bc4f59d172d8001d907994b4988084f6b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L162",
+          "declaration": "theorem deepest (C : Space 32) (hw : Allowed C) (hk : Module.finrank (ZMod 2) C = 10) :\n    (∀ y : W, ∃ x : C, wt (x.val + y) ≤ 12) ∧\n    (∀ x : C, 12 ≤ wt (x.val + ones)) ∧\n    (∀ y : W, (∀ x : C, 12 ≤ wt (x.val + y)) ↔ y + ones ∈ C)",
+          "name": "ThreeWeight.Layers.Deep32.deepest",
+          "solution": "LayersSolution.lean#L172",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "e894681c1313161f8137bb7314bc5afda7eac615c96a0c53a3daeff7a859b102"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L167",
+          "declaration": "theorem deepest_count (C : Space 32) (hw : Allowed C) (hk : Module.finrank (ZMod 2) C = 10) :\n    Nat.card {y : W // layer C y 12} = 1024 ∧\n    Nat.card {s : W ⧸ C // ∃ y : W, C.mkQ y = s ∧ layer C y 12} = 1",
+          "name": "ThreeWeight.Layers.Deep32.deepest_count",
+          "solution": "LayersSolution.lean#L178",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "1aac70512b49f909575d7b5c9c0a82afdae632348c00a75e5772fb6cc6c7fdfc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L182",
+          "declaration": "theorem joint_count (C : Space 32) (hw : Allowed C) (hk : Module.finrank (ZMod 2) C = 10) :\n    Nat.card {q : W ⧸ C // ∃ y : W, C.mkQ y = q ∧ layer C y 4 ∧ layer C (y + ones) 10} =\n      transversals C",
+          "name": "ThreeWeight.Layers.Hit32.joint_count",
+          "solution": "LayersSolution.lean#L195",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "55c287233f4816a7eb7eb8da255575b5ab4d1845f71714d9abb5fc8828f0d22f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L186",
+          "declaration": "theorem complete {C E : Space 32} (hc : Allowed C) (kc : Module.finrank (ZMod 2) C = 10)\n    (he : Allowed E) (ke : Module.finrank (ZMod 2) E = 10) :\n    Equivalent C E ↔ transversals C = transversals E",
+          "name": "ThreeWeight.Layers.Hit32.complete",
+          "solution": "LayersSolution.lean#L200",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "4580fab15df8faad2dbfe83f49156a3b0e457c397ce82f08cd7f373b7ba6781a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L190",
+          "declaration": "theorem spectrum (t : ℕ) :\n    (∃ C : Space 32, Allowed C ∧ Module.finrank (ZMod 2) C = 10 ∧ transversals C = t) ↔\n    t = 230 ∨ t = 305 ∨ t = 930 ∨ t = 1085",
+          "name": "ThreeWeight.Layers.Hit32.spectrum",
+          "solution": "LayersSolution.lean#L205",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "295c8db1a759f5500a76aa8f1a5959e700b99aac250ae1a2e0f37d665554977e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L194",
+          "declaration": "theorem zero_criterion (C : Space 32) (hc : Allowed C) (kc : Module.finrank (ZMod 2) C = 10) :\n    zeros C = 1 ↔ 930 ≤ transversals C",
+          "name": "ThreeWeight.Layers.Hit32.zero_criterion",
+          "solution": "LayersSolution.lean#L210",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "d269df7361a6d7bcb5e839aab68ef91b4038d9363e56677381e2c1d46fd59347"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L214",
+          "declaration": "theorem all_hyperplanes (D : Space 32) (hd : far D)\n    (hk : Module.finrank (ZMod 2) D = 11) :\n    Nat.card {C : Space 32 // Member D C} = 1023 ∧\n    Nat.card {C : Space 32 // IsComplement D C} = 1024 ∧\n    Nat.card {C : Space 32 // C ≤ D ∧ Module.finrank (ZMod 2) C = 10} = 2047",
+          "name": "ThreeWeight.Layers.Hyper32.all_hyperplanes",
+          "solution": "LayersSolution.lean#L232",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "bfa80692f00276c011ec532ef83e48affd7fba9d42d10fec39354f58c3c0e777"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L220",
+          "declaration": "theorem cover_bound (C : Space 32) (h : far C) (k : Module.finrank (ZMod 2) C = 10)\n    (y : W) : ∃ x : C, wt (x.val + y) ≤ 12",
+          "name": "ThreeWeight.Layers.Hyper32.cover_bound",
+          "solution": "LayersSolution.lean#L239",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "a6bcdf1258c7444d88f711cd45fdf9663eed172886c41441bc005615fe803a41"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L223",
+          "declaration": "theorem extendible (C : Space 32) (h : far C) (k : Module.finrank (ZMod 2) C = 10) :\n    (∃ y, layer C y 12) ↔ Liftable C",
+          "name": "ThreeWeight.Layers.Hyper32.extendible",
+          "solution": "LayersSolution.lean#L243",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "b8a89165e1e73d53fb4df098e94582512310044b0d9055b58bbcfd92d8e9e54f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L226",
+          "declaration": "theorem no_constant (C : Space 32) (h : far C) (k : Module.finrank (ZMod 2) C = 10)\n    (one : ones ∉ C) : (∃ y, layer C y 12) ↔ Allowed C",
+          "name": "ThreeWeight.Layers.Hyper32.no_constant",
+          "solution": "LayersSolution.lean#L247",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "a9c976719b1f53a4dc8559a4009fd6bf2dbe45de21368431956e0e0f493547bb"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L229",
+          "declaration": "theorem one_or_two (C : Space 32) (hc : Eligible C) :\n    parentCount C = 1 ∨ parentCount C = 2",
+          "name": "ThreeWeight.Layers.Hyper32.one_or_two",
+          "solution": "LayersSolution.lean#L251",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "2e422a1b5b36706b002321f421fffba1e8f5cc0b86ebf13d1e97a55eae68d704"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L232",
+          "declaration": "theorem five_classes :\n    ∃ R : Fin 5 → Space 32,\n      (∀ i, Eligible (R i) ∧ ones ∈ R i) ∧\n      (∀ i j, Equivalent (R i) (R j) → i = j) ∧\n      ∀ C : Space 32, Eligible C → ones ∈ C → ∃! i, Equivalent C (R i)",
+          "name": "ThreeWeight.Layers.Hyper32.five_classes",
+          "solution": "LayersSolution.lean#L255",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "609b4f6ba04a3deb580b568132220765a1fb342bf1179ff1f7b0487de1e76004"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L245",
+          "declaration": "theorem nine_classes :\n    ∃ R : Fin 9 → Space 32,\n      (∀ i, Eligible (R i) ∧ transversals (R i) = score i) ∧\n      (∀ i j, Equivalent (R i) (R j) → i = j) ∧\n      ∀ C : Space 32, Eligible C → ∃! i, Equivalent C (R i)",
+          "name": "ThreeWeight.Layers.Hyper32.nine_classes",
+          "solution": "LayersSolution.lean#L269",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "e6d091c958d580620f1e5ad4db8cfd99c7a131a733fa6f9de73bf8423c14cee8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L251",
+          "declaration": "theorem classification {C E : Space 32} (hc : Eligible C) (he : Eligible E) :\n    Equivalent C E ↔ transversals C = transversals E",
+          "name": "ThreeWeight.Layers.Hyper32.classification",
+          "solution": "LayersSolution.lean#L276",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "b983535e059f8fc0234e7ea383aa86f8b95f56529d2ad1f4bb83507e278b3050"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L254",
+          "declaration": "theorem catalogue (C : Space 32) (hc : Eligible C) :\n    ∃! i : Fin 9, transversals C = score i ∧\n      countAt C 12 = light i ∧ countAt C 16 = middle i ∧ countAt C 20 = heavy i ∧\n      Group32.order C = sizes i ∧ parentCount C = degrees i ∧\n      Nat.card {s : W ⧸ C // ∃ y : W, C.mkQ y = s ∧ layer C y 12} = degrees i ∧\n      Nat.card {y : W // layer C y 12} = degrees i * 1024",
+          "name": "ThreeWeight.Layers.Hyper32.catalogue",
+          "solution": "LayersSolution.lean#L280",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "0921cf3532e35020525d3da75b82f97e199ff060b596b4fa5ba55fa284479cf2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L261",
+          "declaration": "theorem labelled :\n    Nat.card {C : Space 32 // Eligible C} * 4960 = 3567 * Nat.factorial 32 ∧\n    Nat.card {C : Space 32 // Eligible C ∧ parentCount C = 1} * 4960 = 3040 * Nat.factorial 32 ∧\n    Nat.card {C : Space 32 // Eligible C ∧ parentCount C = 2} * 4960 = 527 * Nat.factorial 32",
+          "name": "ThreeWeight.Layers.Hyper32.labelled",
+          "solution": "LayersSolution.lean#L288",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "1931cf45ef51eb114f154011e8a6cb9ad2c0f2c7061362ee5633ebd740d4a60b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L271",
+          "declaration": "theorem boundary :\n    ∃ C E : Space 32, commonProfile C ∧ commonProfile E ∧\n      (∀ t : ℕ, countAt C t = countAt E t) ∧\n      transversals C = 160 ∧ transversals E = 272 ∧ Liftable C ∧ ¬ Liftable E",
+          "name": "ThreeWeight.Layers.Hyper32.boundary",
+          "solution": "LayersSolution.lean#L298",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "9ed27c13875e609c0617af7e72897a1f45d8c9e07fb84adec9f5169ad90551d2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "LayersChallenge.lean#L285",
+          "declaration": "theorem degrees (D : Space 32) (hd : far D) (hk : Module.finrank (ZMod 2) D = 11) :\n    Nat.card {E : Space 32 // Adj D E ∧ Equivalent D E} = 496 ∧\n    Nat.card {E : Space 32 // Adj D E ∧ ¬ Equivalent D E} = 31 ∧\n    Nat.card {E : Space 32 // Adj D E} = 527",
+          "name": "ThreeWeight.Layers.Peer32.degrees",
+          "solution": "LayersSolution.lean#L314",
+          "solution_sha256": "6307f13aeb9185bce5e06ec63b7c702e51c0e71c5f064fc028f6a42ac5e7aa4d",
+          "statement_sha256": "2a1edc096203d3eebc596ab29301429bad14165eec2cc35d8fb37a72489bb0d3"
+        }
+      ],
+      "title": "Extendible binary codes of length 32, their covering layers and their parents"
+    },
+    "B21": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 23,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000090&version=1",
+      "revision": "71a6fc80472392de89286a99d0f87ee7c3a3ab7a",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32",
+      "summary": "Use labelled binary linear codes of length 32, dimension eleven and minimum distance at least twelve as vertices. Join two when they meet in dimension ten. The graph is connected and bipartite. On retaining only edges between inequivalent codes, each component is determined by an intrinsic affine space and has 129024 vertices. We prove its distance distribution, characterize the unique vertex at distance seven by the coordinate group and determine the full group of graph symmetries of the component.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L67",
+          "declaration": "theorem inhabited_graph :\n    ∃ D E : Code, Across D E",
+          "name": "ThreeWeight.Geometry.inhabited_graph",
+          "solution": "GeometrySolution.lean#L62",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "f70ec3022327c5c01e02bd418c41af905412f72844e32a0cfc8bf7cf1a8e6682"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L71",
+          "declaration": "theorem swap_criterion (D E : Code) (d : Optimal D) :\n    Within D E ↔\n      ∃ i j : Fin 32, i ≠ j ∧ Carries D E (Equiv.swap i j)",
+          "name": "ThreeWeight.Geometry.swap_criterion",
+          "solution": "GeometrySolution.lean#L66",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "b7c1f81001b2c54699dcd21528fd9d4fceac6d65dbee47fdd40d8128973fad55"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L76",
+          "declaration": "theorem within_components (D E : Code) (d : Optimal D) :\n    ReflTransGen Within D E ↔ Equivalent D E",
+          "name": "ThreeWeight.Geometry.within_components",
+          "solution": "GeometrySolution.lean#L71",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "031786c0610de1a01829c052563668075a8e1e86434abf08fd29d2c62af88663"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L80",
+          "declaration": "theorem connected (D E : Code) (d : Optimal D) (e : Optimal E) :\n    ReflTransGen Adj D E",
+          "name": "ThreeWeight.Geometry.connected",
+          "solution": "GeometrySolution.lean#L75",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "5b400e9cb49f50f8f7e385d00642ff81f5da6ca5cf4755b2b2a29bf6fc116a38"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L84",
+          "declaration": "theorem bipartite :\n    ∃ f : Code → Bool, ∀ D E, Adj D E → f D ≠ f E",
+          "name": "ThreeWeight.Geometry.bipartite",
+          "solution": "GeometrySolution.lean#L79",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "5fee3228d793fbf3af98a8fa820f5483165222f8adb0e68ea6b50c2e8bf82beb"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L88",
+          "declaration": "theorem core_chart (D : Code) (d : Optimal D) :\n    ∃ p : Perm, ∀ w : W, w ∈ Core D ↔ (fun i => w (p i)) ∈ flat",
+          "name": "ThreeWeight.Geometry.core_chart",
+          "solution": "GeometrySolution.lean#L83",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "182242500a3120e5810ee46655a4824b5711e2d2985d62db03e537ef89fed121"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L92",
+          "declaration": "theorem core_size (D : Code) (d : Optimal D) :\n    Nat.card (Core D) = 64",
+          "name": "ThreeWeight.Geometry.core_size",
+          "solution": "GeometrySolution.lean#L87",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "87387f0d47dbd38327d88d9702dfecc4f99256d728ee149c3e4c1fd3397ccee8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L96",
+          "declaration": "theorem core_weight (D : Code) (d : Optimal D) (w : W) (h : w ∈ Core D)\n    (z : w ≠ 0) (o : w ≠ ones) :\n    wt w = 16",
+          "name": "ThreeWeight.Geometry.core_weight",
+          "solution": "GeometrySolution.lean#L91",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "26f58537798725974c9416de8e2ad24454178c810eae49abc7c24d17983d32ae"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L101",
+          "declaration": "theorem component_core (D E : Code) (d : Optimal D) (e : Optimal E) :\n    Part D E ↔ Core D = Core E",
+          "name": "ThreeWeight.Geometry.component_core",
+          "solution": "GeometrySolution.lean#L96",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "3b3115dadf62dbb3c21c67292a658b5af9006e6d9e71ef0191304e66a9e4d802"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L105",
+          "declaration": "theorem core_within (D E : Code) (h : Within D E) :\n    Nat.card (Core D ∩ Core E : Set W) = 32",
+          "name": "ThreeWeight.Geometry.core_within",
+          "solution": "GeometrySolution.lean#L100",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "5312f453782da20004ffe0adf59976b0eeec054e1dec2dacb3c92cdee7aac6ca"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L109",
+          "declaration": "theorem part_count (D : Code) (d : Optimal D) :\n    Nat.card {E : Code // Part D E} = 129024",
+          "name": "ThreeWeight.Geometry.part_count",
+          "solution": "GeometrySolution.lean#L104",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "75e921073561503c12bed8c44741b66ff8c88c8130e9ef69025f5c4cd9f5c169"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L113",
+          "declaration": "theorem arcs (D E U V : Code) (a : Across D E) (b : Across U V) :\n    ∃ f : Equiv.Perm Code, f D = U ∧ f E = V ∧ Symmetry f",
+          "name": "ThreeWeight.Geometry.arcs",
+          "solution": "GeometrySolution.lean#L108",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "22062d979ba37d168e6d5802744e1e32baf9f79d871ca52e1081ea3dbdadb572"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L117",
+          "declaration": "theorem diameter_bound (D E : Code) (d : Optimal D) (g : Part D E) :\n    ∃ n ≤ 7, Walk n D E",
+          "name": "ThreeWeight.Geometry.diameter_bound",
+          "solution": "GeometrySolution.lean#L112",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "a7285d3ad54b7646e6909ce61f5bb9c07f03d955eeb6b47a711e5e5337d60ba2"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L121",
+          "declaration": "theorem opposite_vertex (D : Code) (d : Optimal D) :\n    ∃! E, Shell 7 D E",
+          "name": "ThreeWeight.Geometry.opposite_vertex",
+          "solution": "GeometrySolution.lean#L116",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "4498efa97a80e70f4de8089ad50d4058688b8c9ae0718fd829cb64ab6b61b1a6"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L125",
+          "declaration": "theorem opposite_iff (D E : Code) (d : Optimal D) (e : Optimal E) :\n    Shell 7 D E ↔ E ≠ D ∧ groupOf D = groupOf E",
+          "name": "ThreeWeight.Geometry.opposite_iff",
+          "solution": "GeometrySolution.lean#L120",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "eb0be12f172fce9eb777c769c0121c19d97e0f8e215daca1ff5bf5d7d763819d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L129",
+          "declaration": "theorem opposite_across (D E : Code) (d : Optimal D) (h : Shell 7 D E) :\n    Optimal E ∧ ¬ Equivalent D E",
+          "name": "ThreeWeight.Geometry.opposite_across",
+          "solution": "GeometrySolution.lean#L130",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "57c733d195b274272cadb99e970314362bc1375b68d0eca5f4ef6463bb937cfb"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L133",
+          "declaration": "theorem meet_far (D E : Code) (d : Optimal D) (h : Shell 7 D E) :\n    ((D ⊓ E : Code) : Set W) = Core D",
+          "name": "ThreeWeight.Geometry.meet_far",
+          "solution": "GeometrySolution.lean#L134",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "d0f245573066183347f9a1a2e8bc7afdd8818c6663c458c770c43079c22104b4"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L137",
+          "declaration": "theorem reverse_edge (D E U V : Code) (a : Across D E)\n    (u : Shell 7 D U) (v : Shell 7 E V) :\n    Module.finrank (ZMod 2) (U ⊓ V : Code) = 7 ∧ Shell 5 U V",
+          "name": "ThreeWeight.Geometry.reverse_edge",
+          "solution": "GeometrySolution.lean#L138",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "55c79f51a492fcc35a051693a1eefaa43f75b87d59738408aef81940e3f4b8a9"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L142",
+          "declaration": "theorem symmetry_count (D : Code) (d : Optimal D) :\n    Nat.card {f : Equiv.Perm Code // Supported D f} = 19998720",
+          "name": "ThreeWeight.Geometry.symmetry_count",
+          "solution": "GeometrySolution.lean#L143",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "60f6c20ad4f4aafacab956d9eb05b98da406567d5ff7ca21b5a7d94a997f9e0e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L146",
+          "declaration": "theorem coordinate_iff (D : Code) (d : Optimal D) (f : Equiv.Perm Code) (s : Symmetry f) :\n    Equivalent D (f D) ↔ ∃ p : Perm, ∀ C, Part D C → Carries C (f C) p",
+          "name": "ThreeWeight.Geometry.coordinate_iff",
+          "solution": "GeometrySolution.lean#L147",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "32d8af782ae6aab5aeac3a30876636e6ef78748a18ca0316fe9f6a0ca40f9141"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L150",
+          "declaration": "theorem distance_profile (D : Code) (d : Optimal D) :\n    level 0 D = 1 ∧ level 1 D = 31 ∧ level 2 D = 620 ∧ level 3 D = 8215 ∧\n      level 4 D = 46221 ∧ level 5 D = 56265 ∧ level 6 D = 17670 ∧ level 7 D = 1",
+          "name": "ThreeWeight.Geometry.distance_profile",
+          "solution": "GeometrySolution.lean#L160",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "de1b71adde067bb20a0d62e0496bf3b083af43ac06cd9adfc4b14a9b92f5cc8f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L155",
+          "declaration": "theorem second_split (D : Code) (d : Optimal D) :\n    Nat.card {E : Code // Shell 2 D E ∧ overlap D E = 1} = 310 ∧\n    Nat.card {E : Code // Shell 2 D E ∧ overlap D E = 2} = 310 ∧\n    ∀ E, Shell 2 D E → overlap D E = 1 ∨ overlap D E = 2",
+          "name": "ThreeWeight.Geometry.second_split",
+          "solution": "GeometrySolution.lean#L167",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "a013b029c78e6f6076db29723e4740510273a7f8755afbfba7f387be991b38a8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "GeometryChallenge.lean#L161",
+          "declaration": "theorem unequal_intersections (D : Code) (d : Optimal D) :\n    ¬ ∃ m : ℕ, ∀ E, Shell 2 D E → overlap D E = m",
+          "name": "ThreeWeight.Geometry.unequal_intersections",
+          "solution": "GeometrySolution.lean#L173",
+          "solution_sha256": "e57651a93fff467e7e5d4944d84e36b8b8a5b5d88d97f467d473ad7d9014a797",
+          "statement_sha256": "24b9702ef43f6b9690140d66b87d743e18771b9d752d418ea53648cbcdff8400"
+        }
+      ],
+      "title": "Intersections, antipodes and graph symmetries of binary codes of length 32"
+    },
+    "B22": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 15,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000091&version=1",
+      "revision": "a698599030e59dee7168becbcb9f56ae8c2a66da",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32",
+      "summary": "Consider a binary linear code of length 32, dimension ten and minimum distance at least twelve. Suppose some position vanishes on every word of weight twelve. We obtain twenty classes up to arbitrary coordinate permutation, determine their automorphism orders, labelled counts and weight enumerators, and characterize the farthest cosets. At length 31 with the same dimension and distance bound we identify the entire distance-ten layer as the 31 one-bit neighbours of the all-one coset.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L81",
+          "declaration": "theorem classification :\n    ∃ r, Pattern r",
+          "name": "ThreeWeight.Missed.classification",
+          "solution": "MissedSolution.lean#L86",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "adfc452aa2dd451530a77813035bb3246e41566862b2a6dceed51edef480316a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L85",
+          "declaration": "theorem gap_iff (C : Code 32) (d : far C) (k : ten C) (i : Fin 32) :\n    gap C i ↔ ∀ w ∈ C, w i = 0 ↔ wt w % 2 = 0",
+          "name": "ThreeWeight.Missed.gap_iff",
+          "solution": "MissedSolution.lean#L96",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "bb769bf4419b6f1cbd29fafa22a0f63ae3481cc777c484217cd74bd56da67e1d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L89",
+          "declaration": "theorem positions (C : Code 32) (h : Family C) :\n    Nat.card {i : Fin 32 // gap C i} = if Repeated C then 2 else 1",
+          "name": "ThreeWeight.Missed.positions",
+          "solution": "MissedSolution.lean#L100",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "41c51fff0a4385aa60ed4e5749a88b623c3be3b1da948164db1c011b15d8b38f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L93",
+          "declaration": "theorem triple_test (C : Code 32) (h : Family C) (i : Fin 32) (g : gap C i) :\n    Triple C ↔ ∃! p, PairAt C i p",
+          "name": "ThreeWeight.Missed.triple_test",
+          "solution": "MissedSolution.lean#L104",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "5746d545fb50e275dcfdd2b38fc8b08fc5fc2f17529fcbf7bdd7f335e6f58bf0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L97",
+          "declaration": "theorem mass :\n    Nat.card {C : Code 32 // Family C} * 155 = 2017 * Nat.factorial 32",
+          "name": "ThreeWeight.Missed.mass",
+          "solution": "MissedSolution.lean#L108",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "641de47f8905b4289cad39c4fd66b2b788e252feeda3457ba25dd7204a02f981"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L101",
+          "declaration": "theorem mass_by_type :\n    Nat.card {C : Code 32 // Family C ∧ ZeroCol C} * 155 = 2 * Nat.factorial 32 ∧\n    Nat.card {C : Code 32 // Family C ∧ Repeated C} * 155 = 31 * Nat.factorial 32 ∧\n    Nat.card {C : Code 32 // Family C ∧ Projective C} * 155 = 1984 * Nat.factorial 32",
+          "name": "ThreeWeight.Missed.mass_by_type",
+          "solution": "MissedSolution.lean#L112",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "0da33c2e3948dee01efbef1c0859324732de65b721f1f4dcd117f78980f6bc66"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L107",
+          "declaration": "theorem mass_by_triple :\n    Nat.card {C : Code 32 // Family C ∧ Triple C} * 155 = 930 * Nat.factorial 32 ∧\n    Nat.card {C : Code 32 // Family C ∧ Projective C ∧ ¬Triple C} * 155 =\n      1054 * Nat.factorial 32",
+          "name": "ThreeWeight.Missed.mass_by_triple",
+          "solution": "MissedSolution.lean#L118",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "7b4c3b944169ea8960c049d55e4bc2721c394e46e84c3e069d943ad21f8a8dad"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L113",
+          "declaration": "theorem weights (C : Code 32) (h : Family C) (w : W 32) (hw : w ∈ C) :\n    wt w = 0 ∨ wt w = 12 ∨ wt w = 13 ∨ wt w = 16 ∨ wt w = 17 ∨\n    wt w = 20 ∨ wt w = 21",
+          "name": "ThreeWeight.Missed.weights",
+          "solution": "MissedSolution.lean#L124",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "d0c916166771e4f2b86ef2f883c8925cdd3aa56a29ab701e846b96562eb3af6e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L118",
+          "declaration": "theorem enumerator (C : Code 32) (h : Family C) :\n    (ZeroCol C ∧ Counts C 310 0 527 0 186 0) ∨\n    (Repeated C ∧ Counts C 190 120 255 272 66 120) ∨\n    (Projective C ∧ Triple C ∧ Counts C 158 152 255 272 98 88) ∨\n    (Projective C ∧ ¬Triple C ∧ Counts C 150 160 271 256 90 96)",
+          "name": "ThreeWeight.Missed.enumerator",
+          "solution": "MissedSolution.lean#L129",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "06eccf902f5b859e705fd9d910fe7fdc8fc3c4c6f2f79f25ebb4e9b8feffb517"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L125",
+          "declaration": "theorem radius (C : Code 32) (h : Family C) :\n    (∀ y : W 32, ∃ x : C, wt (x.val + y) ≤ R C) ∧ Exact C one (R C)",
+          "name": "ThreeWeight.Missed.radius",
+          "solution": "MissedSolution.lean#L136",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "5493d41066cc92afa6ef51673d327f2dab50dd1f95811b9df700209b691f46af"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L129",
+          "declaration": "theorem farthest (C : Code 32) (h : Family C) (y : W 32) :\n    AtLeast C y (R C) ↔ y + one ∈ C ∨\n      (¬ZeroCol C ∧ ∃ i, gap C i ∧ y + one + unit i ∈ C)",
+          "name": "ThreeWeight.Missed.farthest",
+          "solution": "MissedSolution.lean#L148",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "b632476a968bcd51570294affd425e57c9a7997278eb328b0e4d2be9d2aa57dc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L134",
+          "declaration": "theorem farthest_count (C : Code 32) (h : Family C) :\n    Nat.card {y : W 32 // AtLeast C y (R C)} = N C * 1024",
+          "name": "ThreeWeight.Missed.farthest_count",
+          "solution": "MissedSolution.lean#L153",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "ca5f1ab95ec3e4c97a2b5fb0b37e2af63aefa26a94eef8de6b9811f3fc39c71d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L138",
+          "declaration": "theorem last_pair (D : Code 31) (d : far D) (k : ten D) (y : W 31) :\n    AtLeast D y 10 ↔ ∃ x : D, wt (x.val + anti y) ≤ 1",
+          "name": "ThreeWeight.Missed.last_pair",
+          "solution": "MissedSolution.lean#L159",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "0a05190b9ab5893e60f79d9e622ba5748a480aaa39600acdb3e2be7d49368f00"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L142",
+          "declaration": "theorem penultimate (D : Code 31) (d : far D) (k : ten D) (y : W 31) :\n    Exact D y 10 ↔ ∃ x : D, wt (x.val + anti y) = 1",
+          "name": "ThreeWeight.Missed.penultimate",
+          "solution": "MissedSolution.lean#L163",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "cc779785e90298b3224dcc00fec162d62bf295710c0620152187b6574db96d83"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MissedChallenge.lean#L146",
+          "declaration": "theorem layer_count (D : Code 31) (d : far D) (k : ten D) :\n    Nat.card {y : W 31 // Exact D y 10} = 31 * 1024",
+          "name": "ThreeWeight.Missed.layer_count",
+          "solution": "MissedSolution.lean#L167",
+          "solution_sha256": "54a905d2612d1c37466a3543bb367650945266c3f04ef41e568db40132d16f61",
+          "statement_sha256": "a10f1892620ef1f1e3d3ff63b316a02ec44401f15e97c1bb22669623c229edeb"
+        }
+      ],
+      "title": "A missing position in the minimum supports of binary codes of length 32"
+    },
+    "B23": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 23,
+      "registry": null,
+      "revision": "db890ac47b84a4d1ed8899e8f895e06d86dad8e1",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32",
+      "summary": "For binary linear codes of length 32, dimension ten and minimum distance at least twelve, assume some position is missed by every word of weight twelve. The twenty code types yield nineteen support systems on all 32 positions. Exactly one admits two inequivalent codes. A single four-point count distinguishes all nineteen. We determine labelled reconstruction numbers, stabilizers and deepest cosets of the span of the minimum words. A character identity gives a recognition test and its sharp boundaries.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L104",
+          "declaration": "theorem character_test (n : ℕ) (C : Code n) (h : n % 2 = 0) (k : ℕ) :\n    energy C = ((n : ℤ) - 1) * 2 ^ k ↔\n    Module.finrank (ZMod 2) C = k ∧ ∃ i, parity C i ∧ separated C i",
+          "name": "ThreeWeight.Recovery.character_test",
+          "solution": "RecoverySolution.lean#L142",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "4ad072595940e958bdb5d09798f2bc2c92b714f0a453b3cb0f815710680df139"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L109",
+          "declaration": "theorem odd_failure :\n    ∃ C D : Code 5, (∀ i : Fin 5, ∃ x : C, x.val i ≠ 0) ∧\n    (∀ i : Fin 5, ∃ x : D, x.val i ≠ 0) ∧\n    Module.finrank (ZMod 2) C = 1 ∧ Module.finrank (ZMod 2) D = 2 ∧\n    energy C = 32 ∧ energy D = 32",
+          "name": "ThreeWeight.Recovery.odd_failure",
+          "solution": "RecoverySolution.lean#L147",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "f8db91b5bffe9278a45ae97f52762630793e62341410f3ce65afa1dc0368ecaa"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L116",
+          "declaration": "theorem criterion (C : Code 32) :\n    Family C ↔ far C ∧ energy C = 31744",
+          "name": "ThreeWeight.Recovery.criterion",
+          "solution": "RecoverySolution.lean#L154",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "b92ead9dbd1cdc0f08a11b62f4fa05512ca0511978064b799f2b2c388c4dd570"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L120",
+          "declaration": "theorem recognition (C : Code 32) (d : far C) (k : ten C) :\n    ((∃ i, gap C i) ↔ Collapsed C) ∧ (Collapsed C ↔ energy C = 31744) ∧\n    (energy C = 31744 ↔ energy C < 33792)",
+          "name": "ThreeWeight.Recovery.recognition",
+          "solution": "RecoverySolution.lean#L158",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "3f188c262e9768897df85fd38a77d84f411026fdf0545a1d9e9cac3ef37da1ed"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L125",
+          "declaration": "theorem strict_cutoff :\n    ∃ C : Code 32, Projective C ∧ ten C ∧ far C ∧\n    (∃ x : C, wt x.val = 12) ∧ energy C = 33792 ∧ (∀ i, ¬gap C i) ∧ ¬Family C",
+          "name": "ThreeWeight.Recovery.strict_cutoff",
+          "solution": "RecoverySolution.lean#L163",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "2c316da10cb5c8438bb668bab018b67a485f0f31e01419f700174f330ee25849"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L130",
+          "declaration": "theorem strict_distance :\n    ∃ D : Code 32, Projective D ∧ ten D ∧ energy D = 31744 ∧\n    (∀ y : D, y ≠ 0 → 11 ≤ wt y.val) ∧ (∃ y : D, wt y.val = 11) ∧ ¬Collapsed D ∧ ¬Family D",
+          "name": "ThreeWeight.Recovery.strict_distance",
+          "solution": "RecoverySolution.lean#L168",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "725e87b815f207f037e2b912b2c17965345579903afbbf2fcf19726541040f99"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L135",
+          "declaration": "theorem span (C : Code 32) (h : Family C) :\n    ∀ w : W 32, w ∈ H C ↔ w ∈ C ∧ wt w % 2 = 0",
+          "name": "ThreeWeight.Recovery.span",
+          "solution": "RecoverySolution.lean#L173",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "09b56398082a863b7170a86b5d72358ccfed5a60e3357298296e028458641f3b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L139",
+          "declaration": "theorem dimension (C : Code 32) (h : Family C) :\n    Module.finrank (ZMod 2) (H C) = if ZeroCol C then 10 else 9",
+          "name": "ThreeWeight.Recovery.dimension",
+          "solution": "RecoverySolution.lean#L177",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "28b341951f400ee583156c2d59d9aae5c7ee9724d721f588d0783abf21cd4e9e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L143",
+          "declaration": "theorem classification :\n    ∃ r : Fin 19 → Code 32, (∀ i, Family (r i)) ∧\n    (∀ i j, Diagram (r i) (r j) → i = j) ∧ ∀ C, Family C → ∃ i, Diagram C (r i)",
+          "name": "ThreeWeight.Recovery.classification",
+          "solution": "RecoverySolution.lean#L181",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "577586ce8bf8da937c16ed133f0cba4d355c029e22e35a6ba1e2dfe42734965f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L148",
+          "declaration": "theorem scalar_test (C D : Code 32) (h : Family C) (k : Family D) :\n    Diagram C D ↔ q C = q D",
+          "name": "ThreeWeight.Recovery.scalar_test",
+          "solution": "RecoverySolution.lean#L186",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "385cf0988817183ce34b333589a96d72055235470d378b19e4917921558145cc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L152",
+          "declaration": "theorem spectrum (C : Code 32) (h : Family C) :\n    ∃ i, row i C",
+          "name": "ThreeWeight.Recovery.spectrum",
+          "solution": "RecoverySolution.lean#L190",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "7ef0ac08ee4486500970324f2a35ba3308ab0338dd34b28e2f204f01407c8683"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L156",
+          "declaration": "theorem realization (i : Fin 19) :\n    ∃ C, row i C",
+          "name": "ThreeWeight.Recovery.realization",
+          "solution": "RecoverySolution.lean#L197",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "c2c582debf302d9f2fc09e0d8a897efd6793652f4c88164ff0963bfe96eeefde"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L160",
+          "declaration": "theorem inequivalent (C : Code 32) (h : Family C) :\n    (∃ D, Family D ∧ low C = low D ∧ ¬Equivalent C D) ↔ q C = 10050",
+          "name": "ThreeWeight.Recovery.inequivalent",
+          "solution": "RecoverySolution.lean#L204",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "6923b69f6123cf6552cd73c63ec154a15aa7d9b4731c52837442f19de0269502"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L164",
+          "declaration": "theorem multiplicity (C : Code 32) (h : Family C) :\n    copies C = if Repeated C ∨ Triple C ∨ q C = 10050 then 2 else 1",
+          "name": "ThreeWeight.Recovery.multiplicity",
+          "solution": "RecoverySolution.lean#L208",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "3a93192cf898d5838710212036802f67177c65cf7d14a08df039ed1426cce917"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L168",
+          "declaration": "theorem parent_count (C : Code 32) (h : Family C) :\n    copies C = parents C",
+          "name": "ThreeWeight.Recovery.parent_count",
+          "solution": "RecoverySolution.lean#L221",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "87a43d7744e35febd0c9a1d67555dcc61fe4e538c1910dc8b61e33a454eeca73"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L172",
+          "declaration": "theorem unique_mass :\n    mass 1 * 155 = 994 * Nat.factorial 32",
+          "name": "ThreeWeight.Recovery.unique_mass",
+          "solution": "RecoverySolution.lean#L225",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "ede860297e88e2368570e407ce39444ac2120e60c06b8586344c3453f9ff3dad"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L176",
+          "declaration": "theorem ambiguous_mass :\n    mass 2 * 310 = 1023 * Nat.factorial 32",
+          "name": "ThreeWeight.Recovery.ambiguous_mass",
+          "solution": "RecoverySolution.lean#L229",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "1bc686a13b64b73031f7e5bd829e86c7f8242b2e7d75ae755f35de88aa19374d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L180",
+          "declaration": "theorem span_cover (C : Code 32) (h : Family C) (z : ¬ ZeroCol C) :\n    (∀ y, ∃ x : H C, wt (x.val + y) ≤ 13) ∧ ∃ y, Exact (H C) y 13",
+          "name": "ThreeWeight.Recovery.span_cover",
+          "solution": "RecoverySolution.lean#L233",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "1e544ed6bb747727d236b3f1754bcf54e07a50ca984cb816ff4fe0e36ed84928"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L184",
+          "declaration": "theorem deep_iff (C : Code 32) (h : Family C) (z : ¬ ZeroCol C) (y : W 32) :\n    Exact (H C) y 13 ↔ Family (extend C y) ∧\n    low C = low (extend C y) ∧ y ∉ H C",
+          "name": "ThreeWeight.Recovery.deep_iff",
+          "solution": "RecoverySolution.lean#L239",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "b7e0c3c4e6be86c50077e5fbb8eac09f0f91988d27f604a1147dc111eb5995c7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L189",
+          "declaration": "theorem deep_counts (C : Code 32) (h : Family C) (z : ¬ ZeroCol C) :\n    Nat.card (deepest C 13) = copies C ∧\n    Nat.card {y : W 32 // Exact (H C) y 13} = 512 * copies C",
+          "name": "ThreeWeight.Recovery.deep_counts",
+          "solution": "RecoverySolution.lean#L244",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "a0cb9830f9f2a29e244122c1b04f9e450b7387c25e707649851aaf00d45760a5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L194",
+          "declaration": "theorem leaders (C : Code 32) (h : Family C) (z : ¬ ZeroCol C) (y : W 32) (l : Exact (H C) y 13) :\n    Leaders C y = if Repeated C then 120 else if Triple C then 152 else 160",
+          "name": "ThreeWeight.Recovery.leaders",
+          "solution": "RecoverySolution.lean#L251",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "93fb7ffd36c36380519a591e89ed342202f53b02a87f09ff457e693ab076f69f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L198",
+          "declaration": "theorem all_leaders (C : Code 32) (h : Family C) (z : ¬ ZeroCol C) :\n    Nat.card {y : W 32 // Exact (H C) y 13 ∧ wt y = 13} = copies C * countAt C 13",
+          "name": "ThreeWeight.Recovery.all_leaders",
+          "solution": "RecoverySolution.lean#L255",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "3a075bb4b9ab04973cbf0119d309d1a7ab4310c11336f4eb61aa0cde4341685e"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RecoveryChallenge.lean#L202",
+          "declaration": "theorem zero_case (C : Code 32) (h : Family C) (z : ZeroCol C) :\n    H C = C ∧ (∀ y, ∃ x : H C, wt (x.val + y) ≤ 12) ∧\n    Exact (H C) (fun _ => 1) 12 ∧ Nat.card (deepest C 12) = 1 ∧\n    Nat.card {y : W 32 // Exact (H C) y 12} = 1024",
+          "name": "ThreeWeight.Recovery.zero_case",
+          "solution": "RecoverySolution.lean#L261",
+          "solution_sha256": "f5035b4dab7fd21ed86109416863efff487966e00b3c85c5c21b490db59a7fea",
+          "statement_sha256": "d3df36ad35f6f549c123b8d73778e2b9cc786eede414d20b969c689af1086e30"
+        }
+      ],
+      "title": "Reconstructing binary codes of length 32 from their minimum supports"
+    },
+    "B24": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 13,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000154&version=1",
+      "revision": "25b8b64c79877e19a6fe0eb375bc4f3728d39cf3",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32",
+      "summary": "For each ten-dimensional binary code of length 32 with nonzero weights in {12,16,20}, determine every pair consisting of a subcode dimension and the rank of the span of its weight-twelve words. There are 29 pairs in full support and 26 with a zero coordinate. The latter spectrum holds for every binary code of length 31, dimension ten and minimum distance at least twelve. We prove sharp generation thresholds, an internal gap at dimension five, and general projection and moment bounds.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L59",
+          "declaration": "theorem projection (n : ℕ) (C D : Code n) (h : D ≤ C) (f : Form D) (j : ℤ) :\n    2*j*mult D f + n ≤ collisions C + j*(j+1)*2^(Module.finrank F C - Module.finrank F D)",
+          "name": "ThreeWeight.Ranks.projection",
+          "solution": "RanksSolution.lean#L59",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "0724f7d6dc73da43796bbc677659a58e7ebb0e9ea05e8fb9494286004770bfa7"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L63",
+          "declaration": "theorem light_multiplicity (n : ℕ) (C D : Code n) (h : D ≤ C) (l : light C D)\n    (b : ℤ) (hb : 0 ≤ b) (wide : ∀ x : D, x ≠ 0 → (n:ℤ) - 2 * wt x.val ≤ b)\n    (f : Form C) :\n    (2:ℤ)^Module.finrank F C * (mult C f + mult C 0) ≤\n    2 * ((2:ℤ)^Module.finrank F D * b + n - b)",
+          "name": "ThreeWeight.Ranks.light_multiplicity",
+          "solution": "RanksSolution.lean#L63",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "7fbc1c83f9b9f8bca28038917c358e96535ad8f5cc97ed94d008741c4aafe90a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L70",
+          "declaration": "theorem two_moments (n : ℕ) (C D : Code n) (h : D ≤ C) (l : light C D)\n    (a b : ℤ) (wide : ∀ x : C, 2 * (wt x.val : ℤ) ≤ n+b)\n    (bound : ∀ x : D, x ≠ 0 → ((n:ℤ) - 2 * wt x.val)^2 ≤ a) :\n    (2:ℤ)^Module.finrank F C * (collisions C + b * mult C 0) ≤\n    (2:ℤ)^Module.finrank F D * (a + b * mult D 0) + n^2 - a",
+          "name": "ThreeWeight.Ranks.two_moments",
+          "solution": "RanksSolution.lean#L70",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "a45ff2722b38eaf56fd589c7fdbb5a03e5293940daee4a03914f0228f8050d7b"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L77",
+          "declaration": "theorem quotient (n : ℕ) (C D : Code n) (h : D ≤ C) (l : light C D)\n    (a b j : ℤ) (hb : 0 ≤ b) (hj : 0 < j) (wide : ∀ x : C, 2 * (wt x.val : ℤ) ≤ n+b)\n    (bound : ∀ x : D, x ≠ 0 → ((n:ℤ) - 2 * wt x.val)^2 ≤ a)\n    (large : b ≤ 2*j*2^(Module.finrank F C - Module.finrank F D)) :\n    (2:ℤ)^Module.finrank F C * (2*(n+b*mult C 0)-b*(j+1)) ≤\n    2*(2^Module.finrank F D * a + n^2 - a)",
+          "name": "ThreeWeight.Ranks.quotient",
+          "solution": "RanksSolution.lean#L77",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "7e651f304de94a9e30c4e034b492a8f673f0ade59679834e6d0eb12671319304"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L85",
+          "declaration": "theorem generate (n : ℕ) (C D : Code n) (h : D ≤ C)\n    (r : ℕ) (rank : Module.finrank F C ≤ Module.finrank F D + r)\n    (s : uniquePairs C) (b : ℤ) (wide : ∀ x : D, 2*(wt x.val : ℤ) ≤ n+b)\n    (strict : (b+1)^2 < 4 * ((n : ℤ) - 2 * 2^r + b * mult D 0)) :\n    Submodule.span F {x : D | 2 * wt x.val < n} = ⊤",
+          "name": "ThreeWeight.Ranks.generate",
+          "solution": "RanksSolution.lean#L85",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "a6cb3b861bcf50d7cbe76191dd51d5c55ac372395ca8c7d3d5d69225fa7420f4"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L92",
+          "declaration": "theorem drop_two (C D : Code 32) (h : D ≤ C) (l : light C D)\n    (w : window C) (k : 6 ≤ Module.finrank F C)\n    (gap : Module.finrank F D + 2 ≤ Module.finrank F C) :\n    Module.finrank F C = 6 ∧ Module.finrank F D = 4 ∧ mult C 0 = 0",
+          "name": "ThreeWeight.Ranks.drop_two",
+          "solution": "RanksSolution.lean#L92",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "ee8278cc37dc298dd64f0fed127408f5530088ab8b340815215c7558582a430c"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L98",
+          "declaration": "theorem interval31 (C : Code 31) (w : window C) (k : 6 ≤ Module.finrank F C) :\n    Module.finrank F C ≤ Module.finrank F (Submodule.span F {x | x ∈ C ∧ wt x < 16}) + 1",
+          "name": "ThreeWeight.Ranks.interval31",
+          "solution": "RanksSolution.lean#L98",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "56f2eeac2a32b486a3bcb765608ab02a3039b078496fc748f1c48db56d34dd3d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L102",
+          "declaration": "theorem gap_at_five (D : Code 32) (w : weights D) (z : 0 < mult D 0) (h : Module.finrank F D = 5) :\n    Module.finrank F (twelves D) ≠ 1",
+          "name": "ThreeWeight.Ranks.gap_at_five",
+          "solution": "RanksSolution.lean#L102",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "da865109a4173881701e85eabceeea945bc401254487804c107092fe33c2f0e4"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L106",
+          "declaration": "theorem restrict_rank (K V : Type) [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]\n    (S : Set V) (D : Submodule K V) (hs : S ⊆ D) (u v : ℕ)\n    (hu : u ≤ Module.finrank K (Submodule.span K S))\n    (hv : v + Module.finrank K (Submodule.span K S) ≤ Module.finrank K D) :\n    ∃ E : Submodule K V, E ≤ D ∧ Module.finrank K E = u + v ∧\n      Module.finrank K (Submodule.span K (S ∩ (E : Set V))) = u",
+          "name": "ThreeWeight.Ranks.restrict_rank",
+          "solution": "RanksSolution.lean#L106",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "5242b62178e5100d560d070b66f8d32b667a9445806cd221a62c5792f59a16de"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L114",
+          "declaration": "theorem spectrum32 (C : Code 32) (w : weights C) (h : Module.finrank F C = 10) (k r : ℕ) :\n    attained C k r ↔\n    k ≤ 10 ∧ r ≤ k ∧ (k = 5 → zeros C = 1 → r ≠ 1) ∧\n    (k = 6 → 4 + zeros C ≤ r) ∧ (k = 7 → 6 + zeros C ≤ r) ∧\n    (8 ≤ k → r = k)",
+          "name": "ThreeWeight.Ranks.spectrum32",
+          "solution": "RanksSolution.lean#L114",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "e71942d508c3af4880c3c896e890bd801ee1ef0c1ab300bcbf35201b1e3530c5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L121",
+          "declaration": "theorem threshold32 (C : Code 32) (w : weights C) (h : Module.finrank F C = 10) :\n    (∀ D : Code 32, D ≤ C → 8 ≤ Module.finrank F D + zeros C → twelves D = D) ∧\n    ∃ D : Code 32, D ≤ C ∧ Module.finrank F D + zeros C = 7 ∧ twelves D < D",
+          "name": "ThreeWeight.Ranks.threshold32",
+          "solution": "RanksSolution.lean#L121",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "74a9ab4aa0b30fd7c32d18b725a8367a21cd8f896e393d69952124c754a2b85f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L126",
+          "declaration": "theorem spectrum31 (C : Code 31) (d : ∀ x : C, x ≠ 0 → 12 ≤ wt x.val)\n    (h : Module.finrank F C = 10) (k r : ℕ) :\n    attained C k r ↔\n    k ≤ 10 ∧ r ≤ k ∧ (k = 5 → r ≠ 1) ∧ (k = 6 → 5 ≤ r) ∧\n    (7 ≤ k → r = k)",
+          "name": "ThreeWeight.Ranks.spectrum31",
+          "solution": "RanksSolution.lean#L126",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "6973eacb9d340746f69e0c775f5e0f2d9b44c5fcf9a33069504905a4396c18ce"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "RanksChallenge.lean#L133",
+          "declaration": "theorem extremal31 (D : Code 31) (d : ∀ x : D, x ≠ 0 → 12 ≤ wt x.val)\n    (h : Module.finrank F D = 10) :\n    ∃ C : Code 31, C ≤ D ∧ Module.finrank F C = 6 ∧\n    Nat.card {x : C // wt x.val = 12} = 21 ∧ Nat.card {x : C // wt x.val = 16} = 25 ∧\n    Nat.card {x : C // wt x.val = 20} = 17 ∧\n    Module.finrank F (twelves C) = 5 ∧ twelves C < C",
+          "name": "ThreeWeight.Ranks.extremal31",
+          "solution": "RanksSolution.lean#L133",
+          "solution_sha256": "063d12d41666c6155569e529471fc8d777de96caff586397fdbf886c7d471ad3",
+          "statement_sha256": "db19bada0af994be0c7d04e5f2c7a03c2ec756d44006ba87e55ea13b8ba6a154"
+        }
+      ],
+      "title": "Ranks of weight-twelve spans in subcodes of binary codes of lengths 31 and 32"
+    },
+    "B26": {
+      "config": "palomar.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "f6391229b97ffcdee3e0cbbb76f4b9b6837d8e76",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1738"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": null,
+      "revision": "dbfbb517be3f051eccdff2f452f9ed54a82f1bb0",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/dbfbb517be3f051eccdff2f452f9ed54a82f1bb0/results/edge32",
+      "summary": "A sharp bound, a spectrum criterion and two inequivalent codes with the same weight distribution and transversal count.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L60",
+          "declaration": "theorem collision :\n    ∃ C E : Code,\n      witness C ∧ witness E ∧\n      (∀ j : ℕ, count C j = count E j) ∧\n      fourCount C = 10085 ∧ fourCount E = 10085 ∧\n      ¬ equivalent C E",
+          "name": "ThreeWeight.Edge32Comparison.collision",
+          "solution": "Solution.lean#L61",
+          "solution_sha256": "84b78eb38630fadd434496ff455c5b6bfc1ca25d2612966ab47dea253db08ae7",
+          "statement_sha256": "269487cc488c0db69c6c451a2f42a0d33a40b41af9aa0b4d0b913cc809bb93b1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L68",
+          "declaration": "theorem sharp :\n    (∀ C : Code, distanceCondition C → Module.finrank (ZMod 2) C = 10 → ¬ extendsToEleven C →\n      ∀ y : Word, ∃ x : C, weight (x.val + y) ≤ 11) ∧\n    ∃ C E : Code, witness C ∧ witness E ∧ ¬ equivalent C E",
+          "name": "ThreeWeight.Edge32Comparison.sharp",
+          "solution": "Solution.lean#L69",
+          "solution_sha256": "84b78eb38630fadd434496ff455c5b6bfc1ca25d2612966ab47dea253db08ae7",
+          "statement_sha256": "27bb52b215e5f589ac0af46b9c5675ef4b0311b8f6ab4c01ff4886a2202ac1dc"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L74",
+          "declaration": "theorem maximal_of_spectrum {C : Code} (hd : distanceCondition C)\n    (hk : Module.finrank (ZMod 2) C = 10) (s : spectrum C) :\n    ∀ D : Code, distanceCondition D → C ≤ D → D = C",
+          "name": "ThreeWeight.Edge32Comparison.maximal_of_spectrum",
+          "solution": "Solution.lean#L75",
+          "solution_sha256": "84b78eb38630fadd434496ff455c5b6bfc1ca25d2612966ab47dea253db08ae7",
+          "statement_sha256": "df861157281c3d88694dc9e09c0cc1e67f0eb03ae6d111351c908cdc454ca25b"
+        }
+      ],
+      "title": "Four-point transversals of binary codes of length 32"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z02",
+  "tag": "short-binary-codes-v1.0.0",
+  "target_count": 155,
+  "title": "Binary codes of lengths 31 and 32",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}
