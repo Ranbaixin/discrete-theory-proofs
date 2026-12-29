@@ -1,0 +1,407 @@
+{
+  "components": {
+    "B1": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+        }
+      ],
+      "lean_pool_target_count": 1,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000025&version=1",
+      "revision": "20f65804df4f29a3df11abf5afcaf6beea2726ee",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48",
+      "summary": "On the nine-dimensional binary space, signs with total sum -184 and quadratic multiplicative first differences fall into exactly four classes under invertible affine changes of input. The four representatives are distinguished by their Walsh spectra. For a sign g the weight-164 Boolean function is (1+g)/2.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ExactChallenge.lean#L59",
+          "declaration": "theorem exact_classification :\n    catalog.card=4 ∧\n    (∀ i ∈ catalog, admissible (representative i)) ∧\n    ∀ g : V → ℤ, admissible g → ∃! i, i ∈ catalog ∧ represents g i",
+          "name": "ThreeWeight.Unrestricted.Four.exact_classification",
+          "solution": "ExactFour.lean#L43",
+          "solution_sha256": "43a510cdaa72da0f89beae2261648bf11782b875e4f12bd197b6c69397fd30d3",
+          "statement_sha256": "b787c735e4169f77a550763ee381c16f7d0ab45fc790de8c3cebe6bf0eaa0ee2"
+        }
+      ],
+      "title": "Four affine classes of cubic signs with 164 positive values in nine variables"
+    },
+    "B12": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+        },
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 2,
+      "registry": null,
+      "revision": "5b32b9dbdf925235100af43c76c2f71bd57337f9",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum",
+      "summary": "Let t = 2^u for u at least three and n = t(t-1). Binary linear codes of length n whose nonzero weights lie in {(n-t)/2, n/2, (n+t)/2} have maximum dimension 3u, even with zero or repeated columns. Under the additional requirements of projectivity and occurrence of all three weights, dimension k is attainable exactly for 2u < k <= 3u.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "FamilyChallenge.lean#L28",
+          "declaration": "theorem maximum (u t n : ℕ) (hu : 3 ≤ u) (ht : t = 2^u) (hn : n = t*(t-1)) :\n    IsGreatest {k | ∃ C : Space n, Module.finrank (ZMod 2) C = k ∧ profile t n C} (3*u)",
+          "name": "ThreeWeight.General.Pairs.maximum",
+          "solution": "ExactRange.lean#L9",
+          "solution_sha256": "480b0c851dc92046cbb9d1647bc6b414a29c72e11662f4602b693713612e0628",
+          "statement_sha256": "07601a5450f204074b521d80aa5b6f87b87f4b757854e900bb99bb2db96accde"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "FamilyChallenge.lean#L31",
+          "declaration": "theorem spectrum (u t n : ℕ) (hu : 3 ≤ u) (ht : t = 2^u) (hn : n = t*(t-1))\n    (k : ℕ) :\n    (∃ C : Space n, Module.finrank (ZMod 2) C = k ∧ profile t n C ∧\n      distinct C ∧ allThree t n C) ↔ 2*u < k ∧ k ≤ 3*u",
+          "name": "ThreeWeight.General.Pairs.spectrum",
+          "solution": "ExactRange.lean#L16",
+          "solution_sha256": "480b0c851dc92046cbb9d1647bc6b414a29c72e11662f4602b693713612e0628",
+          "statement_sha256": "f2301d1a3518c2d01a640a23829d0220b8fd1d5033ff1924fba55cfe86a649e0"
+        }
+      ],
+      "title": "Sharp dimensions of binary codes of length t(t-1) with three allowed weights"
+    },
+    "B16": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+        }
+      ],
+      "lean_pool_target_count": 5,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000157&version=1",
+      "revision": "9751004c469015f77bfb67bb945adad39dc65884",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42",
+      "summary": "Consider binary linear codes of length 42 and minimum distance at least 20. A word of weight at least 32 forces at most four words of weight 28, with equality examples in dimensions five and six. In dimension six the possible counts are zero through five and seven. A count of at least six forces full support and exactly 49, 7 and 7 words of weights 20, 24 and 28. No divisibility, support, projectivity or symmetry hypothesis is imposed.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistanceChallenge.lean#L27",
+          "declaration": "theorem high_weight_four {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]\n    (i : Fin 42 → (V →ₗ[ZMod 2] ZMod 2))\n    (hw : ∀ x, x ≠ 0 → 20 ≤ weight i x) (u : V) (hu : 32 ≤ weight i u) :\n    count i 28 ≤ 4",
+          "name": "FlatGap.high_weight_four",
+          "solution": "FourBound.lean#L163",
+          "solution_sha256": "de38567e1b6e911779f9cd4883372b3d264ca91b63e6af16ee0a1088b1f1b747",
+          "statement_sha256": "355999dfb2b67090ed2e49534233e2db3a1dc77e2de3deda2c7b75bf22a4ae6d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistanceChallenge.lean#L32",
+          "declaration": "theorem four_attained :\n    ∃ i : Fin 42 → ((Fin 5 → ZMod 2) →ₗ[ZMod 2] ZMod 2),\n      (∀ x, x ≠ 0 → 20 ≤ weight i x) ∧ (∃ u, weight i u = 32) ∧ count i 28 = 4",
+          "name": "FlatGap.four_attained",
+          "solution": "FourSharp.lean#L51",
+          "solution_sha256": "ee8cfcb6b99bc4ca70fd8c95a4787cdd234b6a08b581ae0bafb006431e8ea92c",
+          "statement_sha256": "d849b4db63848232ee14e2e70c3bc04aafd35b00408a02b883307fe30af67430"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistanceChallenge.lean#L36",
+          "declaration": "theorem four_attained_six :\n    ∃ i : Fin 42 → ((Fin 6 → ZMod 2) →ₗ[ZMod 2] ZMod 2),\n      (∀ x, x ≠ 0 → 20 ≤ weight i x) ∧ (∃ u, weight i u = 32) ∧ count i 28 = 4",
+          "name": "FlatGap.four_attained_six",
+          "solution": "SixSharp.lean#L54",
+          "solution_sha256": "2d0aa8c59232ed692438aabd04941ca67e4ea1284262bc8fa094cc7e79679bc4",
+          "statement_sha256": "f00931357016b441eda14007b30c46f3f1518d6f0e9fd44bed969ca210cab14f"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistanceChallenge.lean#L40",
+          "declaration": "theorem rigidity {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]\n    (i : Fin 42 → (V →ₗ[ZMod 2] ZMod 2))\n    (hd : Fintype.card V = 64) (hw : ∀ x, x ≠ 0 → 20 ≤ weight i x)\n    (ht : 6 ≤ count i 28) :\n    (∀ j, i j ≠ 0) ∧ count i 20 = 49 ∧ count i 24 = 7 ∧ count i 28 = 7 ∧\n    (∀ x, x ≠ 0 → weight i x = 20 ∨ weight i x = 24 ∨ weight i x = 28)",
+          "name": "FlatGap.rigidity",
+          "solution": "Distance42.lean#L134",
+          "solution_sha256": "5966a08a571c69337290b090f493e7a359d305bd23a42ff3f01423ecd2d8fae2",
+          "statement_sha256": "c29e1495dd917746a867170e126811f291369aae43a921964a14352530f5b289"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "DistanceChallenge.lean#L47",
+          "declaration": "theorem distance_spectrum (t : ℕ) :\n    (∃ i : Fin 42 → ((Fin 6 → ZMod 2) →ₗ[ZMod 2] ZMod 2),\n      (∀ x, x ≠ 0 → 20 ≤ weight i x) ∧ count i 28 = t) ↔ t ≤ 5 ∨ t = 7",
+          "name": "FlatGap.distance_spectrum",
+          "solution": "Distance42.lean#L156",
+          "solution_sha256": "5966a08a571c69337290b090f493e7a359d305bd23a42ff3f01423ecd2d8fae2",
+          "statement_sha256": "86703faa399a28c7700e3f5aaffa7f93f63911fc0327201b08452bc1f6c955c6"
+        }
+      ],
+      "title": "Weight 28 in binary codes of length 42 and minimum distance at least 20"
+    },
+    "B17": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "5436a7dbad71c502eb3912099bb7fe9bb79008ea",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1532"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000188&version=1",
+      "revision": "251a294fe87b3eaf2bb4e3abfbe304702c2e404d",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/251a294fe87b3eaf2bb4e3abfbe304702c2e404d/results/heavy42",
+      "summary": "In a binary linear code of length 42 with minimum distance at least 20, suppose there are t > 0 words of weight 28 and a word of weight h at least 32. The latter is unique. The attainable triples (h,t,k), where k is the dimension, are exactly h = 32 with 1 <= t <= 4 and t+1 <= k <= 6, or t = 1 with 2 <= k <= 5 for h = 33 or 34, 2 <= k <= 4 for h = 35, or 2 <= k <= 6 for h = 36. Zero and repeated columns are allowed.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "HeavyChallenge.lean#L30",
+          "declaration": "theorem spectrum (k t h : ℕ) (ht : 0 < t) (hh : 32 ≤ h) :\n    (∃ i : Fin 42 → ((Fin k → ZMod 2) →ₗ[ZMod 2] ZMod 2),\n      (∀ x, x ≠ 0 → 20 ≤ weight i x) ∧ (∃ u, weight i u = h) ∧ count i 28 = t) ↔\n    (h = 32 ∧ 1 ≤ t ∧ t ≤ 4 ∧ t + 1 ≤ k ∧ k ≤ 6) ∨\n    ((h = 33 ∨ h = 34) ∧ t = 1 ∧ 2 ≤ k ∧ k ≤ 5) ∨\n    (h = 35 ∧ t = 1 ∧ 2 ≤ k ∧ k ≤ 4) ∨\n    (h = 36 ∧ t = 1 ∧ 2 ≤ k ∧ k ≤ 6)",
+          "name": "HeavySpectrum.spectrum",
+          "solution": "HeavySpectrum.lean#L50",
+          "solution_sha256": "74d599a73c7c602fdcb5ee18a916930d40b98ab218e67b808791f990427399ba",
+          "statement_sha256": "912ee70d7406978213f9ca21dd5296e911af54f361fd99147fe8a8d2f2024b3d"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "HeavyChallenge.lean#L38",
+          "declaration": "theorem projected (k t : ℕ) (ht : 0 < t) :\n    (∃ i : Fin 42 → ((Fin k → ZMod 2) →ₗ[ZMod 2] ZMod 2),\n      (∀ x, x ≠ 0 → 20 ≤ weight i x) ∧ (∃ u, 32 ≤ weight i u) ∧ count i 28 = t) ↔\n    t ≤ 4 ∧ t + 1 ≤ k ∧ k ≤ 6",
+          "name": "HeavySpectrum.projected",
+          "solution": "HeavySpectrum.lean#L60",
+          "solution_sha256": "74d599a73c7c602fdcb5ee18a916930d40b98ab218e67b808791f990427399ba",
+          "statement_sha256": "860719fc92634a135358bb69555ca9f0c28cbb645cfecf7bb73ddbf65200903a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "HeavyChallenge.lean#L43",
+          "declaration": "theorem unique {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]\n    (i : Fin 42 → (V →ₗ[ZMod 2] ZMod 2)) (hw : ∀ x, x ≠ 0 → 20 ≤ weight i x)\n    (ht : 0 < count i 28) (u v : V) (hu : 32 ≤ weight i u) (hv : 32 ≤ weight i v) :\n    u = v",
+          "name": "HeavySpectrum.unique",
+          "solution": "HeavySpectrum.lean#L73",
+          "solution_sha256": "74d599a73c7c602fdcb5ee18a916930d40b98ab218e67b808791f990427399ba",
+          "statement_sha256": "335c2fc1b88b9221b386953ba90a5cf81eb6295548e58fca1696c4df8072a524"
+        }
+      ],
+      "title": "The joint spectrum of a heavy word and the positive weight-28 frequency in length 42"
+    },
+    "B6R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "18332da1194ce2958cb384e031b58880a9305fa4",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1588"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000214&version=1",
+      "revision": "eb1a92e5d3e83e8ee8245fb05d8d3264d148740d",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/eb1a92e5d3e83e8ee8245fb05d8d3264d148740d/results/twist48",
+      "summary": "A sign has values +1 and -1. Cubic and quadratic mean degree at most three and two, respectively, in the binary exponent. Write D_v g(x) = g(x+v)g(x). A nine-bit cubic sign g of sum -184 has an affine six-dimensional section of sum -36. Its parameter space splits as a direct sum U + W of two three-dimensional subspaces. There are distinguished points a in U and b in W. The sign at (r,s) is positive exactly when exactly one of r = a and s = b holds. It is negative at (a,b). For each nonzero direction v with autocorrelation 256 and radical of D_v g of size 128, after translating g there exist independent linear forms A,B vanishing on v for which D_v g is negative precisely at A=B=0. A third form L satisfies L(v)=1. In the other three fibres of (A,B), there exist six-dimensional sections parallel to the common kernel of A,B,L whose sums are (-36,-36,-20) or (-36,-28,-28) up to permutation. For three six-bit cubic signs f,g,h with pointwise products fg and fh quadratic, if their sums are in nondecreasing order and total -92, the ordered sum triple is (-36,-36,-20) or (-36,-28,-28). Pointwise multiplication of a six-bit cubic sign by a quadratic sign preserves its integer sign sum modulo 8.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "TwistChallenge.lean#L88",
+          "declaration": "theorem six_split (g : V → ℤ) (s : IsSign g) (q : ∀ v, IsQuad (diff g v))\n    (total : ∑ i, g i = -184) :\n    ∃ (L : Six →ₗ[ZMod 2] V) (x : V), Function.Injective L ∧\n      SmallCubic (cut g L x) ∧ SmallCubic.Shape (cut g L x)",
+          "name": "SliceStatement.Unrestricted.Twist.six_split",
+          "solution": "TwistSolution.lean#L89",
+          "solution_sha256": "f4d06e3f22cdfbfb68f101430b7718c526c0578ba12a6beaf0a8baf2816e7a2c",
+          "statement_sha256": "5814c7b4a255a6408486fe0776a4c0df1bd683db5377dc5c5538c93440bb5022"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "TwistChallenge.lean#L93",
+          "declaration": "theorem profiles_at {g : V → ℤ} (s : IsSign g) (q : ∀ v, IsQuad (diff g v))\n    (total : ∑ i, g i = -184) {u : V} (m : Marked g u 128) :\n    ∃ (w x y z : V) (a b l : Frequency) (e : Six ≃ₗ[ZMod 2] ↥(flat a b l)),\n      let f := fun v => g (w+v)\n      let L := (flat a b l).subtype.comp e.toLinearMap\n      Plane f u a b ∧ l u = 1 ∧ (a x=1 ∧ b x=0) ∧ (a y=0 ∧ b y=1) ∧\n      (a z=1 ∧ b z=1) ∧ profile (weightSum f L x) (weightSum f L y) (weightSum f L z)",
+          "name": "SliceStatement.Unrestricted.Twist.profiles_at",
+          "solution": "TwistSolution.lean#L96",
+          "solution_sha256": "f4d06e3f22cdfbfb68f101430b7718c526c0578ba12a6beaf0a8baf2816e7a2c",
+          "statement_sha256": "2d22ead4804ebd04428484675a2d011d2e7fed3c12258451a8371a20aa903d5a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "TwistChallenge.lean#L101",
+          "declaration": "theorem triples {f g h : Six → ℤ} (sf : IsSign f) (sg : IsSign g) (sh : IsSign h)\n    (cf : ∀ u, IsQuad (diff f u)) (cg : ∀ u, IsQuad (diff g u)) (ch : ∀ u, IsQuad (diff h u))\n    (fg : IsQuad (fun x => f x*g x)) (fh : IsQuad (fun x => f x*h x))\n    (ord : (∑ x, f x) ≤ ∑ x, g x) (ord' : (∑ x, g x) ≤ ∑ x, h x)\n    (total : (∑ x, f x) + (∑ x, g x) + (∑ x, h x) = -92) :\n    (∑ x, f x) = -36 ∧ (((∑ x, g x) = -36 ∧ (∑ x, h x) = -20) ∨\n      ((∑ x, g x) = -28 ∧ (∑ x, h x) = -28))",
+          "name": "SliceStatement.Unrestricted.Twist.triples",
+          "solution": "TwistSolution.lean#L105",
+          "solution_sha256": "f4d06e3f22cdfbfb68f101430b7718c526c0578ba12a6beaf0a8baf2816e7a2c",
+          "statement_sha256": "4af39fea86a8ff1b8ba079ebae909cb658e5510f5ac498594fbd0e547ae051c0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "TwistChallenge.lean#L109",
+          "declaration": "theorem bias {f q : Six → ℤ}\n    (s : IsSign f) (h : ∀ u, IsQuad (diff f u)) (t : IsSign q) (k : IsQuad q) :\n    (8 : ℤ) ∣ (∑ x, f x * q x) - ∑ x, f x",
+          "name": "SliceStatement.Unrestricted.Twist.bias",
+          "solution": "TwistSolution.lean#L114",
+          "solution_sha256": "f4d06e3f22cdfbfb68f101430b7718c526c0578ba12a6beaf0a8baf2816e7a2c",
+          "statement_sha256": "a4ded397096247c372f5ae980ee1f9f06f3fc3d299b128b8017044d407b4b5b3"
+        }
+      ],
+      "title": "Six-dimensional sections of cubic signs of sum -184"
+    },
+    "B8R2": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "b65a360b185d0abe4fce112b5b5e31ebc5ca9733",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1584"
+        },
+        {
+          "merge": "a879220b5004d95aebe041948b493dca9e623472",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1728"
+        }
+      ],
+      "lean_pool_target_count": 6,
+      "registry": null,
+      "revision": "b3d9404e59256f296b92d05609049e7417ad46c5",
+      "source": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments",
+      "summary": "All six results concern binary linear codes. Let C be a subspace of the binary vector space of length n and let k be its dimension over the two-element field. Put N = 2^k and F(x) = n - 2 wt(x), where wt is Hamming weight. Suppose one integer b satisfies F(x) = 0 or F(x)^2 = 2b for every nonzero x in C. Then N(2n^2 - (b+1)^2) <= n^4 - 2bn^2. Under the same hypothesis, if n is even then 2N divides n^3 - 2bn.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L16",
+          "declaration": "theorem dimension_obstruction (b : ℤ)\n    (hw : ∀ x : C, x ≠ 0 → (n:ℤ)-2*(wt x.val : ℤ) = 0 ∨ ((n:ℤ)-2*(wt x.val : ℤ))^2 = 2*b) :\n    (2:ℤ) ^ Module.finrank (ZMod 2) C * (2*(n:ℤ)^2-(b+1)^2) ≤\n      (n:ℤ)^4 - 2*b*(n:ℤ)^2",
+          "name": "ThreeWeight.General.dimension_obstruction",
+          "solution": "Universal.lean#L107",
+          "solution_sha256": "0a74d898fe77bd291a9e1c33dc76da86ea0b7ddbb7e7d39b462405289e777e1a",
+          "statement_sha256": "815fe8afa62018a57cdfc8af0f1fb3130025ed3ff42c0172083dce5a9ea037d0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L21",
+          "declaration": "theorem cubic_divisibility (b : ℤ) (even : Even (n:ℤ))\n    (hw : ∀ x : C, x ≠ 0 → (n:ℤ)-2*(wt x.val : ℤ) = 0 ∨ ((n:ℤ)-2*(wt x.val : ℤ))^2 = 2*b) :\n    (2:ℤ) * 2^Module.finrank (ZMod 2) C ∣ (n:ℤ)^3 - 2*b*n",
+          "name": "ThreeWeight.General.cubic_divisibility",
+          "solution": "Cubic.lean#L32",
+          "solution_sha256": "f460a2839faa0e88654bf58ac1f9b3e437a5c4c7cb53fb19072bd41a4d01dcb4",
+          "statement_sha256": "ab3133c79f67e764462b4613f56b630b98ffa723355f09568a2c19369700aa00"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L25",
+          "declaration": "theorem length32 (C : Space 32)\n    (hw : ∀ x : C, x ≠ 0 → wt x.val = 12 ∨ wt x.val = 16 ∨ wt x.val = 20) :\n    Module.finrank (ZMod 2) C ≤ 10",
+          "name": "ThreeWeight.General.length32",
+          "solution": "Universal.lean#L126",
+          "solution_sha256": "0a74d898fe77bd291a9e1c33dc76da86ea0b7ddbb7e7d39b462405289e777e1a",
+          "statement_sha256": "d0b0b9f9ebb832a974c62e72a069e1132ae690ae06f305db1027d2ab45464548"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L29",
+          "declaration": "theorem length40 (C : Space 40)\n    (hw : ∀ x : C, x ≠ 0 → wt x.val = 16 ∨ wt x.val = 20 ∨ wt x.val = 24) :\n    Module.finrank (ZMod 2) C ≤ 10",
+          "name": "ThreeWeight.General.length40",
+          "solution": "Universal.lean#L138",
+          "solution_sha256": "0a74d898fe77bd291a9e1c33dc76da86ea0b7ddbb7e7d39b462405289e777e1a",
+          "statement_sha256": "b4b6c55a6be8ccbd2b0835ba749e890e55d412f88ebd70ef2363eca6e14c16ca"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L33",
+          "declaration": "theorem length96 (C : Space 96)\n    (hw : ∀ x : C, x ≠ 0 → wt x.val = 40 ∨ wt x.val = 48 ∨ wt x.val = 56) :\n    Module.finrank (ZMod 2) C ≤ 12",
+          "name": "ThreeWeight.General.length96",
+          "solution": "Cubic.lean#L90",
+          "solution_sha256": "f460a2839faa0e88654bf58ac1f9b3e437a5c4c7cb53fb19072bd41a4d01dcb4",
+          "statement_sha256": "6924ed96fdaed3b207cd5f00b953bf39e202ec25bc836d1d76f0fdc700e419dd"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CentralChallenge.lean#L37",
+          "declaration": "theorem ruledOut (n k t : ℕ)\n    (par : (n,k,t) ∈ ([(120, 12, 24), (160, 13, 16), (168, 13, 24), (192, 12, 24), (192, 14, 16), (216, 13, 24), (24, 12, 8), (32, 11, 8), (64, 14, 16), (72, 12, 24), (96, 13, 16)] : List (ℕ × ℕ × ℕ)))\n    (C : Space n) (dim : k ≤ Module.finrank (ZMod 2) C)\n    (hw : ∀ x : C, x ≠ 0 → wt x.val = (n-t)/2 ∨ wt x.val = n/2 ∨ wt x.val = (n+t)/2) :\n    False",
+          "name": "ThreeWeight.General.ruledOut",
+          "solution": "Vacuity.lean#L7",
+          "solution_sha256": "57c3f59181d19906ba50cd2d363ae9158231016198ccbe4e0584dc61d7716774",
+          "statement_sha256": "002226e19d2139cdf8039e4c76a5336df2ead6eab3cf2d3143e46e5ed65a4ab4"
+        }
+      ],
+      "title": "Dimension and divisibility obstructions for binary central weight sets"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z08",
+  "tag": "boolean-and-code-bounds-v1.0.0",
+  "target_count": 21,
+  "title": "Cubic Boolean functions and bounds for binary codes",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}

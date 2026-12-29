@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Cubic Boolean functions and bounds for binary codes"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/boolean-and-code-bounds-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "B1 classifies cubic Boolean functions of weight 164 in nine variables into four affine equivalence classes. B6R studies six-dimensional sections. B16 and B17 give frequency constraints and rigidity results for binary linear codes of length 42 with minimum distance at least 20. B8R2 and B12 treat separate dimension problems. Check the hypotheses in each challenge before combining results."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]
