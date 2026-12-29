@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "Colour-preserving switches and interpolation"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/colour-switches-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "For pair colours of the form A(x + y) on abelian groups of exponent dividing two, these developments characterize switches by unions of cosets and bound how many points they move. Under the stated conditions on permutations fixing zero, they treat two-point linear interpolation and a three-point obstruction. See B14 for the independence hypotheses on the points and their images."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]
