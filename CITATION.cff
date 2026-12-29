@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for proof development, prior work and AI use."
+title: "State counts for d-bonacci and Tribonacci shifts"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0"
+license: "MIT"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "The minimum counts of live states at shifts one and two of the d-bonacci word are 2d − 1 and 3d − 2 for d ≥ 2. The library includes general lower bounds and separates canonical positive inputs from all valid inputs. The Tribonacci certificates cover shifts 0 through 32 and the additional shifts 33, 34, 43, 45, 80 and 82. This finite list does not establish a formula for every shift."
+keywords: ["Lean 4", "discrete mathematics", "formal proofs"]

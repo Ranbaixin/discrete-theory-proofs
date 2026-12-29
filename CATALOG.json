@@ -1,0 +1,540 @@
+{
+  "components": {
+    "T16": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+        },
+        {
+          "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+        },
+        {
+          "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": null,
+      "revision": "9ea6455fc12758402cbd674c97f15051b246ad48",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes",
+      "summary": "For d >= 2 and shift s >= 0, recover the number of trailing ones of a legal prefix by reading the shifted d-bonacci letter after a common legal suffix. Consider either all padded legal prefixes or just those beginning in 1. Write c(r) for the sum of the first r weights and H = 2^(d-2). A suffix of length r legal from every phase works exactly when its value plus s equals c(r), or equals c(r)+H with r >= d-1. There is one test if s < 2H and exactly two otherwise. Their lengths differ by at most one. The minimum length is the first r with c(r) >= s for s < 2H, or c(r) >= s-H otherwise.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProbeChallenge.lean#L58",
+          "declaration": "theorem one_probe (d s : ℕ) (hd : 2 ≤ d) (pos : Bool) (w : List Bool) :\n    Probe d s pos w ↔ safeProbe d w ∧\n      (value d w + s = cut d w.length ∨\n        (d-1 ≤ w.length ∧ value d w + s = cut d w.length + 2^(d-2)))",
+          "name": "Multinacci.Probes.one_probe",
+          "solution": "OneProbe.lean#L91",
+          "solution_sha256": "3d7beb5a62b374de89be26d972a9f46061c2da13aa749ba80c685c4c7de99de5",
+          "statement_sha256": "6a913b4cb5364b2f09216e0d7829e1856dfede8f372befac80931a13046e9d42"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProbeChallenge.lean#L63",
+          "declaration": "theorem unique_small (d s : ℕ) (hd : 2 ≤ d) (hs : s < 2^(d-1)) (pos : Bool) :\n    ∃! w, Probe d s pos w",
+          "name": "Multinacci.Probes.unique_small",
+          "solution": "ProbeCount.lean#L47",
+          "solution_sha256": "a5e669d71a5ebfd95c2c1b63a56e74f913f6795c4567129114a23dbbfa16e20c",
+          "statement_sha256": "d85f367c53966a0969416e1a9f25ae1916bc3982aca9d451460cdd80c474a4f9"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProbeChallenge.lean#L66",
+          "declaration": "theorem exactly_two (d s : ℕ) (hd : 2 ≤ d) (hs : 2^(d-1) ≤ s) (pos : Bool) :\n    ∃ u v : List Bool, u ≠ v ∧\n      value d u + s = cut d u.length ∧\n      value d v + s = cut d v.length + 2^(d-2) ∧\n      v.length ≤ u.length ∧ u.length ≤ v.length + 1 ∧\n      (u.length = v.length + 1 ↔ cut d v.length < s) ∧\n      ∀ w, Probe d s pos w ↔ w=u ∨ w=v",
+          "name": "Multinacci.Probes.exactly_two",
+          "solution": "ProbeCount.lean#L56",
+          "solution_sha256": "a5e669d71a5ebfd95c2c1b63a56e74f913f6795c4567129114a23dbbfa16e20c",
+          "statement_sha256": "47b42d1c6df813ae452ea7e514741d23b8efab186f47a4ff2c92ff5c67eb80ea"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "ProbeChallenge.lean#L74",
+          "declaration": "theorem width (d s l : ℕ) (hd : 2 ≤ d) (pos : Bool) :\n    (∃ w : List Bool, Probe d s pos w ∧ w.length ≤ l) ↔\n      (if s < 2^(d-1) then s else s-2^(d-2)) ≤ cut d l",
+          "name": "Multinacci.Probes.width",
+          "solution": "ProbeCount.lean#L89",
+          "solution_sha256": "a5e669d71a5ebfd95c2c1b63a56e74f913f6795c4567129114a23dbbfa16e20c",
+          "statement_sha256": "3d16314834f24d58b944928f7422cd74fe1088b99a5615e8e5033ac45b7b9cf8"
+        }
+      ],
+      "title": "Classifying all single-suffix phase tests for shifted d-bonacci words"
+    },
+    "T2": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+        },
+        {
+          "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+        },
+        {
+          "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000066&version=1",
+      "revision": "1d1e342657ac8c63e853f5c5dca45243c05b5412",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci",
+      "summary": "For d ≥ 2 and cut(k) equal to the sum of the first k positional weights, shift s > cut(k) of the d-bonacci word requires at least d+(d-1)(k+1) states. This also holds when 2^k ≤ s. At d=2 the latter gives k+3. The forbidden run consists of d ones. Numerals are binary, most significant digit first. The empty word and leading zeros are allowed. Inputs with a forbidden run of ones have undefined output. Counts exclude any rejecting sink.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MultiChallenge.lean#L52",
+          "declaration": "theorem logarithmic (d s k : ℕ) (hd : 2 ≤ d) (h : 2^k ≤ s) (n : ℕ) (m : Machine n)\n    (ok : ∀ w, observe m w = shiftedBy d s w) : d+(d-1)*(k+1) ≤ n",
+          "name": "Multinacci.logarithmic",
+          "solution": "MultiGrowth.lean#L101",
+          "solution_sha256": "520f075a2dabb050070b3fd162244112791f67f9c89c6b75a2555e4ef5427cb4",
+          "statement_sha256": "739b819e56b3273a778b81f639a7da63aaef08e3af2a70cdd1565fd752738738"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MultiChallenge.lean#L55",
+          "declaration": "theorem lower (d s k : ℕ) (hd : 2 ≤ d) (h : cut d k < s) (n : ℕ) (m : Machine n)\n    (ok : ∀ w, observe m w = shiftedBy d s w) : d+(d-1)*(k+1) ≤ n",
+          "name": "Multinacci.lower",
+          "solution": "MultiGrowth.lean#L90",
+          "solution_sha256": "520f075a2dabb050070b3fd162244112791f67f9c89c6b75a2555e4ef5427cb4",
+          "statement_sha256": "ab1761657d63734a4b7debce87bc4cd3a65c767dba1f4d6f02bddf9f57c99f6c"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "MultiChallenge.lean#L58",
+          "declaration": "theorem fibonacci (s k : ℕ) (h : 2^k ≤ s) (n : ℕ) (m : Machine n)\n    (ok : ∀ w, observe m w = shiftedBy 2 s w) : k+3 ≤ n",
+          "name": "Multinacci.fibonacci",
+          "solution": "MultiGrowth.lean#L105",
+          "solution_sha256": "520f075a2dabb050070b3fd162244112791f67f9c89c6b75a2555e4ef5427cb4",
+          "statement_sha256": "1931b5ab12add730c373043e478ae38eb9f252e47a3c1e43f31bbbfa8e687194"
+        }
+      ],
+      "title": "State lower bounds for positive shifts of d-bonacci words"
+    },
+    "T21": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": null,
+      "revision": "2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints",
+      "summary": "For every d >= 2 the minimum live-state counts at shifts 1 and 2 of the d-bonacci word are 2d-1 and 3d-2. These hold both for exact rejection of illegal inputs and for correctness only on positive canonical inputs. We verify explicit machines reading most significant digit first. For m >= 1, the shift U_m-1 requires at least d+(d-1)m states even on positive canonical inputs, where U_m is the length of the m-th substitution iterate on 0. This gives 2m+3 for d=3.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundsChallenge.lean#L57",
+          "declaration": "theorem exact_one (d : ℕ) (hd : 2 ≤ d) :\n    IsLeast (full d 1) (2 * d - 1) ∧ IsLeast (positive d 1) (2 * d - 1)",
+          "name": "Multinacci.Dyadic.exact_one",
+          "solution": "SmallExact.lean#L26",
+          "solution_sha256": "47fca92338a4b113a480e1fc0daa0a374101c25d44f47430d20a390d2db23834",
+          "statement_sha256": "c0cc089f14584f3687cc1b51421527cf6a22ba95b9cf7af6075f8e7ed4646b80"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundsChallenge.lean#L60",
+          "declaration": "theorem exact_two (d : ℕ) (hd : 2 ≤ d) :\n    IsLeast (full d 2) (3 * d - 2) ∧ IsLeast (positive d 2) (3 * d - 2)",
+          "name": "Multinacci.Dyadic.exact_two",
+          "solution": "SmallExact.lean#L32",
+          "solution_sha256": "47fca92338a4b113a480e1fc0daa0a374101c25d44f47430d20a390d2db23834",
+          "statement_sha256": "0c11730ba6f5e604b3f8fa53de28ea9087261dabb319d5189132179f247c1829"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundsChallenge.lean#L71",
+          "declaration": "theorem weight_bound (d m : ℕ) (hd : 2 ≤ d) (hm : 1 ≤ m)\n    (n : ℕ) (a : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe a (true :: v) = shiftedBy d (weight d m - 1) (true :: v)) :\n    d + (d - 1) * m ≤ n",
+          "name": "Multinacci.CanonicalPoint.weight_bound",
+          "solution": "Weight.lean#L25",
+          "solution_sha256": "a6e52ebbaf969ee2034a69314c4b99ab656a41865fd5723e95708c1a23d647e2",
+          "statement_sha256": "494ab6bc21d525aa4867fd577b0346cf87706d0d0f8b2b68e835edd97adaa239"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "BoundsChallenge.lean#L77",
+          "declaration": "theorem tribonacci_weight_bound (m : ℕ) (hm : 1 ≤ m)\n    (n : ℕ) (a : Machine n)\n    (ok : ∀ v, legal 3 0 (true :: v) = true →\n      observe a (true :: v) = shiftedBy 3 (weight 3 m - 1) (true :: v)) :\n    2 * m + 3 ≤ n",
+          "name": "Multinacci.CanonicalPoint.tribonacci_weight_bound",
+          "solution": "Weight.lean#L37",
+          "solution_sha256": "a6e52ebbaf969ee2034a69314c4b99ab656a41865fd5723e95708c1a23d647e2",
+          "statement_sha256": "763c68079c36db3bd3c1570ab7a2491e640d9945b33ff06e3010bc3705c07c46"
+        }
+      ],
+      "title": "Two exact shifts and a place-value bound for d-bonacci words"
+    },
+    "T3R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "133995f95f0997e8541e84d23fe17d6f5014495f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1634"
+        }
+      ],
+      "lean_pool_target_count": 6,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000205&version=1",
+      "revision": "5282d57149639e2db2e5039d5873de0f95c7e12f",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5282d57149639e2db2e5039d5873de0f95c7e12f/results/six-shifts",
+      "summary": "Tribonacci shifts 33, 34, 43, 45, 80 and 82 have minimum live-state counts 37, 44, 55, 55, 78 and 60 respectively. The forbidden run is 111. Numerals are binary, most significant digit first. The empty word and leading zeros are allowed. Inputs with a forbidden run of ones have undefined output. Counts exclude any rejecting sink.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L60",
+          "declaration": "theorem Shift33.exact_count : Exact 33 37",
+          "name": "Tribonacci.Shift33.exact_count",
+          "solution": "Instances/Shift33.lean#L123",
+          "solution_sha256": "1d246422c5340601bdef992eb2de4d31c8d0c2420ca26dec03e890b2581cf2e5",
+          "statement_sha256": "eeb232615eb6109d35213d406147b95e871f792f1dbdf6f3ecf73d684a75ecf8"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L61",
+          "declaration": "theorem Shift34.exact_count : Exact 34 44",
+          "name": "Tribonacci.Shift34.exact_count",
+          "solution": "Instances/Shift34.lean#L125",
+          "solution_sha256": "c7ec797bae824d9fe36341df300a9d23e556fdfafdf69d264bcc7591371b7bcf",
+          "statement_sha256": "09404aa6dceee76ec009f95b94099f7de984b73d9c9cd7b0930b930ba506038c"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L62",
+          "declaration": "theorem Shift43.exact_count : Exact 43 55",
+          "name": "Tribonacci.Shift43.exact_count",
+          "solution": "Instances/Shift43.lean#L143",
+          "solution_sha256": "1d4351b502883263f1b81dbec330121fcb799a5ac68c38c8dd437a38e19266c4",
+          "statement_sha256": "9de6e313899eaf9d0290c7f2c12bc52f0f7b203dfb48e753ad83d319787d4fa1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L63",
+          "declaration": "theorem Shift45.exact_count : Exact 45 55",
+          "name": "Tribonacci.Shift45.exact_count",
+          "solution": "Instances/Shift45.lean#L147",
+          "solution_sha256": "8052afd0054b39187a2f460917e3979fdb9a72d9392ac1c8d20783c05a5950a9",
+          "statement_sha256": "a69fb6e35180138c9622d68de11ee52d5e734f8444d0423a80d99bc88e816a3a"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L64",
+          "declaration": "theorem Shift80.exact_count : Exact 80 78",
+          "name": "Tribonacci.Shift80.exact_count",
+          "solution": "Instances/Shift80.lean#L217",
+          "solution_sha256": "0c5ddc7b495e3697433bb826bc9508be3bff90374169a17dc6a0056d47cbb46d",
+          "statement_sha256": "4ceba7ff215a2aa5f8b9ce450b1570c4bc37a14b1dbd9cb9151c15764abfb2c5"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L65",
+          "declaration": "theorem Shift82.exact_count : Exact 82 60",
+          "name": "Tribonacci.Shift82.exact_count",
+          "solution": "Instances/Shift82.lean#L221",
+          "solution_sha256": "a9b4367ef41be3436a4503cb0021d915f419025300dba524392443f0a91deda0",
+          "statement_sha256": "ed7ea2cec6d7d29e8767921444753ef4d76dc2f45cca457ea473a45a91cbe4e9"
+        }
+      ],
+      "title": "Six exact live-state counts for shifted Tribonacci words"
+    },
+    "T4": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [],
+      "lean_pool_target_count": 0,
+      "registry": null,
+      "revision": "135682b6be15213a688de9c9942d98e2bc820b4e",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/135682b6be15213a688de9c9942d98e2bc820b4e/results/canonical",
+      "summary": "Let T_m be the length of the m-th iterate of the Tribonacci substitution on 0. For m ≥ 3, shift T_m - 1 needs at least 2m states even when outputs are constrained only on canonical inputs. Zero is the empty word. Positive numerals start with 1 and avoid 111 throughout. Other inputs are unrestricted.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L58",
+          "declaration": "theorem lower (m : Nat) (_ : 3 ≤ m) (n : Nat) (M : Machine n)\n    (_ : CanonicalOK M (weight m - 1)) : 2*m ≤ n",
+          "name": "Tribonacci.Canonical.lower",
+          "solution": "Canonical.lean#L214",
+          "solution_sha256": "e9f579a9c09123b942f8ecbda5e493b166adc103fcf0fa89b5db02d0f13e7dcf",
+          "statement_sha256": "82f4aa82eb7b54ba06a8ea47adca8592c27060b9b3f27d15dff46238df396cc0"
+        }
+      ],
+      "title": "A Tribonacci state lower bound using only canonical inputs"
+    },
+    "T5R": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+        },
+        {
+          "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+        }
+      ],
+      "lean_pool_target_count": 2,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000206&version=1",
+      "revision": "a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late",
+      "summary": "For shift s > 0 and d ≥ 2, let j be the unique index with cut(j) < s ≤ cut(j+1), where cut sums the initial positional weights. Legal prefixes with the same trailing count of ones agree on every suffix longer than j. Some pair differs on a suffix of length j with both extensions legal. This measures a distinguishing length within one phase, without claiming a minimum machine size.",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CutoffChallenge.lean#L55",
+          "declaration": "theorem cutoff (d s j : ℕ) (hd : 2 ≤ d) (lo : cut d j < s) (hi : s ≤ cut d (j+1)) :\n    (∀ p q u : List Bool, legal d 0 p = true → legal d 0 q = true →\n      phase 0 p = phase 0 q → j < u.length →\n      shiftedBy d s (p++u) = shiftedBy d s (q++u)) ∧\n    (∃ p q u : List Bool, legal d 0 p = true ∧ legal d 0 q = true ∧\n      phase 0 p = phase 0 q ∧ u.length = j ∧\n      shiftedBy d s (p++u) ≠ shiftedBy d s (q++u))",
+          "name": "Multinacci.Late.cutoff",
+          "solution": "Late.lean#L121",
+          "solution_sha256": "7a12d2630fbebda55a7b64527fb44bbcdb7c80c30a3c9396030ce8b2dba9f633",
+          "statement_sha256": "c761499c9285a6a0fc4ce3a6b89c4a0518d819f56dba5d78b6d3f2f7970f3dca"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "CutoffChallenge.lean#L63",
+          "declaration": "theorem precise (d s : ℕ) (hd : 2 ≤ d) (hs : 0 < s) :\n    ∃! j : ℕ, cut d j < s ∧ s ≤ cut d (j+1) ∧\n      (∀ p q u : List Bool, legal d 0 p = true → legal d 0 q = true →\n        phase 0 p = phase 0 q → j < u.length →\n        shiftedBy d s (p++u) = shiftedBy d s (q++u)) ∧\n      (∃ p q u : List Bool, legal d 0 p = true ∧ legal d 0 q = true ∧\n        phase 0 p = phase 0 q ∧ u.length = j ∧\n        legal d 0 (p++u) = true ∧ legal d 0 (q++u) = true ∧\n        shiftedBy d s (p++u) ≠ shiftedBy d s (q++u))",
+          "name": "Multinacci.Late.precise",
+          "solution": "Precise.lean#L6",
+          "solution_sha256": "713d14d402aa5d8968982c197306fff7c43175dfaf7f7b0171def3bbfeb01a83",
+          "statement_sha256": "dca668be7dd13143824620311d65036e2ac6711e69c03ae314235ed8baa048f7"
+        }
+      ],
+      "title": "The last distinguishing suffix length for equal phases of shifted d-bonacci words"
+    },
+    "T6": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [],
+      "lean_pool": [
+        {
+          "merge": "17d82ae01acdc3e26d3b68a0b8a9ced3dce360c8",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1524"
+        },
+        {
+          "merge": "067d2ce11f87e087cf9754e581bc92ba8c1f446f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1564"
+        },
+        {
+          "merge": "0d3d1a128ac9062359129a4ccbaed19c9a00d696",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1701"
+        }
+      ],
+      "lean_pool_target_count": 4,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000045&version=1",
+      "revision": "655e9385823f5ac940350f0828510bb4e4028d7c",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical",
+      "summary": "For every integer d ≥ 2 and shift s ≥ 0, consider partial output machines reading binary digits most significant first. Correctness only on words beginning with 1 and avoiding d consecutive ones has the same feasible state counts as correctness on all legal words, including padding and the empty word, with rejection of all illegal words. One may change the initial state and delete some transitions on 1 while preserving the state set, outputs and all transitions on 0. If L(k) sums the first k digit weights, n ≥ d + (d−1)k for s ≥ L(k), and n ≥ d + (d−1)(k+1) for s > L(k).",
+      "targets": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PointChallenge.lean#L55",
+          "declaration": "theorem complete (d s : ℕ) (hd : 2 ≤ d) (n : ℕ) (a : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe a (true :: v) = shiftedBy d s (true :: v)) :\n    ∃ b : Machine n, b.output = a.output ∧\n      (∀ r, b.step r false = a.step r false) ∧\n      (∀ r, b.step r true = a.step r true ∨ b.step r true = none) ∧\n      ∀ w, observe b w = shiftedBy d s w",
+          "name": "Multinacci.CanonicalPoint.complete",
+          "solution": "Phase.lean#L221",
+          "solution_sha256": "a1d283c971373f02acfe82ea2ad1f1773f00e51897804764d0d61c4f25d47aab",
+          "statement_sha256": "940d5507f39ed44ef64bb4e12a8f204d3eb5c404abba8b6412b005731b74e852"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PointChallenge.lean#L63",
+          "declaration": "theorem same_budget (d s : ℕ) (hd : 2 ≤ d) (n : ℕ) :\n    (∃ a : Machine n, ∀ v, legal d 0 (true :: v) = true →\n        observe a (true :: v) = shiftedBy d s (true :: v)) ↔\n    (∃ b : Machine n, ∀ w, observe b w = shiftedBy d s w)",
+          "name": "Multinacci.CanonicalPoint.same_budget",
+          "solution": "Phase.lean#L243",
+          "solution_sha256": "a1d283c971373f02acfe82ea2ad1f1773f00e51897804764d0d61c4f25d47aab",
+          "statement_sha256": "eb45698d71251d63de9729a7b6d93558bc5103bbce5bd0851523043abc5192e0"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PointChallenge.lean#L68",
+          "declaration": "theorem full_bound (d s k : ℕ) (hd : 2 ≤ d) (hs : cut d k < s)\n    (n : ℕ) (a : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe a (true :: v) = shiftedBy d s (true :: v)) :\n    d + (d-1)*(k+1) ≤ n",
+          "name": "Multinacci.CanonicalPoint.full_bound",
+          "solution": "Phase.lean#L254",
+          "solution_sha256": "a1d283c971373f02acfe82ea2ad1f1773f00e51897804764d0d61c4f25d47aab",
+          "statement_sha256": "129f1610afe2d9612e449f1d711ad4ed4d006314e8547facec86f955ff7f26a3"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "PointChallenge.lean#L74",
+          "declaration": "theorem inclusive (d s k : ℕ) (hd : 2 ≤ d) (hs : cut d k ≤ s)\n    (n : ℕ) (a : Machine n)\n    (ok : ∀ v, legal d 0 (true :: v) = true →\n      observe a (true :: v) = shiftedBy d s (true :: v)) :\n    d + (d-1)*k ≤ n",
+          "name": "Multinacci.CanonicalPoint.inclusive",
+          "solution": "Phase.lean#L262",
+          "solution_sha256": "a1d283c971373f02acfe82ea2ad1f1773f00e51897804764d0d61c4f25d47aab",
+          "statement_sha256": "d8c8ae12b20dd0fc56d32cb95c37615f5800439164f00f1bb2280fe516c34d15"
+        }
+      ],
+      "title": "Positive canonical inputs preserve the state complexity of shifted d-bonacci words"
+    },
+    "TRI33": {
+      "config": "comparator.json",
+      "files_changed_or_added": [],
+      "files_excluded": [
+        ".github/workflows/palomar.yml",
+        ".gitignore"
+      ],
+      "lean_pool": [
+        {
+          "merge": "133995f95f0997e8541e84d23fe17d6f5014495f",
+          "pr": "https://github.com/LeanPool/lean-pool/pull/1634"
+        }
+      ],
+      "lean_pool_target_count": 3,
+      "registry": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000104&version=1",
+      "revision": "5bd53a7a0236dd1152188a89e456fd9d1bf91b8f",
+      "source": "https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/5bd53a7a0236dd1152188a89e456fd9d1bf91b8f",
+      "summary": "Exact live-state minima for the first 33 shifts in the padded partial model.",
+      "targets": [
+        {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L66",
+          "declaration": "public theorem numeral_weights : weight 0 = 1 ∧ weight 1 = 2 ∧ weight 2 = 4 ∧\n    ∀ k, weight (k+3) = weight (k+2) + weight (k+1) + weight k",
+          "name": "Tribonacci.numeral_weights",
+          "solution": "Solution.lean#L42",
+          "solution_sha256": "b6748d49e98494dd6875949b3f89a0a400b31c5a2739ffe3eaf83f4f3380aa06",
+          "statement_sha256": "f5913ec9b57864d941c21fcab177482e744d15238e3e050d91c2da03b6593e84"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L71",
+          "declaration": "public theorem exact_first_33 (c : Fin 33) : Exact c.val (counts.getD c.val 0)",
+          "name": "Tribonacci.exact_first_33",
+          "solution": "Solution.lean#L50",
+          "solution_sha256": "b6748d49e98494dd6875949b3f89a0a400b31c5a2739ffe3eaf83f4f3380aa06",
+          "statement_sha256": "56a1cdb5a5a4d66bb0bf7985a121138158dd523b0c4e83bb34e9c05acdc1a937"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "challenge": "Challenge.lean#L75",
+          "declaration": "public theorem strict_drop {m n : Nat} (hm : Exact 13 m) (hn : Exact 14 n) : n < m",
+          "name": "Tribonacci.strict_drop",
+          "solution": "Solution.lean#L92",
+          "solution_sha256": "b6748d49e98494dd6875949b3f89a0a400b31c5a2739ffe3eaf83f4f3380aa06",
+          "statement_sha256": "903ac36dc3f7c84fb2ae99d881989f747e50881e57ac77fac8aa88238a7d8af2"
+        }
+      ],
+      "title": "Tribonacci shifts 0 through 32"
+    }
+  },
+  "format": 1,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "series": "Z04",
+  "tag": "dbonacci-shifts-v1.0.0",
+  "target_count": 27,
+  "title": "State counts for d-bonacci and Tribonacci shifts",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "version": "1.0.0"
+}

@@ -7,3 +7,5 @@ OpenAI Codex performed mathematical exploration and proof development, wrote Lea
 The included software retains its MIT notices. Consult each component's LICENSE, README and formalization.yaml for the original credits and bibliographical references. See the AI disclosures in the individual projects for context. Any nested citation or archive metadata describes a source snapshot, with its original version labels and limitations. Use the collection citation and the selected source revision for this distribution.
 
 Lean, Mathlib and other external tools and libraries keep their own licenses. They are fetched separately. The MIT notice does not relicense cited papers or other external works. A machine check, public registry entry or repository merge does not certify priority or constitute journal peer review.
+
+TRI33 is also available in the original [version 1.0.0](https://github.com/Ranbaixin/tribonacci-shift-complexity/releases/tag/v1.0.0). Its workflow and Git ignore file are outside this package.
