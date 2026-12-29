@@ -1,23 +1,27 @@
-# Discrete Theory · Lean proofs
+# Finite checks for binary codes of lengths 31, 32, 42 and 48
 
-This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each project has a fixed source commit, a comparison specification and its own build instructions.
+These programs check explicit codes, finite tables and packed data used by Lean verifiers. They separate calculations on examples from universal statements about codes.
 
-## Browse the collections
+## What each program checks
 
-The links below lead to the original source projects. Samples illustrate the scope of each collection.
+- [S4](components/S4/README.md) checks eight matrices, thirty triples and selected quotient and lift calculations. It needs the exact [version 3 TeX source](https://aixiv.online/src/2612.10246v3) as data. It does not classify all lifts.
+- [S7](components/S7/README.md) checks full-sign stabilizers for four examples and enumerates 690,880 affine planes for each of six examples. Counts of moves can include equivalent codes.
+- [S10](components/S10/README.md) reproduces seven tables for short codes. Copy S10 to its own workspace. From that copy, run `bash run.sh ../check-output` with a new output path outside the component. Three calculators are also in the [short-code collection](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/short-binary-codes-v1.0.0). The scripts are retained here so that one workflow can check all seven outputs.
+- [S16](components/S16/README.md) rebuilds numerical inputs to a proof. Copy S16 into a fresh working directory as `cert`, next to the pinned `proof` checkout described there. The calculations compare integers, without changing the Lean sources.
 
-|Collection|Example at its fixed revision|
-|---|---|
-|Fibonacci shifts and linear representations|[F1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd)|
-|Binary codes of length 48 and their column geometry|[P1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8)|
-|Binary codes of lengths 31 and 32|[B18](https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32)|
-|Cubic Boolean functions and bounds for binary codes|[B1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48)|
-|State counts for d-bonacci and Tribonacci shifts|[T2](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci)|
-|Factor comparisons and periodic layers|[T7R](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor)|
-|Colour-preserving switches and interpolation|[B13](https://github.com/Ranbaixin/three-weight-code-involutions/tree/13e2b7fdbfef9f06c5801627ee7016cc14a3825e/results/switch-motion)|
-|Dyadic oscillation of a sum of prime powers|[N1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation)|
-|Farthest cosets of punctured simplex codes|[B25](https://github.com/Ranbaixin/three-weight-code-involutions/tree/545de9f6c39a363af142080f3f0cd23e7b8b3e45/results/simplex-cosets)|
+## Source revisions
 
-## Credit and scope
+- [S4](components/S4/README.md) · [`a6faa040bafe3449c2c3379f06f38a6ca2739449`](https://github.com/Ranbaixin/three-weight-code-involutions/tree/a6faa040bafe3449c2c3379f06f38a6ca2739449)
+- [S7](components/S7/README.md) · [`cfb0b359e07552d7af42d467e0f3e36a3bbf41d3`](https://github.com/Ranbaixin/three-weight-code-involutions/tree/cfb0b359e07552d7af42d467e0f3e36a3bbf41d3)
+- [S10](components/S10/README.md) · [`fa92670dc3da26343989ac849e58abba7549b277`](https://github.com/Ranbaixin/three-weight-code-involutions/tree/fa92670dc3da26343989ac849e58abba7549b277)
+- [S16](components/S16/README.md) · [`f68a6f39022d97ebd3c6829b0f690bc0deb13301`](https://github.com/Ranbaixin/three-weight-code-involutions/tree/f68a6f39022d97ebd3c6829b0f690bc0deb13301)
 
-Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [MIT license](LICENSE). The collection records source versions and formal checks. No claim of priority or journal peer review is made.
+## Reproduction
+
+From the top directory of a clean copy run `python3 -IB check.py` with Python 3.10 or later. This offline check verifies the inventory. To reproduce any calculation, use a fresh copy of the individual directory and follow its README. Check the stated input versions and checksums first. The programs have different data requirements. Their results refer to specific inputs and counting conventions.
+
+## Citation and credits
+
+Use the release tag in [CITATION.cff](CITATION.cff) and cite the individual sources relevant to your work. [CONTENTS.json](CONTENTS.json) identifies the original commits. [CREDITS.md](CREDITS.md) records provenance and AI assistance.
+
+The software in this collection is distributed under the terms in [LICENSES.md](LICENSES.md).

@@ -1,0 +1,32 @@
+{
+  "edition": "U01",
+  "origins": {
+    "S10": {
+      "count": 26,
+      "revision": "fa92670dc3da26343989ac849e58abba7549b277",
+      "tree": "101ef56897d80bb7516b4961b903bee9054df851",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/fa92670dc3da26343989ac849e58abba7549b277"
+    },
+    "S16": {
+      "count": 12,
+      "revision": "f68a6f39022d97ebd3c6829b0f690bc0deb13301",
+      "tree": "3b56e1fbbf125c6b2187102884e4b0c2514f332e",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/f68a6f39022d97ebd3c6829b0f690bc0deb13301"
+    },
+    "S4": {
+      "count": 6,
+      "revision": "a6faa040bafe3449c2c3379f06f38a6ca2739449",
+      "tree": "2f4f74a4a1a7dc634337ef1ea92bd467ef1422f2",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/a6faa040bafe3449c2c3379f06f38a6ca2739449"
+    },
+    "S7": {
+      "count": 10,
+      "revision": "cfb0b359e07552d7af42d467e0f3e36a3bbf41d3",
+      "tree": "7a31676c8adbd4915660963c081820886008832e",
+      "url": "https://github.com/Ranbaixin/three-weight-code-involutions/tree/cfb0b359e07552d7af42d467e0f3e36a3bbf41d3"
+    }
+  },
+  "tag": "code-reproduction-v1.0.0",
+  "title": "Finite checks for binary codes of lengths 31, 32, 42 and 48",
+  "version": "1.0.0"
+}

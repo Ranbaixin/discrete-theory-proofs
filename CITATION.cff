@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "Credit for this distribution concerns curation and maintenance. Cite the exact version and relevant component. See CREDITS.md for software development, prior work and AI use. See LICENSES.md for the terms applicable to each file."
+title: "Finite checks for binary codes of lengths 31, 32, 42 and 48"
+type: "software"
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-reproduction-v1.0.0"
+authors: [{"alias": "Ran Baixin"}]
+abstract: "These programs check explicit codes, finite tables and packed data used by Lean verifiers. They separate calculations on examples from universal statements about codes."
+keywords: ["discrete mathematics", "reproducible computation", "finite checks"]
