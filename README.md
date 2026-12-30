@@ -39,6 +39,8 @@ See the [component index](INDEX.md) to find fixed revisions, Palomar entries and
 
 See the [companion guide](GUIDE.md) for the twelve original source trees and related publications. Each project describes its own input assumptions.
 
+The [guide to two earlier proofs](GUIDE.md#coordinate-motion-and-rejection-counts-in-earlier-source-snapshots) covers permutations of code coordinates and the cost of explicit rejection in a Tribonacci shift machine. It gives the original revisions, commands to replay them and links to the Lean Pool proposals. A [separate note](GUIDE.md#checking-an-earlier-length-48-calculation) explains what the older length-48 certificate checks and where the Lean reduction still needs hypotheses. The ZIP contents and target counts are unchanged.
+
 ## Check a download
 
 Our [replay guide](REPLAY.md) explains how to check imported proofs, including the ten components whose short replay instructions name only the root. Use [replay.py](replay.py) for an offline source check or for kernel replay and an axiom audit after building the selected component. The release attachments are unchanged.

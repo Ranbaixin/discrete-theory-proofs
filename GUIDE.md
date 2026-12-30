@@ -58,6 +58,104 @@ The [joint theorem on six Tribonacci place values](https://github.com/Ranbaixin/
 |---|---:|---:|---:|---:|---:|---:|
 |Minimum live states|44|65|90|106|150|200|
 
+## Coordinate motion and rejection counts in earlier source snapshots
+
+These two snapshots sit outside the release ZIPs. Cite the original revision and the declaration you use. The counts in the [release index](INDEX.md) stay unchanged.
+
+### How many coordinates can move while codewords stay fixed?
+
+[Original source](https://github.com/Ranbaixin/three-weight-code-involutions/tree/3e260cf97782e51205a4e58e0ae245c63331e6f3) · [Mathematical argument](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/MOTION.md) · [MIT notice](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/LICENSE)
+
+Let $C$ be a binary linear code of length 48 with nonzero weights in $\{20,24,28\}$. Let $s$ count the coordinates moved by a permutation $p$, and let $m$ count the words $x$ in $C$ with $x\circ p=x$. Swapping equal columns can move coordinates while fixing every word.
+
+- For any $p$, [`fixed_motion_upper`](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean#L53-L54) gives $m(s-8)\le 2304$ with integer subtraction.
+- If $p$ preserves $C$, [`fixed_motion_lower`](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean#L105-L106) gives $40(|C|-m)\le s|C|$.
+
+Both bounds hold without assumptions on the dimension or cycle type. The upper bound uses [`Bias.cubic_minimum`](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean#L14-L16). For a sign function $g$ on a finite abelian group $G$ with $g(0)=1$, it gives $4\sum_x g(x)\ge -3|G|$ if every multiplicative first difference satisfies [`IsQuad`](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Correlation.lean#L16-L22).
+
+The original [motion comparison](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/motion-comparator.json) targets only [`ThreeWeight.large_motion`](https://github.com/Ranbaixin/three-weight-code-involutions/blob/3e260cf97782e51205a4e58e0ae245c63331e6f3/Motion.lean#L148-L150), a conditional consequence for a code-preserving permutation in dimension nine. [P1](TARGETS.md#componentsp1) rules out that dimension. [Lean Pool PR #1784](https://github.com/LeanPool/lean-pool/pull/1784) instead pairs the three reusable statements with their [answers](https://github.com/Ranbaixin/lean-pool/blob/6324851ca0885193ca6a3ead37046fd7db070a87/LeanPool/BinaryThreeWeight/Submission.lean#L115-L131) under `LeanPool.BinaryThreeWeight`. This [Lean 4.36.0 version](https://github.com/Ranbaixin/lean-pool/blob/6324851ca0885193ca6a3ead37046fd7db070a87/LeanPool/BinaryThreeWeight/Motion.lean) preserves the MIT notice alongside the Apache-2.0 contribution header. Consult the PR for the status of the proposal.
+
+### When does a Tribonacci shift need one more state?
+
+[Original source](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/cd35e011e9111c0fe92b7388516ea86f775967c8) · [Input convention](https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/TribonacciSpec.lean#L25-L60) · [Two comparison targets](https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/comparator.json)
+
+Read binary words most significant digit first. The empty word and leading zeros are allowed. A word containing `111` is invalid. [T3R](TARGETS.md#componentst3r) counts live states of a partial machine. For a shift with live minimum $n$, [`Tribonacci.Exact.complete`](https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/TotalShift.lean#L29-L83) gives a minimum of $n+1$ states for a complete Moore machine required to return a distinct fourth output on **every** invalid word. One absorbing state suffices. Every correct complete machine needs at least one rejecting state, and removing the rejecting states yields a correct partial machine.
+
+[`Tribonacci.six_total`](https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/TotalShift.lean#L85-L89) uses the same six shifts as T3R.
+
+|Shift|33|34|43|45|80|82|
+|---|---:|---:|---:|---:|---:|---:|
+|Live states|37|44|55|55|78|60|
+|States including rejection|38|45|56|56|79|61|
+
+For the counting convention see [Zixuan He, Section 2, pp. 4–5](https://worldresearchstate.com/research/papers/WRS-P006010/v/1/paper.pdf). The [original licensing note](https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/README.md#verification) limits the upstream MIT notice to `TribonacciSpec.lean` and `WindowCertificate.lean`. That snapshot grants no additional licence for `TotalShift.lean`.
+
+The [Lean 4.36.0 adaptation](https://github.com/Ranbaixin/lean-pool/blob/3c6c03d88f4b12e0021cd8e08c8adce9a21579fd/LeanPool/TribonacciWindows/TotalShift.lean#L60-L121) imports the six instance modules directly. Its [two answers](https://github.com/Ranbaixin/lean-pool/blob/3c6c03d88f4b12e0021cd8e08c8adce9a21579fd/LeanPool/TribonacciWindows/Submission.lean#L99-L106), `problem_complete` and `problem_six_total`, use the same rejection convention. The maintainer [offers the adaptation under MIT](https://github.com/Ranbaixin/lean-pool/blob/3c6c03d88f4b12e0021cd8e08c8adce9a21579fd/LeanPool/TribonacciWindows/formalization.yaml#L80-L87) and contributes it to Lean Pool under Apache-2.0. See [PR #1774](https://github.com/LeanPool/lean-pool/pull/1774) for its status.
+
+### Replay the original versions
+
+Use separate clean checkouts with the pinned Lean 4.35.0 toolchain and Lake manifests. These snapshots are outside the scope of `replay.py`. Lake may download dependencies and build artifacts. From each repository root, run its own block.
+
+```bash
+set -eu
+test "$(git rev-parse HEAD)" = 3e260cf97782e51205a4e58e0ae245c63331e6f3
+lake exe cache get
+lake build +MotionSolution
+for m in CodeSpec Moments Involutions Solution Reduction Quadratic Correlation Motion MotionSolution
+do
+  lake env leanchecker --verbose "$m"
+done
+lake env lean --stdin <<'LEAN'
+import MotionSolution
+#print axioms ThreeWeight.Bias.cubic_minimum
+#print axioms ThreeWeight.fixed_motion_upper
+#print axioms ThreeWeight.fixed_motion_lower
+#print axioms ThreeWeight.large_motion
+LEAN
+```
+
+```bash
+set -eu
+test "$(git rev-parse HEAD)" = cd35e011e9111c0fe92b7388516ea86f775967c8
+sha256sum --check SHA256SUMS
+lake exe cache get
+lake build +TotalShift
+for m in TribonacciSpec WindowCertificate Instances.Shift33 Instances.Shift34 \
+  Instances.Shift43 Instances.Shift45 Instances.Shift80 Instances.Shift82 Solution TotalShift
+do
+  lake env leanchecker --verbose "$m"
+done
+lake env lean --stdin <<'LEAN'
+import TotalShift
+#print axioms Tribonacci.Exact.complete
+#print axioms Tribonacci.six_total
+LEAN
+```
+
+These commands replay the local solution modules against their imports and print the axioms. Expect only `propext`, `Classical.choice` and `Quot.sound`. Statement comparison is a separate check. The original local comparisons used con-ron, NanoDa and the Lean kernel for `large_motion` in the first snapshot and both total-count theorems in the second. The latter check added the external kernels to the published configuration. Challenge files contain intentional holes and stay outside both solution trees.
+
+Codex worked on the proofs, Lean implementations and checks. See the [project credits](CREDITS.md) for human responsibilities and the scope of earlier DeepSeek and MiMo assistance.
+
+## Checking an earlier length-48 calculation
+
+The [joint-row calculation](https://github.com/Ranbaixin/three-weight-code-involutions/tree/effa9d9e136f245e8d2e80811b0d7918bbd67ad6/unrestricted) tests whether a particular sign model can arise from a set of columns. The [argument](https://github.com/Ranbaixin/three-weight-code-involutions/blob/effa9d9e136f245e8d2e80811b0d7918bbd67ad6/JOINT.md) keeps the four remaining Walsh entries together at each frequency. Every completion must satisfy a collection of divisibility conditions modulo 16. The certificate shows how to combine those conditions to obtain a contradiction, sometimes after splitting into cases.
+
+Start at the root of a clean checkout of this revision. Use Bash with Git, `sha256sum` and Python 3.11 or later. The Python checker uses only the standard library. Leave the C++ generator aside when checking the supplied data. It [overwrites the certificate](https://github.com/Ranbaixin/three-weight-code-involutions/blob/effa9d9e136f245e8d2e80811b0d7918bbd67ad6/GRIDS.md#L32-L46).
+
+```bash
+set -eu
+test "$(git rev-parse HEAD)" = effa9d9e136f245e8d2e80811b0d7918bbd67ad6
+cd unrestricted
+printf '%s  %s\n' \
+  eed116d23fd6cf08569e0cd4a0f43723821d17bdd6f7b3539b82bb722c12e4ad GridCheck.py \
+  9f614c7568b0373514fb30d274588312cd35a4d17f34da3a6f3cbab88da1a93d joint.jsonl | sha256sum --check
+python3 -IB GridCheck.py
+```
+
+Expect `exact prefix comparison 303 verified leaves 342` followed by the data digest. The three lines starting with `rejected` refer to deliberately damaged inputs.
+
+The [Lean reduction](https://github.com/Ranbaixin/three-weight-code-involutions/blob/effa9d9e136f245e8d2e80811b0d7918bbd67ad6/SymRows.lean#L185-L202) assumes `Reduced` for both signs. Enumeration and the link from these certificate leaves to the Lean row domains remain external in this snapshot. Use [P1](TARGETS.md#componentsp1) for the unconditional dimension theorem.
+
 ## Related reading
 
 The following references point to specific external preprint versions on aiXiv. Use the bylines and terms on the original publications. These links identify background reading and data sources. A Lean comparison establishes only its stated target.
