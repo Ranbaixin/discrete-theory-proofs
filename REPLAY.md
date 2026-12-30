@@ -4,6 +4,10 @@ The eleven Lean source ZIPs contain 60 independently built components. Use this
 guide to check the proof behind a [specific statement](TARGETS.md). The two
 [calculation collections](GUIDE.md) have their own instructions.
 
+For deliberately invalid inputs, [inspect the full diagnostic](CHECKS.md#inspecting-a-failed-lean-example).
+Some older scripts use partial text matches. The examples for F1 and B16
+show how to distinguish the intended mismatch from an unrelated failure.
+
 ## Try a small example
 
 Use Linux, Python 3.11 or later, Git and an installation of Lean managed by

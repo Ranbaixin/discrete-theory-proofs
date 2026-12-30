@@ -3,11 +3,16 @@
 [CSL JSON](software.csl.json) · [BibTeX](software.bib) · [Find a theorem](TARGETS.md)
 
 Download **one** of the two files and import it into a reference manager.
-Each contains the same thirteen software records. Use the title and release tag
+Each contains the same thirteen records for proofs, methods and computations. Use the title and release tag
 to choose a distribution. For a proof, also give the component directory, original
 commit and full Lean name. Follow the source link in the theorem list for the
 original revision. Cite the mathematical publications credited by that component
 separately.
+
+To cite the index tools themselves, use the separate [CITATION.cff](CITATION.cff)
+for this repository together with the exact commit or tool release tag.
+The credit covers curation and release management. See the
+[AI and rights statement](CREDITS.md).
 
 For example, to identify the exact count at a Fibonacci shift of at least two, cite
 *Fibonacci shifts and linear representations*, version 1.0.0, component

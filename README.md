@@ -2,9 +2,13 @@
 
 This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each Lean project has a fixed source commit, a comparison specification and its own build instructions.
 
-[Find a theorem](TARGETS.md) · [Search offline](FIND.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
+[Find a theorem](TARGETS.md) · [Search offline](FIND.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [Thirteen content releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
 **[B16 construction correction](GUIDE.md#b16-at-length-42).** For the length-42 examples, translate the projected columns before deleting the six zero positions. The guide includes a reproducible check of all seven examples using the original ZIP.
+
+## Using the index offline
+
+Run `python3 -IB check.py` here with Python 3.11 or later to verify the index and list the thirteen content ZIPs. They are separate downloads. To check a local collection, including the target names in each Lean comparison, see [Checking a download](CHECKS.md). When testing a deliberately wrong statement, [inspect the full Lean diagnostic](CHECKS.md#inspecting-a-failed-lean-example).
 
 ## Scope of this edition
 
@@ -49,7 +53,7 @@ The [guide to two earlier proofs](GUIDE.md#coordinate-motion-and-rejection-count
 
 Our [replay guide](REPLAY.md) explains how to check imported proofs, including the ten components whose short replay instructions name only the root. Use [replay.py](replay.py) for an offline source check or for kernel replay and an axiom audit after building the selected component. The release attachments are unchanged.
 
-Fetch the named ZIP and SHA256SUMS attached to the same release. Run `sha256sum -c SHA256SUMS` before extracting. Inside the extracted directory run `python3 -IB check.py` for an offline cross-check of the source inventory. Follow the included README for the separate build, replay or experimental steps. To check ZIPs saved in one directory, download [DOWNLOADS.sha256](DOWNLOADS.sha256) from this index and run `sha256sum --check --ignore-missing DOWNLOADS.sha256` there. Verify that your chosen filenames all appear in the output.
+For a proof or calculation, fetch the named ZIP and SHA256SUMS attached to its content release. Run `sha256sum -c SHA256SUMS` before extracting. Inside the extracted directory run `python3 -IB check.py` for an offline cross-check of the source inventory. Follow the included README for the separate build, replay or experimental steps. To check ZIPs saved in one directory, download [DOWNLOADS.sha256](DOWNLOADS.sha256) from this index and run `sha256sum --check --ignore-missing DOWNLOADS.sha256` there. Verify that your chosen filenames all appear in the output.
 
 ## Credit and scope
 
