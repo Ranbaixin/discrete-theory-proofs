@@ -10,6 +10,8 @@ show how to distinguish the intended mismatch from an unrelated failure.
 
 After replay, [check a corrected input and its negative counterpart](CONTROLS.md) for the nine supported components. The small example below is for replay only.
 
+For the separate challenge and solution exports, use [the comparison guide](COMPARE.md). It also checks the precise axiom set recorded for each theorem.
+
 ## Try a small example
 
 Use Linux, Python 3.11 or later, Git and an installation of Lean managed by

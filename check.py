@@ -13,7 +13,7 @@ from zipfile import BadZipFile, ZipFile
 
 HERE = Path(__file__).resolve().parent
 # Digest of SHA256SUMS with the line for this script removed.
-INVENTORY = "6b8b53e4fb23d2e0ea2a871c7c73d59187c105fcd71cdf057b8b89bf4e96fd4d"
+INVENTORY = "79d5af57fad82cc04d8da8aed440914b5f35e8f9a149fa5778abb63e0bd41fc6"
 CODES = tuple(f"Z{k:02d}" for k in range(1, 10)) + ("M01", "M02", "U01", "U02")
 
 

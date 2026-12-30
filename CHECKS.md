@@ -8,12 +8,12 @@ separate directory. For the tools, verify the attachment before unpacking.
 ```sh
 set -eu
 sha256sum -c SHA256SUMS
-python3 -Im zipfile -e proof-index-v1.10.0.zip .
-cd proof-index-v1.10.0
+python3 -Im zipfile -e proof-index-v1.11.0.zip .
+cd proof-index-v1.11.0
 python3 -IB check.py
 ```
 
-This checks the files listed in the index inventory, including the five
+This checks the files listed in the index inventory, including the six
 other Python tools, and prints a download list. It does not inspect any
 content ZIP yet. A checksum from the same source cannot authenticate the
 publisher. The published Git revision provides a second way to check
@@ -52,7 +52,9 @@ project's catalogue and the [index rows](locations.tsv). B26 uses
 A comparison target may occur in more than one project.
 
 To read the statements, use [locate.py](FIND.md). For compilation, kernel
-replay and axiom checks, follow [REPLAY.md](REPLAY.md). To check the
+replay and axiom checks, follow [REPLAY.md](REPLAY.md). For a separate
+comparison of exported statements and exact per-theorem axiom lists,
+follow [COMPARE.md](COMPARE.md). To check the
 separate public registration records, follow [REGISTRY.md](REGISTRY.md).
 
 ## Inspecting a failed Lean example
