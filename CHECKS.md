@@ -8,12 +8,12 @@ separate directory. For the tools, verify the attachment before unpacking.
 ```sh
 set -eu
 sha256sum -c SHA256SUMS
-python3 -Im zipfile -e proof-index-v1.9.0.zip .
-cd proof-index-v1.9.0
+python3 -Im zipfile -e proof-index-v1.10.0.zip .
+cd proof-index-v1.10.0
 python3 -IB check.py
 ```
 
-This checks the files listed in the index inventory, including the three
+This checks the files listed in the index inventory, including the five
 other Python tools, and prints a download list. It does not inspect any
 content ZIP yet. A checksum from the same source cannot authenticate the
 publisher. The published Git revision provides a second way to check
@@ -62,7 +62,8 @@ negative test must fail for the intended reason. Some older
 `reproduce.sh` scripts match only fragments of Lean's message. Neither a
 nonzero compiler exit nor the script's final success message establishes
 that each intended mismatch occurred. The index checker and replay tool
-do not run these examples.
+do not run these examples. For F1, B16 and seven other components,
+[run the paired controls](CONTROLS.md) to check the complete messages.
 
 After building the solution from a verified ZIP, work in the corresponding
 component directory. Here is the F1 check on Linux. Keep the full output

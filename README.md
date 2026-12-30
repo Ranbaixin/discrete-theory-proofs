@@ -2,13 +2,17 @@
 
 This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each Lean project has a fixed source commit, a comparison specification and its own build instructions.
 
-[Find a theorem](TARGETS.md) · [Search offline](FIND.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [Thirteen content releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
+[Find a theorem](TARGETS.md) · [Browse source pairs](BROWSE.md) · [Search offline](FIND.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [Thirteen content releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
 **[B16 construction correction](GUIDE.md#b16-at-length-42).** For the length-42 examples, translate the projected columns before deleting the six zero positions. The guide includes a reproducible check of all seven examples using the original ZIP.
 
 ## Using the index offline
 
 Run `python3 -IB check.py` here with Python 3.11 or later to verify the index and list the thirteen content ZIPs. They are separate downloads. To check a local collection, including the target names in each Lean comparison, see [Checking a download](CHECKS.md). When testing a deliberately wrong statement, [inspect the full Lean diagnostic](CHECKS.md#inspecting-a-failed-lean-example).
+
+[Open a statement beside its proof](BROWSE.md) in a local HTML file. Choose one or more Lean collections. You can follow local imports, look up the original commit and find the citation key without installing Lean.
+
+Run [paired statement tests](CONTROLS.md) for nine components. The new [checker](controls.py) first restores the expected application, then runs the original negative input. It checks thirteen exact Lean diagnostics, including both length-42 constructions with similar names.
 
 ## Scope of this edition
 

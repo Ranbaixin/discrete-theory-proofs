@@ -8,6 +8,8 @@ For deliberately invalid inputs, [inspect the full diagnostic](CHECKS.md#inspect
 Some older scripts use partial text matches. The examples for F1 and B16
 show how to distinguish the intended mismatch from an unrelated failure.
 
+After replay, [check a corrected input and its negative counterpart](CONTROLS.md) for the nine supported components. The small example below is for replay only.
+
 ## Try a small example
 
 Use Linux, Python 3.11 or later, Git and an installation of Lean managed by
