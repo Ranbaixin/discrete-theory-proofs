@@ -42,6 +42,59 @@ These programs reconstruct suffix witnesses, compare factors under different inp
 - [Finite checks for two factor-equality problems](https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/components/S6/README.md) · [source d5ca3c77ae](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d5ca3c77aea67979d74338c3c1a10bc096ed5651)
 - [Finite checks for state counts near Tribonacci place values](https://github.com/Ranbaixin/discrete-theory-proofs/blob/d993c66d9dcf7de0562f568f0e8ee516819f5a71/components/S8/README.md) · [source 57e4f5f6e2](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b)
 
+## B16 at length 42
+
+**Correction to the [construction note](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/README.md?plain=1#L122-L127).** To reproduce the seven examples, project the 48 columns, translate every projected label, then delete the six zero positions. The linear projection alone gives six zeros in just one example, the row with `t = 4`. The [Lean construction](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/Sharp42.lean#L15-L41) already uses the [translated labels](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/PlaneReduction.lean#L70-L82). The proof and the release files are unchanged.
+
+Write `q` for a projected column and `y` for the label occurring six times. Replace each `q` by `q XOR y`. For a binary linear functional `x`, this adds the same bit `x(y)` to all 48 coordinates. The weight stays at `w` or becomes `48 − w`, so the [allowed weights](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/PlaneReduction.lean#L118-L146) are still 20, 24 and 28 for nonzero messages. Deleting the six zeros then leaves the weight unchanged.
+
+The table counts words after deletion. Here `t` is the number of words of weight 28. The first entry of each Lean vector is the low bit, so `![1,1,0,1,1,0]` represents 27. In the last row the functional selecting bit 3 (counting from 0) gives weight 20 before translation and 28 after it. Simply deleting the six occurrences of 27 from the original projection would give weight 14.
+
+| t | Label y | Zeros before translation | Weight 20 | Weight 24 | Weight 28 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 0 | 42 | 21 | 0 |
+| 1 | 1 | 0 | 43 | 19 | 1 |
+| 2 | 1 | 2 | 44 | 17 | 2 |
+| 3 | 1 | 0 | 45 | 15 | 3 |
+| 4 | 0 | 6 | 46 | 13 | 4 |
+| 5 | 1 | 2 | 47 | 11 | 5 |
+| 7 | 27 | 2 | 49 | 7 | 7 |
+
+Download [boolean-and-code-bounds-v1.0.0.zip](https://github.com/Ranbaixin/discrete-theory-proofs/releases/download/boolean-and-code-bounds-v1.0.0/boolean-and-code-bounds-v1.0.0.zip). In the download directory, run the following with Python 3.10 or later. It checks the ZIP digest and counts the weights of all 64 messages using the projected columns in [PlaneSpectrum.lean](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/PlaneSpectrum.lean) and [PlaneSharp.lean](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/PlaneSharp.lean). The single word of weight zero is omitted from the table.
+
+```bash
+python3 -IB - <<'PY'
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import re
+from zipfile import ZipFile
+
+tag = "boolean-and-code-bounds-v1.0.0"
+data = Path(tag + ".zip").read_bytes()
+assert sha256(data).hexdigest() == "07bc12d6d1f04e830a6d1dfc5a87850ea05323d330dc07116991a45e5729289f"
+with ZipFile(BytesIO(data)) as archive:
+    for t in (0, 1, 2, 3, 4, 5, 7):
+        file = "PlaneSpectrum" if t < 5 else "PlaneSharp"
+        name = {5: "fiveImage", 7: "sevenImage"}.get(t, f"image{t}")
+        source = archive.read(f"{tag}/components/B16/{file}.lean").decode()
+        block = source.split(f"def {name} :", 1)[1].split("\n\n", 1)[0]
+        rows = re.findall(r"!\[([01](?:,[01]){5})\]", block)
+        labels = [int(row.replace(",", "")[::-1], 2) for row in rows]
+        assert len(labels) == 48
+        y, = [q for q, n in Counter(labels).items() if n == 6]
+        columns = [q ^ y for q in labels if q != y]
+        weights = Counter(sum((x & c).bit_count() % 2 for c in columns)
+                          for x in range(64))
+        assert len(columns) == 42
+        assert weights == Counter({0: 1, 20: 42 + t, 24: 21 - 2*t, 28: t})
+        print(t, y, labels.count(0), weights[20], weights[24], weights[28])
+PY
+```
+
+These seven six-dimensional examples prove attainability. For an arbitrary binary linear code of length 42, dimension six and minimum distance at least 20, the [general proof](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/Distance42.lean#L156-L172) shows that `t` cannot be six or exceed seven. The `t = 4` example here is distinct from the separate [heavy-word example](https://github.com/Ranbaixin/discrete-theory-proofs/blob/e3b35f2316e7ea919aad54205e6bfb605fb8705d/components/B16/README.md?plain=1#L8-L11), which also contains a word of weight 32.
+
 ## Earlier GitHub editions
 
 These links retain the version and scope of each original release. For the dimension bound without symmetry assumptions consult the full code collection in the [component index](INDEX.md).

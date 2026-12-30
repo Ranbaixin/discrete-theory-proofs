@@ -4,6 +4,8 @@ This collection brings together verified Lean developments on finite codes, Bool
 
 [Find a theorem](TARGETS.md) · [Search offline](FIND.md) · [Replay a proof](REPLAY.md) · [Cite the software](CITING.md) · [Component index](INDEX.md) · [Methods, experiments and reading](GUIDE.md) · [All thirteen releases](releases.json) · [ZIP hashes](DOWNLOADS.sha256)
 
+**[B16 construction correction](GUIDE.md#b16-at-length-42).** For the length-42 examples, translate the projected columns before deleting the six zero positions. The guide includes a reproducible check of all seven examples using the original ZIP.
+
 ## Scope of this edition
 
 The nine main proof releases contain 54 components and 312 comparison targets. The 36 public Palomar entries list 220 of those targets. Use the [registration guide](REGISTRY.md) to compare a ZIP with the public reports and a separate source checkout. For [301 targets](TARGETS.md#reading-the-lean-pool-column), it also links directly to Lean Pool statements and answers at specific merge commits. Links describe this edition. See the linked repositories for later changes.
