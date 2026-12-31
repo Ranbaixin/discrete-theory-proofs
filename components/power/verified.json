@@ -1,0 +1,77 @@
+[
+  {
+    "k": 2,
+    "graph_edges": 461,
+    "verified_rows": 32,
+    "difference_norms": [
+      39,
+      4,
+      2,
+      0
+    ],
+    "last_scalar_exponent": 10
+  },
+  {
+    "k": 3,
+    "graph_edges": 761,
+    "verified_rows": 27,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 4,
+    "graph_edges": 821,
+    "verified_rows": 25,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 5,
+    "graph_edges": 827,
+    "verified_rows": 23,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 6,
+    "graph_edges": 827,
+    "verified_rows": 23,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 7,
+    "graph_edges": 827,
+    "verified_rows": 23,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 8,
+    "graph_edges": 827,
+    "verified_rows": 23,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  },
+  {
+    "k": 9,
+    "graph_edges": 827,
+    "verified_rows": 23,
+    "difference_norms": [
+      0
+    ],
+    "last_scalar_exponent": 7
+  }
+]

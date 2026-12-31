@@ -1,23 +1,43 @@
-# Discrete Theory · Lean proofs
+# Finite checks for word shifts, periodic comparisons and binary codes
 
-This collection brings together verified Lean developments on finite codes, Boolean functions, automatic sequences and related discrete mathematics. Each project has a fixed source commit, a comparison specification and its own build instructions.
+[Edition 1.0.0](https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0) · [Roles and AI use](CREDITS.md) · [Citation](CITATION.cff) · [MIT](LICENSE)
 
-## Browse the collections
+For a first example, compare the input `11` in the two Fibonacci representations. It is an illegal shift. One representation gives 5 and the other gives 0. They agree on every valid shift tested here. Run `python3 -IB components/fibonacci/fibonacci.py --self-test` to see the counts, minors and corruption tests.
 
-The links below lead to the original source projects. Samples illustrate the scope of each collection.
+## Reproduce the checks
 
-|Collection|Example at its fixed revision|
-|---|---|
-|Fibonacci shifts and linear representations|[F1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd)|
-|Binary codes of length 48 and their column geometry|[P1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8)|
-|Binary codes of lengths 31 and 32|[B18](https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32)|
-|Cubic Boolean functions and bounds for binary codes|[B1](https://github.com/Ranbaixin/three-weight-code-involutions/tree/20f65804df4f29a3df11abf5afcaf6beea2726ee/results/exact48)|
-|State counts for d-bonacci and Tribonacci shifts|[T2](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci)|
-|Factor comparisons and periodic layers|[T7R](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/34052ea4e96e071fc086a94aa5dbf58d905f59ea/results/factor)|
-|Colour-preserving switches and interpolation|[B13](https://github.com/Ranbaixin/three-weight-code-involutions/tree/13e2b7fdbfef9f06c5801627ee7016cc14a3825e/results/switch-motion)|
-|Dyadic oscillation of a sum of prime powers|[N1](https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/56c35d8a8bb03e458a2beb24ba290d71daf318e6/results/prime-oscillation)|
-|Farthest cosets of punctured simplex codes|[B25](https://github.com/Ranbaixin/three-weight-code-involutions/tree/545de9f6c39a363af142080f3f0cd23e7b8b3e45/results/simplex-cosets)|
+Use an unmodified extraction of the named ZIP. Verify the ZIP against the separate SHA256SUMS asset first. The extracted folder has its own manifest for the individual files. Save any local output and external data outside this folder.
 
-## Credit and scope
+Use CPython 3.14 on Linux for byte comparisons. Keep assertions enabled. The drivers use the standard library, run one program at a time and need no network. For the longer runs allow several minutes and several GiB of free RAM.
 
-Ran Baixin manages the project and its releases. See the [contribution and AI disclosure](CREDITS.md) and [MIT license](LICENSE). The collection records source versions and formal checks. No claim of priority or journal peer review is made.
+~~~sh
+python3 -IB check.py
+python3 -IB check.py --quick
+python3 -IB check.py --full
+~~~
+
+The first command verifies the inventory. The second adds the Fibonacci sample, mixed-period controls and one dyadic case. The third runs all five self-contained components. Each OK line gives a program name and the SHA256 of its output with LF endings. To read the numerical results, use the individual commands in each guide.
+
+| Guide | What is recomputed | Scope |
+|---|---|---|
+| [Fibonacci](components/fibonacci/README.md) | 8,191 words and two invertible sample blocks | 377 shifts, with distinct rules for illegal digits |
+| [Dyadic shifts](components/dyadic/README.md) | 906,902 windows and 98,549 quotient states | 109 parameter pairs in total |
+| [Pure powers](components/power/README.md) | Four outputs including a 70-vertex graph | Periods that are powers of the radix |
+| [Mixed periods](components/mixed/README.md) | Graph certificates and two overlapping grids | The evaluator requires a coprime multiplier of at least two |
+| [Binary spectra](components/spectrum/README.md) | Constructions and dual distributions | 2,396,672 words. Formal feasibility alone does not give a code |
+
+## Three additional checks with public inputs
+
+Place these four files in a separate directory. Follow each guide for public sources, fingerprints and licensing. Only the checks with the corresponding switches run.
+
+| Guide | Filenames | What to look for |
+|---|---|---|
+| [Plane moves at length 48](components/planes48/README.md) | `cases.json` | Six moves introducing a zero column in four fixed matrices |
+| [Codes at length 42](components/codes42/README.md) | `lengths.tex`, `companion.tex` | Six certificate blocks independent of line numbers. Lifts 14 and 12 reappear as matrices II and III |
+| [Tribonacci tables](components/tribonacci/README.md) | `v3.tex` | Ten blocks of 56 lines in total. See S8 for arithmetic replay |
+
+~~~sh
+python3 -IB check.py --inputs ../inputs
+~~~
+
+Combine `--full` and `--inputs ../inputs` to run all eight components. No TeX is executed. The scripts do not validate the surrounding prose, entire manuscripts or all parameter values. The [separate Lean collections](https://github.com/Ranbaixin/discrete-theory-proofs/blob/50676b7c40a27fd2ef90fee71d4bc71528da29de/INDEX.md) have their own theorem statements, hypotheses and proof checks. No Lean files change in this edition.

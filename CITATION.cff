@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Credit the curation and maintenance of this software and name the component used. For original sources and AI involvement see CREDITS.md and the component guides."
+title: "Finite checks for word shifts, periodic comparisons and binary codes"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/Ranbaixin/discrete-theory-proofs"
+url: "https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0"
+authors: [{"alias": "Ran Baixin"}]
+license: MIT
+abstract: "Offline Python programs check finite automata, sample matrices, code constructions, dual distributions and numerical certificates. Separate proof collections give the general results within their stated hypotheses."
+keywords: ["binary codes", "finite automata", "state complexity", "reproducible computation"]

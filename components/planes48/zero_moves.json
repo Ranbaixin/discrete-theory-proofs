@@ -1,0 +1,139 @@
+{
+  "I": {
+    "accepted": 1,
+    "tested": 459,
+    "witnesses": [
+      {
+        "destination": [
+          0,
+          5,
+          89,
+          92
+        ],
+        "frequencies": [
+          99,
+          83,
+          73
+        ],
+        "source": [
+          2,
+          7,
+          91,
+          94
+        ]
+      }
+    ]
+  },
+  "II": {
+    "accepted": 2,
+    "tested": 564,
+    "witnesses": [
+      {
+        "destination": [
+          0,
+          64,
+          128,
+          192
+        ],
+        "frequencies": [
+          91,
+          99,
+          65
+        ],
+        "source": [
+          1,
+          65,
+          129,
+          193
+        ]
+      },
+      {
+        "destination": [
+          0,
+          66,
+          169,
+          235
+        ],
+        "frequencies": [
+          99,
+          83,
+          73
+        ],
+        "source": [
+          4,
+          70,
+          173,
+          239
+        ]
+      }
+    ]
+  },
+  "III": {
+    "accepted": 0,
+    "tested": 564,
+    "witnesses": []
+  },
+  "P": {
+    "accepted": 3,
+    "tested": 684,
+    "witnesses": [
+      {
+        "destination": [
+          0,
+          103,
+          166,
+          193
+        ],
+        "frequencies": [
+          91,
+          99,
+          65
+        ],
+        "source": [
+          5,
+          98,
+          163,
+          196
+        ]
+      },
+      {
+        "destination": [
+          0,
+          65,
+          187,
+          250
+        ],
+        "frequencies": [
+          91,
+          99,
+          65
+        ],
+        "source": [
+          9,
+          72,
+          178,
+          243
+        ]
+      },
+      {
+        "destination": [
+          0,
+          94,
+          129,
+          223
+        ],
+        "frequencies": [
+          91,
+          99,
+          65
+        ],
+        "source": [
+          13,
+          83,
+          140,
+          210
+        ]
+      }
+    ]
+  }
+}

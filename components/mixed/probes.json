@@ -1,0 +1,14 @@
+{
+  "bounds": {
+    "largest_period_bits": 2651,
+    "triples": 3565
+  },
+  "parity_flips": 4896,
+  "witness": {
+    "largest_period_bits": 440,
+    "parameter_sets": 510,
+    "probe_comparisons": 330837,
+    "top_power": 1556,
+    "witnesses": 6444
+  }
+}

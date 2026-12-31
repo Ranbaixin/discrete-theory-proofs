@@ -1,9 +1,13 @@
-# Curation, implementation and rights
+# Roles and terms
 
-Ran Baixin (GitHub account **Ranbaixin**) directs the project, sets its goals, coordinates resources and decisions, and manages distribution. The credit in the collection citation is for these responsibilities. It makes no assertion of personal derivation, human proof checking or authorship of the mathematical sources.
+Ran Baixin (GitHub account Ranbaixin) directs the project, selects results and manages distribution. The software citation acknowledges this curation and maintenance. It makes no claim that the maintainer personally performed the mathematical derivations, experiments or independent checks.
 
-OpenAI Codex performed mathematical exploration and proof development, wrote Lean code, ran computations and verification, reviewed results in separate sessions, and prepared the documentation, indexes and release tooling. Earlier work across the project also involved DeepSeek Flash and Xiaomi MiMo in mathematical exploration or checks. Their involvement varies by component. The tools receive no author credit. A model's judgment supplies no premise to the Lean kernel.
+OpenAI Codex contributed to the research, implementation, testing and documentation, including assembly and review of this edition. Earlier project work included assistance from DeepSeek Flash and Xiaomi MiMo. This release uses no model service at runtime. No AI system is credited as a human creator. The checks described here are machine computations. They do not establish peer review, priority or an author's certification of a manuscript.
 
-The included software retains its MIT notices. Consult each component's LICENSE, README and formalization.yaml for the original credits and bibliographical references. See the AI disclosures in the individual projects for context. Any nested citation or archive metadata describes a source snapshot, with its original version labels and limitations. Use the collection citation and the selected source revision for this distribution.
+The [MIT license](LICENSE) covers the distributed project software, original documentation and computed examples. Existing notices in the components are preserved. External articles and inputs remain separate and subject to their own terms. This archive includes no manuscript, third-party software library or copy of an external TeX source.
 
-Lean, Mathlib and other external tools and libraries keep their own licenses. They are fetched separately. The MIT notice does not relicense cited papers or other external works. A machine check, public registry entry or repository merge does not certify priority or constitute journal peer review.
+- The [Fibonacci](components/fibonacci/README.md) matrices and recurrences come from the linked public Lean projects.
+- The [length 42 verifier](components/codes42/README.md) adapts S4 under MIT. It changes how the program locates and checks the certificate data.
+- The [length 48 check](components/planes48/README.md) uses the public S7 input, supplied separately. See its article and data credits before reuse.
+- The [Tribonacci locator](components/tribonacci/README.md) complements S8. It records block digests and positions without reproducing the article.
+- The remaining directories contain the project's finite calculations for periodic factors, shift windows and weight distributions. Consult each README for the exact parameter range and connection, if any, to a formal proof.
