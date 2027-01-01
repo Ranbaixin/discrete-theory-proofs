@@ -1,0 +1,775 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143140}
+\definecolor{teal}{HTML}{006B63}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Exact state counts for factor equality in a periodic sequence},
+  pdfauthor={Xiao Yichen},pdfsubject={Automata and combinatorics on words}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Factor equality for divisibility by a power}
+\fancyhead[R]{\small\sffamily\color{teal}Periodic markers}
+\fancyfoot[C]{\thepage}
+% Text extraction for the Latin Modern math extension font (PDF metadata only).
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+\fi
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ind}[1]{[\,#1\,]}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\modu}{\bmod}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{AUTOMATIC SEQUENCES}\hfill \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}Exact state counts for factor equality\\[3pt]
+in a periodic sequence\par}
+\smallskip
+\noindent{\large\sffamily\color{ink}Xiao Yichen}\hfill
+{\small\sffamily\color{ink}1 January 2027}\par
+\begin{abstract}
+Let $k\ge2$. Mark the nonnegative multiples of $k^s$ by ones and all
+other positions by zeros. A generator reading base-$k$ digits needs
+$s+1$ states. We determine the exact number of states needed to compare
+two factors when their starting positions and length are read in
+parallel. The answer is eventually a quartic polynomial in $s$, with
+leading coefficient $1/3$ and three cases, for $k=2$, $k=3$ and $k\ge4$.
+Every prefix admits an accepting continuation, so allowing partial
+transitions gives the same minimum. We count sequences of suffix tests
+and obtain a finite matrix identity. A Lean proof establishes both the
+universal lower bound and attainment of the exact count for every base
+and exponent. An independent integer calculation reproduces the formulas.
+\end{abstract}
+
+\section{The comparison problem}
+
+Fix an integer base $k\ge2$ and an integer $s\ge0$. Write $P=k^s$ and
+\[
+                 h(i)=\Ind{P\mid i},\qquad i\in\N=\{0,1,2,\ldots\}.
+\]
+Brackets denote the indicator of a statement. We call a position with
+value one a \emph{marker}. A factor is a contiguous block. Given
+$a,b,n\in\N$, we ask for the value of
+\[
+ \E(a,b,n)=\Ind{h(a+i)=h(b+i)\text{ for all }0\le i<n}.
+\]
+Thus $\E(a,b,0)=1$. Read a word over the alphabet
+$\{0,\ldots,k-1\}^3$ from the most significant end. Starting at
+$(0,0,0)$, each column $(d_a,d_b,e)$ sends the current triple to
+$(ka+d_a,kb+d_b,kn+e)$. This convention includes the empty word and
+all common widths obtained by padding with leading zeros. In particular
+every nonnegative triple is representable.
+
+A deterministic recognizer has an initial state, a transition on each
+column and a Boolean output on states. We also consider partial
+recognizers, which reject on a missing transition. Let $M_k(s)$ be
+the minimum number of states in a total recognizer for $\E$.
+We will show that the partial minimum is the same.
+
+Moradi, Rampersad and Shallit ask for bounds on the state complexity of
+this comparison in terms of the size of an automatic sequence's
+generator~\cite[Section~6, Open Problem~3]{mrs}. Here we study one
+family of purely periodic sequences. For example, marking multiples of
+$32$ in binary requires six generator states and $382$ comparison
+states. Our formula concerns this family. The worst case over general
+generators of a given size is a separate question.
+
+\begin{theorem}\label{exact}
+For every $k\ge2$ we have $M_k(0)=1$. For positive $s$,
+\[
+ 6M_k(s)=
+ \begin{cases}
+  2s^4+20s^3-71s^2+61s+12,& k=2,\ s\ge5,\\
+  2s^4+26s^3+7s^2-65s+30,& k=3,\ s\ge2,\\
+  2s^4+26s^3+7s^2-41s+24,& k\ge4,\ s\ge1 .
+ \end{cases}
+\]
+The exceptional values are
+\[
+ (M_2(1),M_2(2),M_2(3),M_2(4))=(3,12,51,154),
+ \qquad M_3(1)=3 .
+\]
+In particular $M_k(s)=s^4/3+O(s^3)$ uniformly in $k$ as $s\to\infty$.
+\end{theorem}
+
+The proof represents a residual by one answer table for each suffix
+width less than $s$, together with a flag for zero length. Reading the
+low digits of a triple in order lets us enumerate all possible table
+sequences with a finite graph independent of $s$. Counting distinct
+sequences then reduces to matrices of order at most 32. The final step
+is a finite integer calculation with reproducible certificates.
+
+\begin{theorem}\label{bounds}
+The minimum size of a generator with output for $h$ in base $k$ is
+$s+1$. The comparison problem satisfies
+\[
+           s(s-1)^2(s-2)\ \le\ 6 M_k(s),
+           \qquad M_k(s)\ \le\ 8192(s+1)^4 .
+\]
+\end{theorem}
+
+We give a direct proof of Theorem~\ref{bounds} in
+Sections~\ref{residuals} and~\ref{quartic}. For the exact result in
+Theorem~\ref{exact} we count residuals in
+Sections~\ref{zero}--\ref{certificate}. Section~\ref{formal}
+describes two formal proofs, one giving the bounds directly and one
+establishing the exact formulas.
+
+\section{Residuals and suffixes}\label{residuals}
+
+A generator reads a single track and must return $h(i)$ on every
+representation of $i$. The value $s+1$ for this generator is a special
+case of Alexeev's result on divisibility languages~\cite[Theorem~1 and
+Corollary~5]{alexeev}. In the notation of that corollary one may take
+the base parameter $p=k$, the exponent of $p$ in the base equal to one,
+and the remaining coprime factor equal to one. A direct proof counts
+trailing zeros up to $s$. Start at $s$, send a nonzero digit to zero
+and increment on zero up to saturation. Output one precisely at $s$.
+The words $10^j$ for $0\le j\le s$ reach all counters. If $i<j$,
+the continuation $0^{s-j}$ distinguishes counters $i$ and $j$.
+This proves the generator assertion, including the empty input.
+
+The \emph{residual} of a prefix maps each possible suffix to the answer
+after concatenation. Distinct residuals require distinct reached states.
+Conversely residuals are states of a total recognizer, with transition
+by adjoining the next column and output given by the empty suffix.
+For our sequence their number is finite. Reducing $a,b$ modulo $P$ and
+capping $n$ at $P$ preserves every answer under further input, since
+two factors of length at least $P$ agree precisely when their starts
+are congruent modulo $P$.
+
+A suffix of width $r$ sends the current triple to
+\begin{equation}\label{suffix}
+             (Qa+x,Qb+y,Qn+z),\qquad Q=k^r,\quad 0\le x,y,z<Q .
+\end{equation}
+All three offsets may be chosen independently. In particular $s$
+all-zero columns make the two starts congruent, so every prefix has an
+accepting continuation. This also follows from the next general fact.
+
+\begin{lemma}\label{live}
+For any sequence of positive period $p$ from the start, a correct
+partial deterministic factor equality recognizer can be made total
+on the same state set, preserving the initial state, outputs and every
+defined transition.
+\end{lemma}
+\begin{proof}
+Take $r$ with $Q=k^r\ge p$. For any prefix choose $x=Qb\bmod p$,
+$y=Qa\bmod p$ and $z=0$ in~\eqref{suffix}. The new starts are
+congruent modulo $p$, so this is an accepting continuation. No run on
+a prefix can have failed. In particular every transition from every
+reachable state is defined. Filling all other gaps arbitrarily leaves
+the recognized language unchanged.
+\end{proof}
+
+If $s=0$ all factors of the same length agree. Henceforth take $s\ge1$.
+At widths $r\ge s$ the two starts in~\eqref{suffix} reduce to $x,y$
+modulo $P$. If $n>0$ the new length is at least $P$, so the answer is
+$\Ind{x\equiv y\bmod P}$. If $n=0$ the new length is $z$. These widths
+therefore depend on the old triple only through the flag $[n=0]$.
+At width $s$ the choice $(x,y,z)=(1,0,0)$ distinguishes the two
+length categories.
+
+For $0\le r<s$ define the level $\ell=s-r$ and set
+\[
+                   L=k^\ell,\qquad Q=k^{s-\ell},\qquad P=QL .
+\]
+The \emph{table at level $\ell$} lists all $Q^3$ answers
+in~\eqref{suffix}. The level $\ell=s$ includes the empty suffix.
+Within either length category, two prefixes have the same residual
+if and only if their tables agree at every level $1,\ldots,s$.
+Each entry is a genuine suffix test.
+
+\begin{lemma}\label{avoid}
+At a positive level, the new starts are congruent modulo $P$ if and
+only if $x=y$ and $a\equiv b\bmod L$. If they are incongruent,
+equality of factors is equivalent to the absence of markers in both.
+When $Qn+z>0$, absence on the first track is equivalent to
+\begin{equation}\label{window}
+  (a\bmod L\ne0\ \lor\ x>0)
+   \qquad\land\qquad Q((a\bmod L)+n)+x+z\le QL .
+\end{equation}
+The second track uses $b,y$.
+\end{lemma}
+\begin{proof}
+Reducing a congruence of the starts first modulo $Q$ gives $x=y$,
+after which one can cancel $Q$. Incongruent starts cannot have a
+marker at the same offset. Measured from $Qa$, a marker at zero is
+possible precisely when $L\mid a$. The next strictly positive marker
+is at distance $Q(L-(a\bmod L))\ge Q>x$. The tested interval has
+left endpoint $x$ and excluded right endpoint $Qn+x+z$. Excluding both
+possible first hits gives~\eqref{window}.
+\end{proof}
+
+\section{Two quartic bounds without enumeration}\label{quartic}
+
+\subsection{Recovering a threshold and two endpoints}
+
+For $2\le\tau<s$ choose independently
+\[
+  0\le g<\tau-1,\qquad \tau\le A,B<s.
+\]
+Use the prefix triple
+\begin{equation}\label{family}
+       n=k^{\tau-1}+k^g,\qquad a=k^A,\qquad b=k^B-n .
+\end{equation}
+Allow either order of the starts. We have $k^{\tau-1}<n<k^\tau$ and
+$b>0$, also when $A=B=\tau$. The largest level with
+$a\equiv b\bmod k^\ell$ is $g$, since $k^g\mid n$ and
+$k^{g+1}\nmid n$.
+
+For $\ell<\tau$ the tested length is at least a period, so only
+alignment can give equality. For $\tau\le\ell<s$ take offsets
+$x,y\in\{0,1\}$ and $z=0$, possible because $Q\ge2$.
+In the displayed orientation, the first track avoids a marker at
+$x=1$ throughout this range and at $x=0$ exactly when $\ell>A$.
+Indeed $a\bmod L$ is zero through $A$ and $k^A$ thereafter, with
+$k^A+n<k^{A+1}$.
+The second track avoids a marker at $y=0$ throughout the range
+and at $y=1$ exactly when $\ell>B$. Through $B$ its start residue
+is $L-n$, and above $B$ the residue plus $n$ is $k^B<L$.
+
+Thus the first level admitting either $(1,0,0)$ or $(0,1,0)$ is
+$\tau$, and exactly one of the two succeeds there. This recovers
+$\tau$ and the orientation. Undo any interchange. Below $\tau$ the
+last accepting level for $(0,0,0)$ is $g$, using level zero as the
+default when none succeeds. From $\tau$ onwards the last failing
+levels for $(0,0,0)$ and $(1,1,0)$ are respectively $A$ and $B$.
+Consequently all these prefixes have different residuals. Their number is
+\begin{equation}\label{weighted}
+       2\sum_{\tau=2}^{s-1}(\tau-1)(s-\tau)^2
+           =\frac{s(s-1)^2(s-2)}6 .
+\end{equation}
+For instance $W(j)=\sum_{i=0}^{j-1}i(j-i)^2$ satisfies
+$W(j+1)-W(j)=\sum_{i=1}^{j}i^2$ by shifting the index.
+Using the square sum $j(j+1)(2j+1)/6$ gives
+$12W(j)=(j+1)j^2(j-1)$ by induction. Apply this with $j=s-1$.
+For $s\le2$ the stated lower bound is trivial.
+
+\subsection{Compressing all levels}
+
+Call level $\ell$ feasible for the summary if
+\[
+    (a\bmod k^\ell)+n\le k^\ell,\qquad
+    (b\bmod k^\ell)+n\le k^\ell.
+\]
+This is a necessary condition for simultaneous avoidance. It is
+monotone in the level because the next strictly positive multiple
+distance $k^\ell-(a\bmod k^\ell)$ cannot decrease as $\ell$ grows.
+Let $c$ be the last infeasible level, with default zero. Also record
+the largest $\ell\le s$ with $a\equiv b\bmod k^\ell$, allowing
+$\ell=0$. These two integers decide feasibility and alignment at every
+positive level, once the suffix digits are known.
+
+Set $d=c+1$. If $d\le s$ then $n\le k^d$. For each start $u\in\{a,b\}$
+consider divisibility of the three integers
+\[
+                          u,\qquad u+n,\qquad u+n+1
+\]
+by $k^\ell$. On the feasible levels these bits and the zero-length flag
+determine~\eqref{window}. In fact, with $v=(u\bmod L)+n\le L$,
+the last two bits determine $v=L$ and $v=L-1$, taking account of
+$v=0$ when $n=0$ and $L\mid u$. The available slack $L-v$ is then
+zero, one or at least two. In the last case the inequality in
+\eqref{window} is automatic. If $Qn+z=0$ the answer is always positive.
+
+Store the three bits at $d$ and at $d+1$, and the greatest level
+through $s$ at which any of the three divisibilities holds, with zero
+as default. This determines all three bits at levels from $d$ through
+$s$. Indeed $n+1<k^{d+1}$, so at most one distinct integer among the
+three is divisible by $k^{d+1}$. Coincident integers have identical
+histories, and divisibility cannot reappear once lost.
+If $d>s$ the records need never be used.
+
+For each track the six bits and one level give at most $64(s+1)$
+records. Counting the flag, the two global levels and both track
+records gives
+\[
+                2(s+1)^2\bigl(64(s+1)\bigr)^2=8192(s+1)^4 .
+\]
+Equal summaries give equal residuals by Lemma~\ref{avoid} and the
+description of large widths. A recognizer may use one representative
+of each attainable summary. On a new column it takes the summary
+of the extended representative. Even if the summary chosen for an
+equivalent prefix differs, all subsequent answers agree by equality
+of residuals. Unused states can be filled arbitrarily. This proves
+Theorem~\ref{bounds}.
+
+\section{The zero-length contribution}\label{zero}
+
+We now turn to the exact count. Let $Z_k(s)$ denote the number of
+residuals reached by prefixes with $n=0$. For a suffix at a positive
+level, the interval on the first track measured from $Qa$ is
+$[x,x+z)$. Its possible marker offsets are zero and $Q$, since
+$x+z<2Q$. These are governed by $L\mid a$ and $L\mid a+1$.
+The first condition can matter only when $Q\ge2$, the second only
+when $Q\ge3$.
+
+Both tests can be read separately. For $Q\ge2$ use $(x,y,z)=(0,1,1)$.
+The second track avoids every marker, and rejection means $L\mid a$.
+For $Q\ge3$ use $(Q-1,1,2)$. The second track again avoids every
+marker, and rejection means $L\mid a+1$. Interchange the starts
+to test $b$.
+
+Each of these divisibility histories is an initial interval of
+positive levels, possibly empty. At most one of the two on each
+track is nonempty. When $k\ge3$, either history can have any last
+level $j$ from $1$ to $s-1$, and both may be empty. Take $a=k^j$,
+$a=k^j-1$ or $a=1$, respectively. When $k=2$ the two last levels
+are bounded by $s-1$ and $s-2$. For $s\ge3$ one history must be
+nonempty by parity, and all these last levels occur. For $s=1,2$
+there are respectively one and two choices per binary track.
+The two tracks can be chosen independently. Hence
+\begin{equation}\label{zeroformula}
+ Z_k(s)=
+ \begin{cases}
+  (2s-1)^2,&k\ge3,\\
+  (2s-3)^2,&k=2,\ s\ge3,\\
+  s^2,&k=2,\ s\in\{1,2\}.
+ \end{cases}
+\end{equation}
+
+\section{A finite graph for all positive lengths}\label{graph}
+
+We have to count sequences of tables from level one to level $s$.
+The table at level $\ell$ depends on low digits of $a,b,n$ and a flag
+for the remaining high digits of $n$. Thus we can enumerate the
+tables by exposing low digits first. The comparison automaton still
+reads the original three tracks most significant digit first.
+
+\subsection{States and edges}
+
+At each level put $L=k^\ell$ and let $a_0,b_0,n_0$ be the remainders
+modulo $L$ of the current prefix triple. Retain two common bits
+\[
+      F=\Ind{n\ge L},\qquad E=\Ind{a_0=b_0}.
+\]
+For each track $u\in\{a,b\}$ put $u_0=u\bmod L$ and
+$v_0=(u_0+n_0)\bmod L$. Retain the three fields
+\begin{equation}\label{fields}
+  Z=\Ind{u_0=0},\quad
+  C=\left\lfloor\frac{u_0+n_0}{L}\right\rfloor,\quad
+  H=\Ind{v_0=0}+2\Ind{v_0=L-1}.
+\end{equation}
+We write $H_0,H_1$ for the low and high bit of $H$.
+At level zero $L=1$. Since $n>0$, the initial graph state is
+\begin{equation}\label{initial}
+       (F,E,(Z,C,H)_a,(Z,C,H)_b)
+                   =(1,1,(1,0,3),(1,0,3)).
+\end{equation}
+In particular both mask bits hold at this initial level.
+
+Choose the next low digits $d_a,d_b,e$ of $a,b,n$, respectively,
+and choose the new bit $F'$ subject to
+\begin{equation}\label{future}
+            F=\Ind{e\ne0\text{ or }F'=1}.
+\end{equation}
+Put $E'=E\Ind{d_a=d_b}$. For each track with chosen digit $d$,
+write
+\begin{equation}\label{digit}
+ d+e+C=kC'+v,\qquad 0\le v<k .
+\end{equation}
+The remaining updates are
+\[
+        Z'=Z\Ind{d=0},\qquad
+        H'_0=H_0\Ind{v=0},\qquad
+        H'_1=H_1\Ind{v=k-1}.
+\]
+These equations define a directed graph. We keep only the set of
+successors of each state. Different choices giving the same edge
+will not affect any answer table.
+
+\begin{lemma}\label{realizable}
+For every $j\ge0$, paths of length $j$ from~\eqref{initial} are
+exactly the sequences of the recorded fields at levels $0,\ldots,j$
+arising from triples with positive length.
+\end{lemma}
+\begin{proof}
+A triple supplies the low digits and bits used in~\eqref{future}.
+Ordinary addition gives~\eqref{digit}, since $C$ is the carry out of
+the already exposed positions. Equality of the two start residues
+persists exactly when their next digits agree. A sum residue remains
+zero, or remains the maximum possible residue, exactly when its next
+digit is zero, or is $k-1$, respectively.
+
+Conversely choose witnessing digits on every edge of a path.
+Use the resulting $j$ digits for both starts and for the low part of
+the length. Add $k^j$ to the length if the final bit $F$ is one.
+Equation~\eqref{future}, applied backwards, gives exactly the specified
+bits at every level. In particular the initial bit guarantees
+a positive length. All other fields follow by forward addition. The
+edge choices are compatible because the update uses only the recorded
+fields and the new digits. Every terminal vertex is therefore allowed.
+\end{proof}
+
+\subsection{From a vertex to its table}
+
+At a positive level, the table entry for $(x,y,z)$ is one if $E=1$
+and $x=y$. Otherwise it is one precisely when $F=0$ and both tracks
+avoid markers. Indeed $F=1$ gives $Qn+z\ge P$.
+For $F=0$ we have $n=n_0>0$. On the first track, avoidance requires
+that $Z=0$ or $x>0$. There is just one further condition,
+given by the applicable row of the table below.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Fields of the track & Further condition for avoidance\\
+\hline
+$C=1$ & $H_0=1$ and $x=z=0$\\
+$C=0,\ H_1=1$ & $x+z\le Q$\\
+$C=0,\ H_1=0$ & Always satisfied\\
+\hline
+\end{tabular}
+\end{center}
+For the other track use $y$ in place of $x$.
+To check the first row, a carry means $a_0+n\ge L$.
+In~\eqref{window} we must then have equality $a_0+n=L$,
+recorded by the low bit, and $x+z=0$. Without a carry the high bit
+indicates exactly one unit of slack $L-a_0-n$. Otherwise the slack
+is at least two, enough since $x+z<2Q$.
+
+\paragraph{An example.}
+In base two take $s=3$, $(a,b,n)=(4,1,3)$ and $\ell=2$.
+Here $L=4$ and $Q=2$. The two tracks have fields $(1,0,2)$
+and $(0,1,1)$, respectively. The starts are incongruent. The first
+track requires $x=1$ and the second requires $y=z=0$.
+This leaves a single accepting suffix column $(1,0,0)$. It compares
+the intervals $[9,15)$ and $[2,8)$, both free of multiples of eight.
+
+\section{Two finite reductions}\label{reductions}
+
+First we bound the table sizes needed to distinguish graph vertices.
+Then we bound the number of bases needed to generate all graphs.
+These reductions have different roles. A table describes possible
+suffixes. A graph edge exposes digits of the prefix triple.
+
+\begin{lemma}\label{table-size}
+For every $Q\ge4$, two vertices give equal tables at parameter $Q$
+if and only if they give equal tables at parameter four.
+\end{lemma}
+\begin{proof}
+The entry uses only the truth values of
+\[
+ x=y,\quad x=0,\quad y=0,\quad z=0,\quad x+z\le Q,\quad y+z\le Q.
+\]
+We show that their joint patterns are the same for every $Q\ge4$.
+When $z=0$ we need only zero and two distinct positive digits.
+When $z>0$, classify each of $x,y$ into the three classes
+\[
+               \{0\},\quad [1,Q-z],\quad [Q-z+1,Q-1]
+\]
+of integer digits. Two distinct middle digits are possible with
+$z=1$, and two distinct upper digits with $z=3$. To use two different
+classes, or equal digits from a single class, take $z=2$.
+This covers every possible pattern with $z>0$, including equality at
+the boundary $x+z=Q$. Equalities of tables therefore depend only on
+the entries at parameter four.
+\end{proof}
+
+\begin{lemma}\label{radix}
+For every $k\ge9$ the graph from Section~\ref{graph} has exactly
+the same reachable vertices and successor sets as at $k=9$.
+\end{lemma}
+\begin{proof}
+Fix an old state and the length digit $e$. Write $j=k-e$, so
+$1\le j\le k$. The constraint on $F'$ uses only whether $e=0$.
+For a track digit $d$ and old carry $C\in\{0,1\}$, the tests
+in~\eqref{digit} are
+\[
+\begin{aligned}
+ C'=1 &\iff d\ge j-C,\\
+ v=0 &\iff (d=e=C=0)\quad\text{or}\quad d=j-C,\\
+ v=k-1 &\iff d=j-1-C\quad\text{or}\quad
+                     (d=e=k-1\text{ and } C=1).
+\end{aligned}
+\]
+The two exceptional cases correspond to sums zero and $2k-1$.
+Together with $d=0$ these tests mark only the positions
+\begin{equation}\label{breaks}
+                    0,\quad k-1,\quad j-2,\quad j-1,\quad j
+\end{equation}
+in the line of digits. Retain the names at coincident positions
+and discard those outside the digit range.
+
+Within each open gap between consecutive marked positions all digits
+have identical effects on each track. The extra test $d_a=d_b$
+requires only the gap sizes truncated at two. One digit permits equal
+choices in its gap, and two permit unequal choices as well. Distinct
+gaps or distinct marked positions always give unequal digits.
+Consequently the ordered pattern of named positions and truncated
+gap sizes determines all simultaneous updates for this $e$.
+
+These data are determined by
+\begin{equation}\label{pair}
+                   (\min(j,5),\,\min(e,4)).
+\end{equation}
+For the left boundary, $j-2$ lies outside when $j=1$ and is zero
+when $j=2$, while $j-1$ is zero when $j=1$. At the right boundary,
+$j$ lies outside when $e=0$ and equals $k-1$ when $e=1$, while
+$j-1=k-1$ when $e=0$. The middle three marked positions are consecutive.
+The possible left and right gaps have sizes
+$\max(0,j-3)$ and $\max(0,e-2)$, respectively, before truncation.
+The pair~\eqref{pair} also identifies the cases $e=0$ and $e=k-1$.
+
+For each $k\ge9$ the possible pairs are exactly
+\[
+ \{(i,4):1\le i\le4\}\ \cup\
+ \{(5,h):0\le h\le3\}\ \cup\ \{(5,4)\}.
+\]
+Indeed $j+e=k$. For the first group choose $j=i$, for the second
+choose $e=h$, and for the last take $j=5$. Thus each old vertex
+has the same set of successors for every $k\ge9$. The common initial
+vertex~\eqref{initial} gives the claim about reachability.
+\end{proof}
+
+\section{Counting distinct sequences of tables}\label{certificate}
+
+\subsection{Subsets and a terminal vector}
+
+Let $\lambda_q(v)$ be the table at vertex $v$ with parameter $q$,
+encoded in lexicographic order of $x,y,z$ as a binary integer. The
+bit width is fixed for a given $q$. By Lemma~\ref{table-size} a level
+with parameter $Q$ can be counted using $q=\min(Q,4)$. The same
+replacement is used for every vertex at that level.
+
+Let $U_0$ consist only of~\eqref{initial}. Given a set $U$ of graph
+vertices and a possible label $b$, define
+\[
+  D_q(U,b)=\{v:\lambda_q(v)=b\text{ and }
+                  u\longrightarrow v\text{ for some }u\in U\}.
+\]
+Use each label giving a nonempty set once. By induction, after reading
+a sequence of labels the resulting subset consists exactly of the
+vertices consistent with that sequence. Lemma~\ref{realizable}
+ensures that every such path corresponds to a realizable prefix.
+All nonempty subsets may terminate a sequence. This deterministic
+construction counts a given sequence once even when many original
+triples give it.
+
+List the subsets $U_0,U_1,\ldots$ reachable by repeatedly using $q=4$.
+The list is finite since the graph is finite. Define a nonnegative
+integer matrix $T$ and column vector $\beta$ by
+\[
+\begin{split}
+ T_{ij}&=\#\{b:D_4(U_i,b)=U_j\},\\
+ \beta_i&=\#\{(b,c):D_1(D_{\min(k,4)}(U_i,b),c)\ne\varnothing\}.
+\end{split}
+\]
+The intermediate subsets in the second formula need not be on the
+list. For $s\ge2$ the first $s-2$ levels have $Q\ge4$, and the final
+two have $Q=k$ and $Q=1$.
+
+For prefixes of positive length the tables determine every suffix
+answer. Adding the zero-length count from~\eqref{zeroformula} gives
+the exact identity
+\begin{equation}\label{matrix}
+                    M_k(s)=Z_k(s)+(T^{s-2}\beta)_0 .
+\end{equation}
+For $s=1$ the positive-length count is just the number of labels with
+$D_1(U_0,b)\ne\varnothing$. By Lemma~\ref{radix}, the bases $2$ through
+$9$ include representatives of every case, including the terminal
+parameter $\min(k,4)$.
+
+\subsection{The finite calculation}
+
+The accompanying integer certificate computes the data above. It
+starts from~\eqref{initial} and takes the closure under the digit
+updates. For each of the eight representative bases there are 70
+reachable vertices including the initial one. From the singleton $U_0$
+it takes the closure under nonempty sets $D_4(U,b)$, constructs the
+rows of $T$, and counts the two-label continuations forming $\beta$.
+The orders below are sizes of the matrices used to count residuals.
+The numbers of states of the comparison automata themselves are
+given by~\eqref{matrix}.
+
+Write $D=(T-I)^5\beta$. The last column records $\ell^1$ norms,
+the sums of the absolute values of all coordinates, starting at $D$
+and applying $T$ until the vector vanishes.
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}
+\hline
+$k$ & Graph edges & Order of $T$ & Nonzero entries of $T$ &
+ $\|D\|_1,\|TD\|_1,\ldots$\\
+\hline
+2 & 461 & 32 & 153 & $39,4,2,0$\\
+3 & 761 & 27 & 133 & $0$\\
+4 & 821 & 25 & 132 & $0$\\
+5 through 9 & 827 & 23 & 119 & $0$\\
+\hline
+\end{tabular}
+\end{center}
+For clarity, one can check each of these vector identities by forming
+$V_j=T^j\beta$ and evaluating
+\begin{equation}\label{difference}
+ T^i D=-V_i+5V_{i+1}-10V_{i+2}+10V_{i+3}-5V_{i+4}+V_{i+5}.
+\end{equation}
+The arithmetic is integral, including the subtraction. A zero norm
+asserts that every component vanishes.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{exact}]
+For a sequence $f$ let $\Delta f(s)=f(s+1)-f(s)$. By~\eqref{matrix},
+for $s\ge2$ we have
+\[
+ \Delta^5(M_k-Z_k)(s)=(T^{s-2}D)_0 .
+\]
+The vector identities prove that this difference vanishes at every
+$s\ge5$ for $k=2$ and every $s\ge2$ for $k\ge3$. On the respective
+ranges $Z_k(s)$ is quadratic, so the fifth differences of $M_k(s)$
+itself vanish there. Evaluating the same count at the initial arguments
+gives the following rows, each beginning at $s=0$.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\hline
+$k$ & $M_k(0),M_k(1),\ldots$\\
+\hline
+2 & $1,\ 3,\ 12,\ 51,\ 154,\ 382,\ 789,\ 1437,\ 2398,\ 3752$\\
+3 & $1,\ 3,\ 28,\ 127,\ 343,\ 730,\ 1350$\\
+4 through 9 & $1,\ 3,\ 35,\ 138,\ 358,\ 749,\ 1373$\\
+\hline
+\end{tabular}
+\end{center}
+The quartics in the theorem agree for five consecutive arguments
+beginning at $s=5$ in binary and $s=2$ otherwise. Their fifth
+differences vanish identically. The recurrence therefore gives
+equality for every later argument. The earlier entries verify the
+exceptions, including $s=1$ in the range $k\ge4$. The reduction to
+eight bases completes the proof.
+\end{proof}
+
+\section{Scope of verification and reproduction}\label{formal}
+
+\paragraph{Lean statements.}
+The revised package~\cite{powerRev} retains the Lean sources
+of~\cite{power}. The comparison uses \texttt{MarkerChallenge}
+for the statements and \texttt{Quartic} as the entry point for the proofs.
+The first three are in
+\texttt{FactorBound.PowerTests}.
+\begin{enumerate}
+\item \texttt{generator\_minimum} gives $s+1$ as the least possible
+size of a generator computing the divisibility indicator on every
+word, including leading zeros.
+\item \texttt{quartic} gives $s(s-1)^2(s-2)\le6r$ for every correct
+partial deterministic recognizer with $r$ states. The construction
+uses both orders of the starts in~\eqref{family}. Subtractions on
+natural numbers in Lean truncate at zero, giving the same left side
+as the polynomial for $s=0,1,2$.
+\item \texttt{upper} constructs a total deterministic recognizer with
+$8192(s+1)^4$ states. This is an existence bound. It allows unused
+summary states.
+\item \texttt{FactorBound.Live.totalize} applies to every purely
+periodic sequence with a specified positive period and preserves
+the state set and defined transitions, as in Lemma~\ref{live}.
+\end{enumerate}
+These proofs are independent of the finite enumeration.
+
+\paragraph{Exact count in Lean.}
+A second development uses the same input semantics. Write $H(k,s)$
+for the piecewise integer expression for $6M_k(s)$, including all
+exceptions. In the namespace \texttt{MarkerExact}, the theorem
+\texttt{lower} assumes correctness on every input word and proves
+$H(k,s)\le 6r$ for a partial recognizer on $r$ states. The theorem
+\texttt{attain} supplies a total recognizer on $r$ states satisfying
+$6r=H(k,s)$. These statements yield Theorem~\ref{exact} because every
+total recognizer can also be regarded as a partial one.
+
+The proof identifies the state count with the cardinality of the
+range of the residual map. It proves both directions of the path
+description and checks the reduction in the size of the tables and
+the reduction in the base. The finite certificates specify vertices,
+edges and partitions by table labels. At each step the proof checks
+that each label has precisely the claimed successor set, and that the
+sets account for every possible successor.
+
+The arithmetic in Lean takes a different route from~\eqref{difference}.
+Let $s_0=5$ in base two and $s_0=2$ otherwise. For each of the four
+distinct systems, the proof supplies an integer polynomial vector
+$X(s)$ of degree at most four and checks
+\[
+ X(s_0)=6T^{s_0-2}\beta,\qquad X(s+1)=TX(s).
+\]
+The second equality is a coefficient identity in every coordinate.
+Induction therefore gives $X(s)=6T^{s-2}\beta$ for all $s\ge s_0$.
+The initial coordinate counts the positive-length part with a factor of
+six. Adding $6Z_k(s)$ and checking the small exponents finishes the
+calculation. The finite data are checked within the proof, so the
+programs used to find them need no correctness assumption.
+
+\paragraph{Integer certificate.}
+The companion \texttt{exact\_power.py} generates the graph, constructs
+the matrices, tests the full vector identities and compares the
+initial values with the formulas. It produces \texttt{certificate.json}.
+With \texttt{-{}-matrices} it also exports all subset members,
+sparse matrix rows and terminal vectors in \texttt{matrices.json}.
+
+The separate \texttt{verify\_power.py} reconstructs each graph from
+integer representatives. It computes table labels by distances to
+the first marker. At a start $u$ and length $m$ the clipped distance
+is $\min((-u)\bmod P,m)$. Two factors agree precisely when these
+clipped distances agree, since subsequent markers have spacing $P$.
+This gives a second calculation of all matrix entries and the terminal
+vectors. The program checks~\eqref{difference} directly.
+The accompanying \texttt{direct\_power.py} also enumerates capped
+triples for small parameters as a separate check.
+
+In \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0}, enter \texttt{components/power} and run
+\texttt{python3 -IB reproduce.py} to perform the integer checks and compare
+the outputs with the archived data. The Python programs use only the standard library.
+The exact comparison~\cite{exactSoftware} uses \texttt{ExactPower.lean}
+and cites the earlier software~\cite{power}. The two registry entries
+below cover the software comparisons only.
+
+\paragraph{Contributions and use of AI.}
+Xiao Yichen set the research goals, made the project decisions and read the full manuscript.
+OpenAI Codex developed the mathematical arguments, Lean proofs,
+finite certificates and verification code, ran checks and wrote the manuscript.
+Earlier exploratory work in the wider project also used DeepSeek and MiMo.
+
+\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}
+\bibitem{alexeev}
+B.~Alexeev, \emph{Minimal DFA for testing divisibility},
+\href{https://doi.org/10.1016/j.jcss.2004.02.001}{Journal of Computer and
+System Sciences \textbf{69} (2004), 235--243}.
+The theorem numbers refer to the preprint \emph{Minimal DFAs for
+Testing Divisibility},
+\href{https://arxiv.org/abs/cs/0309052}{arXiv:cs/0309052}.
+
+\bibitem{mrs}
+D.~Moradi, N.~Rampersad and J.~Shallit,
+\emph{Complexity of Linear Subsequences of $k$-Automatic Sequences},
+\href{https://arxiv.org/abs/2512.10017v5}{arXiv:2512.10017v5} (2026),
+Sections~2 and~6.
+
+\bibitem{power}
+Ranbaixin,
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1095bb7069a5397af4f0d13ea0367c65e123e176/results/power-marker}
+{\emph{Power marker}, Lean source and comparison},
+\texttt{results/power-marker}, commit \texttt{1095bb7069a5} (2026).
+
+\bibitem{powerRev}
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/96a5cb6ff763f8a93332e5f1712c3e413e3fc9a1/results/power-marker}{\emph{Quartic state complexity of factor equality for periodic markers}}.
+Revised Lean software, version \texttt{5.5.0-rc.3653ec1141}, commit \texttt{96a5cb6ff763}.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000150&version=1}{PALOMAR-2026-12-25-000150, v1}.
+
+\bibitem{exactSoftware}
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/e06be6d88465821465c95f816ecce19289cd8513/results/marker-exact}{\emph{Exact state counts for factor equality in a periodic sequence}}.
+Lean software, version \texttt{5.5.0-rc.299004635d}, commit \texttt{e06be6d88465}.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000177&version=1}{PALOMAR-2026-12-24-000177, v1}.
+\end{thebibliography}
+
+\end{document}

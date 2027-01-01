@@ -1,0 +1,1406 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=158mm,top=27mm,bottom=28mm,includefoot,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={State counts near Tribonacci place values -- Minimal automata, common recurrences and Hankel determinants},
+  pdfauthor={Xiao Yichen},pdfsubject={Automata, linear recurrences and Hankel determinants}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\lcp}{lcp}
+\widowpenalty=5000
+\clubpenalty=5000
+\title{\vspace{-6mm}{\Large\bfseries State counts near Tribonacci place values} --\\[3pt]
+{\large Minimal automata, common recurrences and Hankel determinants}}
+\author{Xiao Yichen}
+\date{\small 1 January 2027 \quad Revision of \href{https://aixiv.online/pdf/2612.10257v4}{aiXiv 2612.10257v4} \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Preserve mathematical symbols when extracting text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+\fi
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+For each fixed integer $t$ we count the live states of a minimal
+automaton for the Tribonacci word shifted by $W_j+t$, where $W_j$ is
+the $j$th place value. The least order of a common eventual linear
+recurrence for this family is seventeen. The individual orders at
+$t=-1,0,1$ are fifteen, seventeen and seventeen. A finite graph of
+continuation profiles gives an explicit onset for each fixed offset.
+A comparison of prefix counts also gives the same logarithmic growth
+exponent for moving offsets $t_j$ with $\log(2+|t_j|)=o(j)$.
+The count drops strictly on entering every place value from index six
+onwards. Step-three second differences of the drops satisfy a recurrence
+of order eleven. We determine the Smith form of their Hankel windows
+and show that five even minors have independent arcsine limits after
+normalization. A rank test identifies mixed determinants that vanish on
+the tail. Otherwise it gives the least order and bounds the number of tail zeros.
+\end{abstract}
+
+\section{The question and the observable statistics}
+Let $\T=010201001\cdots$ be the fixed point starting in $0$ of
+$\sigma(0)=01$, $\sigma(1)=02$, $\sigma(2)=0$. Set
+\[
+ \ell_k(v)=|\sigma^k(v)|,\qquad W_k=\ell_k(0),\qquad S_k=\sum_{i<k}W_i .
+\]
+The three letter lengths satisfy the Tribonacci recurrence by substitution.
+The weights begin $1,2,4,7,13,24,44,81$. A legal binary word has no
+factor $111$. Read the most significant digit first, giving a digit at
+distance $i$ from the right weight $W_i$. The empty word and leading
+zeros are allowed. For $h\ge0$ the required output at value $v$ is
+$\T[v+h]$, indexed from zero. Every illegal input must be undefined.
+Write $s(h)$ for the minimum number of live states of a partial
+deterministic machine with letter outputs, including its start and
+excluding the implicit rejecting sink.
+
+Put $a_j(t)=s(W_j+t)$ for fixed $t\in\Z$ wherever defined. We use zero
+at initially undefined indices in generating functions. Write $E$ for
+forward translation by one index and put
+\[
+ H(X)=X^{11}-2X^8-X^3-1,\quad Q(X)=(X^3-1)^2H(X),\quad
+ P(z)=z^{17}Q(1/z).
+\]
+Let $\alpha>1$ solve $H(\alpha)=0$ and let $\lambda>1$ satisfy
+$\lambda^3=\lambda^2+\lambda+1$. Both positive roots are unique by
+division by the highest power. Our central example uses
+\[
+ l_n=a_{n+6}(-1),\quad c_n=a_{n+6}(0),\quad d_n=l_n-c_n,\quad
+ f_n=d_{n+6}-2d_{n+3}+d_n,\qquad n\ge0 .
+\]
+Thus $f_n$ is an integer statistic of six genuine minima.
+An eventual recurrence of order $r$ means a relation $F(E)a_j=0$
+for all sufficiently large $j$, with $F$ monic of degree $r$ and
+constant real coefficients. For a common recurrence $F$ is fixed,
+while the threshold may depend on $t$.
+
+\begin{theorem}[Growth and descent]\label{main}
+Choose $b\ge6$ such that $-S_{b-4}-2\le t\le S_{b-3}$. Writing
+$P(z)=\sum p_i z^i$, we have
+\[
+ \sum_{i=0}^{17}p_i a_{j-i}(t)=0\qquad (j\ge2b+54).
+\]
+The least order of a single eventual recurrence valid for all
+$t\in\Z$ is seventeen. The threshold may depend on $t$.
+The least individual orders at $t=-1,0,1$ are $15,17,17$, respectively.
+Modulo eventual equality the family $\{a(t)\mid t\in\Z\}$ spans
+a $17$-dimensional space over $\Q$. For every fixed $t$,
+$a_j(t)/\alpha^j\to A_t\in\Q(\alpha)$ with $A_t>0$. In particular
+$s(W_j+t)\asymp_t (W_j+t)^{\log_\lambda\alpha}$.
+
+The drop is strictly positive precisely from weight index six onwards.
+For all $n\ge0$,
+\[
+ \frac15\le \frac{d_n}{c_n}\le\frac{632433}{859676},\qquad
+ 11d_{n+1}\ge13d_n,\qquad 51f_{n+1}\ge65f_n>0 .
+\]
+The two endpoints of the ratio occur only at $n=1,35$ respectively.
+Both adjacent inequalities attain equality only at $n=0$.
+\end{theorem}
+The archived manuscript reports local Lean checks for the left and
+central counts and their order certificates. The common recurrence,
+the right offset and the basis determinants use the arguments and
+finite checks below. Section~\ref{scope} distinguishes those checks
+from the public Lean sources.
+
+Five conjugate pairs contribute to the terms below the leading one.
+Hankel determinants separate their contributions.
+Let $D_k(n)=\det(f_{n+i+j})_{0\le i,j<k}$. Number the upper half-plane
+roots $\xi_1,\ldots,\xi_5$ of $H$ by decreasing modulus. Let $B_k$ be
+the product of the $k$ largest root moduli, counting both members of
+each pair.
+
+\begin{theorem}[Determinants of the drops]\label{obs}
+For $1\le k\le11$ the least eventual recurrence order of $D_k$ is
+$\binom{11}{k}$. For odd $k=2r+1$, $D_k(n)/B_k^n$ converges to a
+nonzero constant of sign $(-1)^r$. For $k=11$ the determinant is
+$-440262567$ for every $n\ge21$. For $r=1,\ldots,5$ there are explicit
+constants $R_{2r}>0$ for which
+\[
+ \left(\frac{D_{2r}(n)}{R_{2r} B_{2r}^n}\right)_{r=1}^5
+\]
+has limiting law the product of five copies of
+$dx/(\pi\sqrt{1-x^2})$ on $(-1,1)$. This holds over $N$ consecutive
+terms of any progression of nonnegative indices, uniformly in its start,
+even for steps $1\le m\le M(N)$ with $M(N)=o(\log N)$.
+Each of the $32$ strict sign patterns has limiting frequency $1/32$.
+\end{theorem}
+
+We prove a mixed version in Section~\ref{mixed}. It handles independent
+rational combinations of fixed offsets and delays and gives a uniform
+bound for the exceptional zero indices. We average over the weight index for fixed offsets. We make no
+distributional assertion for a shift chosen uniformly between
+consecutive weights.
+
+\paragraph{Related work.}
+He \cite[Theorem 1, p.~3]{he} gives the exact minimal quotient for every
+shift $h$ in the same padded, partial, most-significant-digit-first
+model. The signatures of length-$(h+1)$ factors use their endpoints
+and the signatures of their children. The resulting deterministic
+algorithm uses $O((h+1)\log(h+2))$ word operations and
+$O(h+1)$ words of $O(\log(h+2))$ bits each
+\cite[Theorem 2, p.~4]{he}. For two factors of the same type, the
+first $k$ with $W_k\ge h+1$ is a sufficient depth for testing
+continuations \cite[Eq.~(2) and Theorem~1]{he}. Lemma~\ref{memory}
+asks a different question. How many past digits suffice to determine
+the answers to \emph{all} continuation tests? At $h=44$ seven rounds
+suffice in He's test, whereas the least input memory is eight digits.
+He extends the quotient to each fixed order $d\ge2$ under the same
+input convention and makes no claim to a sharp asymptotic for $s(h)$
+\cite[Section~3, p.~5]{he}. Problem~2 of Moradi, Rampersad and Shallit~\cite[p.~24]{linear}
+asks for the state complexity of shifts of the Tribonacci word.
+Here we address that question along $W_j+t$ for each fixed $t$
+in the partial machine convention above. The comparison in
+Section~\ref{growth} also treats a growing range of offsets,
+without asserting a common onset or a recurrence along a varying offset.
+
+Mousavi and Shallit \cite{word} give background on Tribonacci
+numeration. Related state complexity questions occur in Moradi's
+thesis \cite[Problem~6, p.~73]{moradi} and in work on Fibonacci shifts \cite{fib}
+and linear subsequences of Fibonacci-automatic sequences \cite{linear}.
+For previous results on shifts, see~\cite{first,lower}. The Lean certificates
+in \cite{first} cover $0\le h\le32$, including $s(13)=25$ and
+$s(14)=23$. Another set \cite{adjacent} covers
+$h=33,34,43,45,80,82$. A separate supplement \cite{places} certifies
+$s(W_j)$ for $6\le j\le11$. In increasing order of $j$, the shifts
+$44,81,149,274,504,927$ have $44,65,90,106,150,200$ live states,
+respectively.
+For example, \cite{adjacent} supplies both neighbours in
+$(s(43),s(44),s(45))=(55,44,55)$ and \cite{places} supplies the
+centre. All these values also follow from the general quotient in
+\cite{he}.
+
+The \href{https://github.com/LeanPool/lean-pool/tree/133995f95f0997e8541e84d23fe17d6f5014495f/LeanPool/TribonacciWindows}{Lean Pool implementation}
+covers the 39 shifts in \cite{first,adjacent}. A separate
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3e36d2293c903383fade5af7dccdca7a068bffc0}{window generator}
+reproduces those 39 \texttt{Shift*.lean} files. An
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1c81874731edf902a26eaaace619e2756c6a7608}{extended mode}
+also handles $44$ and $81$, both already counted in \cite{places}.
+Regenerating files does not check the Lean proofs.
+
+The bound in \cite{lower} grows logarithmically with the shift for
+each fixed substitution order. For the Tribonacci word, He
+lists $s(1)=5$ and $s(2)=7$ \cite[p.~4]{he}. The Lean proofs in
+\cite{checkpoints} also establish these minima when only legal inputs
+starting with a one constrain the machine. Under that weaker
+requirement, the same source gives a lower
+bound of $2m+3$ live states at $W_m-1$ for $m\ge1$. Here we require
+the full input convention of Section~1 throughout.
+A related \href{https://aixiv.online/pdf/2612.10195v2}{Fibonacci study
+by Xiao Yichen (aiXiv 2612.10195v2)} gives a digit formula in the
+Zeckendorf system. Our power law concerns fixed offsets from
+Tribonacci place values.
+No priority claim is intended.
+
+\section{From legal words to residual functions}\label{profiles}
+The type $x$ of a legal word is its terminal run of ones. A zero
+resets the type to zero and a one increases it if $x<2$.
+From type $x$, legal length-$k$ continuations in lexicographic order
+enumerate $[0,\ell_k(x))$ by value, bijectively. Indeed at length $k+1$ the first
+digit splits the list at $W_k$ with a second interval precisely
+when $x<2$. This proves the claim inductively from $k=0$.
+
+Write $\operatorname{slice}(w,a,b)$ for the letters of $w$ at
+positions $a$ through $b-1$, with the empty word when $a=b$.
+In this section put $B_k(v)=\ell_k(\operatorname{slice}(\T,0,v))$. A prefix of value $v$ has type $\T[v]$. Appending a legal
+digit $e$ moves it to $B_1(v)+e$. To prove both facts, maintain also
+that the value with all weights raised by $k$ is $B_k(v)$. At the
+new position the letter is the indicated child in $\sigma(\T[v])$,
+and $B_k(B_1(v)+e)=B_{k+1}(v)+eW_k$ because the first child is zero.
+The empty word initializes the induction. Thus the length-$k$ output
+list of the residual at $v$ is
+\begin{equation}\label{slice}
+ F_k(v,h)=\operatorname{slice}(\T,B_k(v)+h,B_k(v)+h+\ell_k(\T[v])) .
+\end{equation}
+
+For infinite words with different first letters, the first mismatch
+of their $k$-fold images is at $S_k$. All images start with
+$P_k=\sigma^{k-1}(0)\cdots\sigma^0(0)$, empty for $k=0$.
+Indeed removing the initial zero after one substitution cycles the
+first letter by one modulo three, using the next image when necessary.
+Induction gives the assertion, and a common initial word $v$ before
+a mismatch adds $\ell_k(v)$ to its location.
+
+Consequently for $h\le S_k$ the list \eqref{slice} is fixed by
+the type, as the tile is followed by $P_k$. Types differ in legality
+on $1$ or $11$. For a given type, equality of the lists with $S_k<h$
+is therefore precisely equality of residuals. Their number is finite.
+Use these residuals as states, the empty test for output and extension
+for transitions. Equality under all tests makes these transitions
+well defined, and every correct machine must separate distinct
+residuals. This proves minimality and existence simultaneously.
+
+\begin{lemma}[Sharp input memory]\label{memory}
+At shift $h$ all legal prefixes sharing the last $j+2$ digits have
+equal residuals if and only if $h\le S_j$. The least sufficient
+length is $2+\min\{j:S_j\ge h\}$.
+\end{lemma}
+\begin{proof}
+Include a common continuation in the common word of length $m\ge j+2$.
+After two shared legal digits the types agree, so continuation legality
+agrees. For equal parent types use $h\le S_m$. For distinct parent
+types the common value is below $\ell_m(1)$ since $\ell_m(2)\le\ell_m(1)$.
+Its sum with $h$ lies below $S_m=\ell_m(1)+S_{m-2}$, in the common
+initial segment. Conversely choose $l\ge j$ with $S_l<h\le S_{l+1}$
+and put $m=l+2$. The coordinate $S_m-h$ lies in $[0,\ell_m(1))$.
+Its length-$m$ word is legal from both types 1 and 0. Append it to
+$1$ and the empty word. The resulting outputs witness the first
+mismatch at $S_m$. A single final one can leave either type 1 or 2,
+so lengths zero and one always fail.
+\end{proof}
+
+For example $10110$ and $110110$ at shift 8 give letters 2 and 0.
+A further distinction matters for counting. A tree inspecting a padded
+word from the right can stop at the first node homogeneous for the
+current output, or at the first node homogeneous for the entire
+residual. The two minimal leaf counts $D_0,D_*$ satisfy
+\[
+\begin{array}{c|rrr}
+ h&D_0&s&D_*\\\hline
+ 43&51&55&66\\44&51&44&65\\45&52&55&68
+\end{array}
+\]
+To reproduce the table, enumerate legal words of length eight
+($S_6=51$) and record $1,11$ and all tests of length below six,
+including the empty test. Padding and Lemma~\ref{memory} ensure
+coverage. Count distinct records for $s$. Split the list at each
+nonhomogeneous node by the next digit from the right, omitting empty
+children. Each split is forced. Full leaves can duplicate residuals,
+and the current-output count lies on either side of $s$ in this table.
+
+\section{A finite presentation of the profiles}\label{reverse}
+Appendix~\ref{rows} gives thirty rows $q$ consisting of a word $w_q$,
+a Tribonacci sequence $D_q(k)$ specified by three seeds, a successor
+$\delta_e(q)$ and a skip $v_{q,e}$ for each digit. For starts
+$I(0),I(1),I(2)=0,1,3$ the word starts with the indicated type and
+$D_{I(x)}(k)=W_k$. Direct checks of the table give
+\begin{equation}\label{move}
+ v_{q,e}w_{\delta_e(q)}\preceq\sigma(w_q),\qquad
+ D_q(k+1)+eW_k=\ell_k(v_{q,e})+D_{\delta_e(q)}(k),
+\end{equation}
+where $\preceq$ means prefix. It suffices to check $k=0,1,2$ by
+the recurrence.
+
+Suppose $0\le W_j+t\le S_j$. For a suffix of $j-k$ digits starting
+at type $y$ and ending at $x$, consider its length-$k$ continuation
+list. In the image of the ancestor it begins at $W_j+t$ plus the
+suffix value with weights raised by $k$. Its unshifted interval
+fits in $\sigma^j(y)$ by legality. The shifted interval fits in
+$\sigma^j(y)P_j$, a prefix also of $\sigma^j(w_{I(y)})$.
+Indeed at $j\ge1$ the four extra letters supply at least $4W_{j-1}$
+positions and $S_j\le W_j+W_{j-1}\le3W_{j-1}$ by the recurrence.
+Extend the row arbitrarily to apply the common-prefix property.
+Iterating \eqref{move} in reading order gives the required list as
+\begin{equation}\label{row}
+ U(q,x,k,t)=\operatorname{slice}(\sigma^k(w_q),D_q(k)+t,D_q(k)+t+\ell_k(x))
+\end{equation}
+at the final row $q$ whenever this last slice fits. The prefix inclusions
+lift that whole interval through all previous rows.
+
+For $t=-1,0,1$ coverage holds at depth zero by inspection. At depth
+$k+1$ the required word concatenates the slices at depth $k$ of
+$\delta_0(q)$ for type zero and, if $x<2$, $\delta_1(q)$ for type $x+1$.
+This proves coverage and computes equality partitions by pairing
+child labels. Number each class by its first row. When the triples of
+partitions at two consecutive depths agree, the deterministic child
+rule keeps the triple fixed thereafter. The first stable
+depths are $3,5,6$ respectively, with class totals $(11,10,8)$,
+$(9,8,6)$ and $(9,8,6)$ by type.
+
+\paragraph{Reading backwards.}
+Start with final type $x$ and the identity map. From $(y,F)$ choose
+a parent $p$ and legal digit $e$ taking $p$ to $y$. Replace the pair by
+$(p,G)$ with $G=F\circ\delta_e$, emitting $G(I(p))$. At step $j-k$
+use its class in \eqref{row} for $x,k,t$ whenever the slice fits.
+For $t=-1,0,1$ with $0\le W_j+t\le S_j$, all $j$ labels encode depths
+$j-1,\ldots,0$. Every path is realized by taking an access word
+(empty, $1$ or $11$) for its top type and appending the digits in
+forward order. Conversely pad any input on the left to length at
+least $j$. Higher lists are fixed by type, so the number of distinct
+type-tagged label words is $s(W_j+t)$. For general $t$ we use only
+the covered initial segment. Under its hypotheses, Section~4 recovers the rest.
+
+Restrict map arguments to the smallest sets $A_y$ containing $I(y)$
+and closed under $\delta_e(A_p)\subseteq A_y$ along legal edges.
+Closure gives sizes $18,11,8$. Maps can incorporate the final observation
+labels by composition on the left. For a set of pairs, take the
+\emph{union} of all successors emitting the same label. One edge per
+label leads to this union. All nonempty subsets accept. This counts
+distinct words by induction on remaining length, retaining different
+labels even when their contributions are equal.
+
+\paragraph{The three neighbouring counts.}
+Store all labels of depths zero through six in each map value.
+Use entry six to group edges for the first $j-6$ steps and let $M$
+count edges between the resulting subsets. Let $v$ count the remaining
+six-letter words from each subset by the same union rule at entries
+$5,\ldots,0$, assigning one at length zero. Each type contributes
+$(M^{j-6}v)_{\rm start}$. The nine graph sizes and an identity checked
+in every coordinate are
+\[
+\begin{array}{c|rrr}
+t&x=0&x=1&x=2\\\hline
+-1&391&161&163\\0&315&267&177\\1&584&302&257
+\end{array}\qquad \sum_i p_i M^{40-i}v=0 .
+\]
+An additional check, useful in Section~\ref{growth}, is to take the
+maximum of the entries of $v$ in each of these graphs. For each
+type $x$ the pair gives the maximum and the first depth at which
+it occurs.
+\[
+\begin{array}{c|ccc}
+t&x=0&x=1&x=2\\
+\hline
+-1&(32,0)&(18,1)&(16,17)\\
+0&(23,0)&(21,1)&(15,2)\\
+1&(30,0)&(18,1)&(12,2)
+\end{array}
+\]
+Depth means the length of a shortest path of stable labels from
+the start of that type. All terminal counts are positive.
+
+Multiplication propagates the recurrence from $j=46$. For smaller
+indices $j<6$ use the direct residual test of Section~\ref{profiles}.
+Here and below a residual ending at $j$ equals
+$(Q(E)a(t))_{j-17}$. The last nonzero residuals $\sum_i p_i a_{j-i}(t)$ are respectively
+$-1,2,1$ at $j=23,43,45$.
+
+At $j=6$ each offset gives $105$ paths. Label unions leave $55,44,55$
+distinct profiles for $t=-1,0,1$, respectively. The disjoint union
+of the six left and central graphs has $1474$ vertices. For fixed
+$(t,x,k)$, label each class by its least original row index, using
+all thirty rows before restricting to $A_x$. Sharing identical subsets
+across starts then gives the $1302$ subsets reported in v3. The same
+search with consecutive ranks by first appearance on all thirty rows gives $1383$.
+Grouping by terminal count and refining by multisets of successor
+classes gives $301$ classes and $421$ edges with multiplicity in each
+case. Counts agree within classes at every remaining length by induction.
+Live states of a minimal machine correspond to distinct residuals.
+
+\section{Keeping a fixed displacement through the count}
+We prove the common recurrence without growing the interior graph
+with $|t|$. The two ends of a label word require separate treatment.
+
+\begin{lemma}\label{stable}
+For $k=m+3\ge6$ and $-S_{m-1}-2\le t\le S_m$, the slices
+\eqref{row} fit. On $A_x$ their partition is that at depth six for
+$\varepsilon=-1$ if $t<0$ and $\varepsilon=0$ otherwise.
+\end{lemma}
+\begin{proof}
+Split $\sigma^3(w_q)=v_qu_q$ after $D_q(3)$ letters.
+The checks $\ell_m(v_q)=D_q(m+3)$ for $m=0,1,2$ imply the equality
+for all $m$. Let $b_q$ be the last letter of $v_q$, taking the suffix
+$02$ if it ends in 2. For $m=3,4,5$ the table gives
+\[
+ \ell_m(b_q)\ge S_{m-1}+3,\qquad
+ \ell_m(u_q)\ge W_{m+3}+S_m+2,\qquad W_{m+1}\ge S_m+3 .
+\]
+These persist since $S_{m+3}=S_{m+2}+S_{m+1}+S_m+3$.
+The last inequality ensures that even the shortest slice
+($\ell_{m+3}(2)=W_{m+2}$) contains a right part. For negative
+$t$ the part preceding the cut agrees exactly when the last
+letters agree. Indeed the last-letter map permutes the letters,
+and equal last letters give equal $b_q$ and sufficient coverage.
+
+Among unordered pairs $i,j$ in each $A_x$, counted with the type,
+13 have one right word prefixing the other. In these pairs coverage
+ensures right agreement. Otherwise put $v=\lcp(u_i,u_j)$ and
+$G_m=\ell_m(v)+S_m-\ell_{m+3}(x)$. The mismatch of the extended
+images is at $\ell_m(v)+S_m$, so no positive displacement under
+consideration skips it. Right agreement is equivalent to $G_m\ge t$.
+The following successive tests on all three seeds $m=3,4,5$ exhaust
+the remaining pairs.
+\[
+\begin{array}{rl}
+59&G_m\ge S_m\\
+96&b_i\ne b_j,\quad G_m\le-2\\
+68&G_m\le -S_{m-1}-3
+\end{array}
+\]
+The tested signs persist by the homogeneous recurrence for
+$G_m-S_m$, $2G_m+3$ and $G_m+S_{m-1}+3$ respectively. Agreement
+thus depends on the sign class alone, giving the claimed partition
+by taking the reference displacement at depth six.
+\end{proof}
+
+Fix $b$ as in Theorem~\ref{main} and $j\ge2b$. Then $0\le W_j+t\le S_j$
+by $S_j-W_j=S_{j-3}$ for $j\ge3$ and $S_{b-4}+2\le W_b$.
+Write $O_x$ for the stable label map of the lemma. For each type
+form the reverse subset graph storing only these labels. Minimize it
+for use as a parent graph by repeated refinement starting in one
+class and grouping by the list of (label, target class) pairs sorted
+by label. At stability equal states have identical continuation
+languages by induction, since all states accept.
+
+Split the label word into a stable prefix $A$ of length $b$, a
+stable middle of length $j-2b$ and $b$ terminal observations.
+The low $b$ digits $u$ take a parent type $y$ to the final type $x$.
+They give $A$ and a map $F$ by reverse composition. Their endpoint
+can be written $(y,\phi)$, where
+\[
+ \phi(O_y(q))=O_x(F(q))\qquad(q\in A_y).
+\]
+This is well defined. Stable equality at a parent implies equality
+on each child portion by \eqref{move} at the reference displacement,
+and iterating through $u$ proves the assertion. A map on $A_y$ of the form $O_x\circ F$ is
+equivalent to this $\phi$ on the image of $O_y$. Thus the set of
+endpoints for $A$ is exactly its determinized state.
+
+For each endpoint put a triple $(y,\phi,i)$ in the starting set,
+with $i$ the root of the minimized parent graph of type $y$.
+Each edge $i\xrightarrow{c}i'$ emits $\phi(c)$ and updates the
+last coordinate. Group successors by emitted label and take unions
+as before. This defines a middle graph with a start for each possible
+determinized state of the first graph.
+
+To justify the end weights, the parent contributes a stable word of
+length $j-b$, its lists at depths $j-1$ through $b$. Every such word
+is possible by the reverse construction. At child depth $k<j-b$
+take the subinterval of the parent's depth-$(k+b)$ list of length
+$\ell_k(x)$ beginning at
+\[
+                   \sum_{i=0}^{b-1} u_i W_{k+i},
+\]
+where $u_i$ is indexed from the right. It is contained by legality
+and gives precisely the desired slice by the value formula.
+For $b\le k<j-b$ this operation on labels is $\phi$. Indeed both
+depths $k+b$ and $k$ are stable, and following $u$ from a parent
+representative $q\in A_y$ gives the representative $F(q)\in A_x$.
+For $0\le k<b$ the parent depths are $2b-1,\ldots,b$ in reading
+order. A parent label at depth $k+b$ determines its literal word
+by Lemma~\ref{stable}. Take the displayed subinterval of that word
+using the actual $u$. No stability at child depth $k$ is needed.
+
+For fixed $x,A$ let $U_{y,\phi}$ contain precisely the low words
+giving this prefix and endpoint. The stable names refer to the
+same classes at every depth at least $b$, although their literal
+words depend on the depth. After reading a middle word $w$, a triple
+$(y,\phi,i)$ occurs if and only if $U_{y,\phi}$ is nonempty and
+some parent word $v$ takes the root to $i$ with $\phi(v)=w$
+letter by letter. This holds initially and each union step extends
+exactly these witnesses by one letter. All $u\in U_{y,\phi}$ work
+with the same witness $v$. When $j=2b$, both $v$ and $w$ are empty.
+
+For each such triple use all length-$b$ continuations $z$ from $i$.
+The word $vz$ lifts from the root of the original parent graph
+because refinement preserves labelled transitions. Any compatible
+$u$ can be appended to a realization of this parent word. The last
+$b$ subintervals depend only on $y,u,z,b,t$. Conversely every input
+yields such a witness and continuation. Counting distinct terminal
+lists in this union gives a column $v_{A,b,t}$ independent of middle
+length, with zero allowed on unreachable rows.
+
+Mixing different endpoints can overcount.
+At $j=15,b=7,t=2$ the true number is 549. Allowing
+independent choices of the low word for middle and end with common
+parent word, type, $x$ and $A$ gives 555. Keeping just one low word
+per such group in lexicographic order gives 434.
+Already at $b=6,j=13,t=0$, the first possible nonempty middle,
+these three counts are $339,342,305$ in the same order.
+
+For fixed $x,A$ the contribution is $e_A M^{j-2b}v_{A,b,t}$, where
+$e_A$ selects the designated starting row of the middle graph $M$.
+Different $x,A$ or middle words already separate residuals.
+Here are the finite identities used for this step.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$\varepsilon$&$x$&starts&parent classes&middle rows&failures at 53\\
+\midrule
+$-1$&0&391&238&65619&36\\
+$-1$&1&161&101&26198&15\\
+$-1$&2&95&59&15641&9\\
+0&0&160&100&20947&15\\
+0&1&130&81&17374&12\\
+0&2&61&37&8090&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every designated start $e$, $\sum_i p_i e M^{54-i}=0$ as a
+row vector. The last column counts nonzero tests with 53 in place
+of 54. Appendix~\ref{rows} details the calculation.
+Right multiplication proves the identity at all later exponents.
+Applying it to each terminal column proves the common recurrence.
+The least admissible $b$ is $O(\log(2+|t|))$. The 93 failures at
+53 concern whole rows. A particular terminal column can still
+annihilate a nonzero row, so this argument gives a sufficient onset.
+
+\section{Sharp inequalities and the leading term}\label{growth}
+Write $\Delta=E^3-1$. For a linear combination $g$ of $l,c$ and
+their one-step advances, $z=\Delta^2g$ satisfies
+\begin{equation}\label{rec}
+ z_{n+11}=2z_{n+8}+z_{n+3}+z_n\qquad(n\ge23)
+\end{equation}
+by Section~\ref{reverse}. The same is true for the right neighbour
+in place of either sequence. For $g=d$ the last failure is
+$n=20$ with left side minus right side $-2$, so $f$ satisfies
+\eqref{rec} from 21.
+
+For transparency the finite sign checks for the first three comparisons
+are given below. Compute the columns through $n=44$ by the six-letter
+terminal rule. Check $g$ through $43$, $\Delta g$ at $35,36,37$ and
+$\Delta^2g$ at $27,\ldots,37$.
+\[
+\begin{array}{lccc}
+g&g\ge0\text{ with sole zero at}&\Delta g&\Delta^2g\\\hline
+5l-6c&1&+&+\\
+1492109c-859676l&35&+&+\\
+11Ed-13d&0&+&+
+\end{array}
+\]
+Strict positivity propagates at order two by \eqref{rec}, then at
+orders one and zero by summing in each residue modulo three.
+Also $f_0=51$, $f_1=65$, and $51f_{n+1}-65f_n$ is positive at
+$1\le n\le33$. Equation~\eqref{rec} propagates the strict inequality,
+proving positivity of $f$ as well. The earlier pairs at $j=0,\ldots,5$
+are $(3,5),(5,7),(8,10),(14,15),(22,25),(36,37)$.
+The right comparison behaves differently. With $C_j=a_j(0)$ and
+$R_j=a_j(1)$, $R_j>C_j$ exactly at $0,1,2,3,6,8,9,12$ with the only
+tie at 11. Indeed through $j=49$ direct evaluation gives these signs.
+For $C-R$ the final eleven second differences and final three first
+differences ending by 49 are positive, so the same argument applies.
+
+\begin{theorem}[Sharp envelopes]\label{sharp}
+Each row gives the unique minimum and maximum of $g_n/\alpha^n$,
+specified by its index and unnormalized value.
+\[
+\begin{array}{c|rr|rr}
+g&i&g_i&j&g_j\\\hline
+l&0&55&17&9043\\
+c&24&37686&2&90\\
+d&1&13&29&115167
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound set $w_n=g_n\alpha^i-g_i\alpha^n$, and for
+the upper bound $w_n=g_j\alpha^n-g_n\alpha^j$. In each case check
+strict positivity through $29$ except at the stated index, of
+$\Delta w$ at $27,28,29$, and of $\Delta^2 w$ at $27,\ldots,37$.
+For exact tests bracket $\alpha$ by $13285045732/10^{10}$ and
+$13285045733/10^{10}$, which have opposite signs under $H$ in
+increasing order. In each positive product replace $\alpha$ by the
+lower endpoint and in each subtracted product by the upper one,
+using $\Delta^k\alpha^n=\alpha^n(\alpha^3-1)^k$. All tested
+$\Delta^kg$ are positive. The tests succeed and \eqref{rec} for
+$\Delta^2w$ propagates the strict signs as before.
+\end{proof}
+
+The unique largest root modulus of $H$ is $\alpha$. Indeed the
+triangle inequality on $1=2X^{-3}+X^{-8}+X^{-11}$ forces the bound,
+and equality forces both the third and eighth powers positive real.
+The positive root is simple. By partial fractions the common
+recurrence gives $a_j(t)/\alpha^j\to A_t\in\Q(\alpha)$.
+Theorem~\ref{sharp} forces positive limits for $l,c,d$ under the
+normalization $\alpha^n$.
+
+We now compare counts across offsets directly. This argument does
+not require the common recurrence. Let $\varepsilon=-1$ for $t<0$ and
+$\varepsilon=0$ otherwise. Put $C_{-1}=32$ and $C_0=23$.
+Let $N_\varepsilon(n)$ count the distinct type-tagged words of $n$
+stable labels, before any terminal observations. For $b$ as in
+Theorem~\ref{main} and every $j\ge b$,
+\begin{equation}\label{moving}
+ \frac{a_{j-b+6}(\varepsilon)}{C_\varepsilon}
+ \le N_\varepsilon(j-b)\le a_j(t)
+ \le W_b N_\varepsilon(j-b)
+ \le W_b a_{j-b+6}(\varepsilon).
+\end{equation}
+Indeed $0\le W_j+t\le S_j$ already for $j\ge b$. By
+Lemma~\ref{stable}, the observations at depths $j-1$ down to $b$ give
+exactly the stable words used at offset $\varepsilon$ and index
+$j-b+6$. Every such word extends. Take one reverse path producing it.
+For current types $0,1,2$, respectively, a possible parent and digit
+are $(0,0),(0,1),(1,1)$. Repeat for the remaining steps and use the
+access word of the final parent. Distinct stable words remain distinct
+after extension. At the reference index there are only six positions
+left. Each observation is determined by one of the thirty rows,
+so even $30^6$ would suffice for both constants. The union rule
+of Section~\ref{reverse} counts distinct completions, giving the
+smaller constants above and proving the outer comparisons.
+
+For the upper bound, remove the last $b$ digits of a padded input.
+Record its parent's type, the parent's stable lists at depths
+$j-1,\ldots,b$, and the removed word. There are at most
+$N_\varepsilon(j-b)$ such parent records before recording the word,
+and at most $W_b$ legal words for each. These data determine the
+entire child residual. For any continuation of length $k$, concatenate
+the removed word and the continuation. Legality is determined by the
+parent type, and the output is the corresponding entry of the parent
+list of depth $k+b$. If $k+b\ge j$ this list is fixed by the type,
+and otherwise it was recorded. This proves \eqref{moving}, including
+the case $j=b$.
+
+The lower estimate proves $A_t>0$ by taking $b$ fixed and using the
+positive limits for the two reference sequences. Finally $W_j/\lambda^j$ is bounded above and
+away from zero by convex averaging in the recurrence, proving
+the growth in the shift variable.
+
+\paragraph{Spanning the solution space.}
+The determinants of the following arrays, with $t$ indexing rows
+and $j$ columns, are given with their checks modulo 101.
+\[
+\begin{array}{lrr}
+(a_j(t))_{0\le t\le16,\ 80\le j\le96}&-382811100124964805306&3\\
+(\Delta^2 a_j(t))_{0\le t\le10,\ 80\le j\le90}&165801665640&91
+\end{array}
+\]
+Here $\Delta$ acts on the index $j$. To obtain the data extend the
+three starting words to length 19 by appending zeros. Store pairs
+$(q,w)$ with the original five-letter prefix. Apply the old skip to
+$\sigma(w)$ and retain the next 19 letters with the old successor
+index. Allowing both digits at every step gives a closure of 84
+pairs. For the legal graph start at rows $0,1,3$ of types
+$0,1,2$, respectively, with the same padded words, and follow
+only legal transitions. The three resulting fibres have sizes
+$49,31,22$ and overlap. Their pairwise intersections in the order
+$(0,1),(0,2),(1,2)$ have sizes $9,8,7$, and the triple intersection
+has size 3. Thus their union contains $49+31+22-9-8-7+3=81$
+pairs. Only these legal fibres enter the counting graphs.
+All prefix and coverage tests hold, the largest depth-zero coordinate
+being $2+16$. Compute partitions up to their first equality at
+consecutive depths separately for each $t$, then count as in
+Section~\ref{reverse} with the stable depth replacing six. These
+indices lie beyond the common onset from $b=8$. Elimination gives
+the displayed determinants. Since $Q$ and $H$ have nonzero constant
+terms, both recurrences propagate backwards within their valid tails.
+A block of respectively 17 or 11 terms determines any solution there.
+The two arrays therefore give bases of the corresponding rational
+solution spaces modulo eventual equality. In particular no lower
+common order suffices.
+
+\paragraph{Offsets varying with the index.}
+There are absolute constants $c,C>0$ such that, with
+$\theta=\log_\lambda\alpha$ and $b$ the least admissible index,
+\begin{equation}\label{uniformMoving}
+ c\,\frac{\alpha^j}{(2+|t|)^\theta}
+ \le s(W_j+t)\le
+ C\,\alpha^j(2+|t|)^{1-\theta}\qquad(j\ge b).
+\end{equation}
+Indeed both reference counts at index $n+6$ are comparable to
+$\alpha^n$ uniformly for $n\ge0$ by Theorem~\ref{sharp}.
+We have $W_b\asymp S_b\asymp\lambda^b$ and
+$\lambda^b\asymp 2+|t|$ by minimality, treating $b=6$ separately.
+Apply \eqref{moving}. In particular, if $\log(2+|t_j|)=o(j)$ then
+$b=o(j)$, $W_j+t_j\sim W_j$, and
+\[
+ \lim_{j\to\infty}\frac{\log s(W_j+t_j)}{\log(W_j+t_j)}=\theta .
+\]
+The estimate controls growth even when the offset changes at every
+step. It gives no fixed recurrence in that setting.
+
+\paragraph{Individual orders.}
+Put $g=H(E)a(-1)$. The last failure at $j=23$ in
+Section~\ref{reverse} gives $\Delta^2g_j=0$ for $j\ge7$.
+The values $g_7,\ldots,g_{12}$ are $52,52,56,54,54,58$.
+Thus $g_{j+3}-g_j=2$ for $j\ge7$, and
+$(E-1)(E^3-1)H(E)$ annihilates the left tail.
+Write $J_k(t)=\det(a_{29+i+j}(t))_{0\le i,j<k}$.
+The same terminal calculation and integer elimination give
+\[
+\begin{aligned}
+ J_{15}(-1)&=-51585749458992,\\
+ J_{17}(0)&=5262968931736608,\\
+ J_{17}(1)&=60945181183210932.
+\end{aligned}
+\]
+For any polynomial $F$, the sequence $F(E)a(t)$ satisfies $Q(E)$
+from forward index 29 for these three offsets. If it vanishes
+eventually, it vanishes back to 29 since $Q(0)=-1$. For nonzero
+$F$ of degree less than $k$ this would force $J_k(t)=0$.
+This proves the three individual orders and completes Theorem~\ref{main}.
+
+One can certify the lower bound for the whole family from the centre
+alone. Version~3 reports this Lean certificate for $l,c$. Take the matrix
+$(u_{21+i+j})_{0\le i,j<k}$ with $(u,k)=(l,15)$ or $(c,17)$.
+Integer combinations of its rows give $m e_0^\top$ with
+$m=238822914162$ or $451214757522$, respectively. To recover these combinations from the matrix alone, divide the
+first row of its adjugate by $-216$ or $11664$, respectively.
+Direct integer elimination at index $21$ verifies the divisibilities
+and gives determinants $-216\cdot238822914162$ and
+$11664\cdot451214757522$, respectively. Both sequences obey
+$Q$ from $n=21$. Propagate any eventual relation on $k$ translates
+back to 21 and apply the row combination to recover its first
+coefficient times $m$. That coefficient vanishes. Removing it
+leaves a shorter eventual relation on the same sequence. Iteration proves real independence.
+
+\section{The integer lattice in the curvature windows}\label{lattice}
+Let $K_n=(f_{n+i+j})_{0\le i,j<11}$ and let $e_0$ be the first
+coordinate vector. The image lattice has a short test for membership.
+Index coordinates from zero and put
+\[
+ r=(0,1,0,1,1,1,1,1,1,0,1),\qquad
+ s=(0,0,1,2,2,2,2,2,2,2,1).
+\]
+
+\begin{theorem}\label{pulse}
+For every $n\ge21$, $\det K_n=-440262567$ and
+\[
+ K_n\Z^{11}\cap\Z e_0=48918063\,\Z e_0 .
+\]
+With $m=48918063$ and $w$ as below, $b\in\Z^{11}$ belongs to
+$K_n\Z^{11}$ exactly when
+\[
+  r b\equiv s b\equiv0\pmod3,\qquad w^\top b\equiv0\pmod m .
+\]
+The Smith factors are eight ones followed by $3,3,m$.
+\end{theorem}
+\begin{proof}
+Consecutive columns shift by one, and the next column is column zero
+plus column three plus twice column eight by \eqref{rec}. This is
+right multiplication by a matrix of determinant one, so both lattice
+and determinant stay fixed. At 21 the first eleven $f$ values are
+\[
+ 21279,28402,37870,49901,66658,88690,117051,156394,207736,274602,366830 .
+\]
+Generate the remaining ten entries by \eqref{rec}. Elimination gives
+the stated determinant. A shorter check for the axis uses $m=48918063$
+and the column $w$ with successive entries
+\[
+\begin{gathered}
+144700772,\ -734721664,\ -180991082,\ 433407914,\ 129319604,\\
+434867000,\ -1126009933,\ -64563262,\ -179959080,\ 463961244,\ 21001060 .
+\end{gathered}
+\]
+Direct multiplication gives $K_{21}w=m e_0$. If $K_{21}a=u e_0$,
+symmetry gives $w_0u=ma_0$. Since $34500242w_0-102052521m=1$,
+we have $m\mid u$. This proves both inclusions.
+
+Direct multiplication gives $rK_{21}=sK_{21}=0$ modulo 3.
+Symmetry gives the last congruence. Normalize $w$ by multiplying
+by $34500242$ and reducing each coordinate to $[0,m)$ to obtain $w'$.
+The matrix $U$ with rows $e_3^\top,\ldots,e_{10}^\top,r,s,(w')^\top$
+is unimodular. Its outputs recover coordinates 3 through 10 directly,
+then 1 and 2, then 0 because $w'_0=1$. Hence the congruences describe
+a lattice of index $9m=|\det K_{21}|$. Containment is equality,
+giving the Smith factors. A determinant-free check of the image uses
+$D=\operatorname{diag}(1,\ldots,1,3,3,m)$.
+The archived account of the unpublished Lean development identifies
+the restrictions of \texttt{basisMap}, \texttt{extractBasis} and
+\texttt{liftBasis} to indices $0,\ldots,10$ as $U,J,T$, respectively,
+and reports $UK_{21}=DJ$ and $JT=I$. In particular $UK_{21}Tc=Dc$ for every
+$c\in\Z^{11}$. The same $w$ gives the congruence modulo $m$ for
+every window because the image is fixed. The input producing $m e_0$
+changes already at the next window, where $K_{22}w=m e_{10}$
+by shifting the rows of $K_{21}$ up and applying equation~\eqref{rec}.
+
+Even without computing the determinant, the same pairing with a
+solution for $m e_0$ in every window forces the first coordinate of
+every kernel vector to vanish. Delete that coordinate and append zero.
+The resulting vector lies in the kernel of the next window. Iteration
+proves triviality of the kernel.
+\end{proof}
+
+\section{The field and the five angles}\label{roots}
+We record enough information about $H$ to control mixed minors, including
+ones whose leading coefficients might appear to cancel.
+
+\begin{lemma}\label{gal}
+The Galois group of $H$ over $\Q$ is $S_{11}$. Among its roots the
+only multiplicative relations equal to one have all exponents equal.
+The numbers $z_r=\xi_r/|\xi_r|$ satisfy
+$\prod_r z_r^{h_r}\ne1$ for every nonzero $h\in\Z^5$.
+\end{lemma}
+\begin{proof}
+For $k=1,\ldots,5$ the degrees of $\gcd(H,X^{p^k}-X)$ modulo
+$p$ are respectively
+\[
+\begin{array}{c|ccccc}
+p=5&0&0&0&0&0\\
+p=13&0&2&0&2&0
+\end{array}
+\]
+Both derivative gcds have degree zero. These small checks use repeated
+$p$th powering starting at $X$, reducing by $X^{11}=2X^8+X^3+1$
+each time, then Euclidean division. An irreducible of degree $e$
+divides the difference precisely for $e\mid k$ by the finite field
+criterion. Hence $H$ is irreducible over $\Q$ by reduction at 5,
+and at 13 its factor degrees are 2 and 9.
+
+For clarity, reduce the roots $x_i$ together modulo a maximal ideal
+over 13 of $\Z[x_1,\ldots,x_{11}]$. This ring is finite as a
+$\Z$-module by monicity and 13 is a nonunit since $1/13$ is not
+an algebraic integer. The residue field is finite and the roots
+remain distinct. For the Galois group $G$ the auxiliary polynomial
+\[
+ \prod_{\gamma\in G}\left(Y-\sum_i T_i\gamma(x_i)\right)
+\]
+has integral coefficients by invariance and integrality. Frobenius
+acting on the reduced coefficients of the individual factors must
+permute those factors by unique factorization. Applying it to the
+identity factor lifts the root permutation to $G$. Its ninth power
+is a transposition. Transitivity makes $11$ divide $|G|$, so $G$
+also contains an eleven-cycle by Cauchy's theorem. Conjugating the
+transposition by this cycle gives the edges of a connected graph
+on eleven vertices, since the cyclic distance is coprime to eleven.
+Edge transpositions of a connected graph generate the symmetric group.
+
+If two exponents in a relation differed, interchanging their roots
+and dividing would give a root-of-unity quotient. By double
+transitivity this would hold for all pairs, contradicting strict
+dominance of $\alpha$. Constant exponents work by the product of
+the roots. Squaring a proposed angle relation gives a relation
+among $\xi_r/\bar\xi_r$ with exponent zero at $\alpha$, proving
+the final assertion.
+\end{proof}
+
+Here are rigorous location data. Discs of radius $10^{-5}$ with
+the following centres divided by $10^6$, and the conjugates of
+the nonreal discs, each contain one root.
+\[
+\begin{array}{c|rr|c}
+ &\Re&\Im&\text{modulus interval}\\\hline
+\alpha&1328505&0&(1.328,1.329)\\
+\xi_1&-713854&1043764&(1.264,1.265)\\
+\xi_2&-276584&1005056&(1.042,1.043)\\
+\xi_3&809159&471717&(.936,.937)\\
+\xi_4&-827377&239491&(.861,.862)\\
+\xi_5&344403&739593&(.815,.816)
+\end{array}
+\]
+Indeed for each centre $c$ expand $H(c+u)=\sum b_i u^i$ by the
+binomial theorem. With $r=10^{-5}$ rational arithmetic gives
+$r\max(|\Re b_1|,|\Im b_1|)>\sum_{i\ne1}r^i(|\Re b_i|+|\Im b_i|)$.
+The linear term wins on the circle, so Rouch\'e's theorem gives
+the count. The intervals follow by squaring bounds for the centres
+and allowing the radius.
+
+\paragraph{The count itself.}
+Every rational sequence $a$ eventually satisfying $Q(E)a=0$ has
+on its tail the expression
+\begin{equation}\label{exp}
+ a_j=\sum_{H(x)=0} A(x)x^j+U(j),\qquad
+ A(x)=-\frac{xN(1/x)}{P'(1/x)},\quad
+ N(z)=P(z)\sum_{j\ge0}a_jz^j ,
+\end{equation}
+where $N$ is a polynomial and $U$ is affine on each residue modulo
+three. This follows by partial fractions at simple poles and at
+cube roots of unity of multiplicity at most two. The values $A(x)$
+are conjugates. Vanishing at $\alpha$ is equivalent to the absence
+of all eleven terms. Thus the eleven independent filtered sequences
+of Section~\ref{growth} also give a basis of leading coefficients in
+$\Q(\alpha)$, since filtering multiplies these by $(\alpha^3-1)^2$.
+
+For each fixed offset all $A(x)$ are nonzero by positivity.
+Writing $B=|\xi_1|$, we obtain
+\[
+ a_j(t)=A_t\alpha^j+2B^j\Re(A(\xi_1)z_1^j)+O_t(|\xi_2|^j).
+\]
+In particular $l_n,c_n$ have simultaneous error $O(1.3^n)$ and
+strictly separated positive leading coefficients by the drop bound.
+For a ratio of two sequences in \eqref{exp}, with coefficients
+$A,D$ and $D(\alpha)\ne0$, let $v=A(\alpha)/D(\alpha)$.
+If $v$ is rational the numerator minus $v$ times the denominator
+is eventually affine by residue. Otherwise $v$ generates the field
+by its prime degree. Its eleven embedding values are distinct, so
+\[
+ (\alpha/B)^j\left(\frac{a_j}{b_j}-v\right)
+ =2\Re\left(\frac{A(\xi_1)-vD(\xi_1)}{D(\alpha)}z_1^j\right)+o(1)
+\]
+has nonzero amplitude. For the left, central and right counts the
+three rows of $\Delta^2 a_j(t)$ at $j=29,30,31$ have determinant
+$18584974007$. These indices are on the reversible recurrence tail
+by the onset 46. Thus each pair has irrational limiting ratio. These
+errors all involve the \emph{same} phase. The next construction
+separates the other phases too.
+
+\section{Mixed determinants and their zeros}\label{mixed}
+Take any rational sequence $u$ satisfying $H(E)u=0$ for $n\ge n_0$,
+with nonzero tail. This includes $f$ at $n_0=21$ and any nonvanishing
+tail obtained by applying $\Delta^2$ to rational combinations of
+fixed offsets and their index translates. Write $u_n=\sum_x a(x)x^n$
+there. The Vandermonde matrix is invertible and all coefficients
+are nonzero by irreducibility and conjugacy. For rational polynomials
+$p_i,q_i$, $1\le i\le k\le11$, define
+\[
+ T_k(n)=\det\big((p_i(E)q_j(E)u)_n\big)_{1\le i,j\le k}.
+\]
+Every rational solution on this tail is a polynomial in $E$ applied
+to $u$. Indeed $u,Eu,\ldots,E^{10}u$ are independent by evaluating
+a proposed relation on the eleven roots. This allows rows from
+different filtered offsets after passing to a common tail.
+
+\begin{theorem}\label{rank}
+If either family is dependent modulo $H$ over $\Q$, $T_k$ vanishes
+throughout the tail. Otherwise its least recurrence order, also
+along every positive-step arithmetic progression, is $d=\binom{11}k$.
+For $d>1$ at most $72(2d-3)$ indices $n\ge n_0$ have $T_k(n)=0$.
+For $d=1$ the sequence is a nonzero constant on this range.
+\end{theorem}
+\begin{proof}
+Dependence gives a row or column relation. Otherwise, for a $k$-set
+$I$ of roots define
+\[
+ b_I=\det(p_i(x))_{i,x}
+       \det(q_i(x))_{i,x}\prod_{x\in I}a(x),
+ \qquad \mu_I=\prod_{x\in I}x ,
+\]
+where the row index in both determinants runs from 1 to $k$ and
+the columns use the same order of $I$. Evaluation of reduced
+polynomials at all roots is an invertible Vandermonde transformation
+of coefficient vectors. Each evaluation array has a nonzero maximal
+minor. The full symmetric group acts transitively on the $k$-sets,
+so every such minor is nonzero. Cauchy--Binet gives
+\begin{equation}\label{cb}
+                 T_k(n)=\sum_{|I|=k} b_I\mu_I^n .
+\end{equation}
+All $\mu_I^m$ are distinct for each $m\ge1$ by Lemma~\ref{gal}
+applied to differences of indicator vectors. Vandermonde independence
+therefore forces the stated order, attained by the polynomial with
+these roots, which has integer coefficients by symmetry and integrality.
+At $k=11$ the product of the roots is one.
+
+For $d>1$, the following elementary bound controls exact cancellations
+even near a zero of a limiting cosine. Let $C$ be the integer matrix
+sending a column of eleven successive values of $u$ to the next such
+column. Since $X^{72}\equiv1\bmod (3,H)$ by repeated multiplication
+and reduction, $C^{72}\equiv I\bmod3$. We can write the matrix inside
+$T_k(n)$ as $L C^{n-n_0} R$ for fixed rational matrices. Indeed row
+$i$ of $L$ is $e_0^\top p_i(C)$ and column $j$ of $R$ is
+$q_j(C)(u_{n_0},\ldots,u_{n_0+10})^\top$.
+By Cauchy--Binet the matrix $A$ of all $k$-minors of $C$, indexed
+by the $d$ subsets on each side, represents products under ordinary
+matrix multiplication. Thus $A^{72}=I+3V$ with $V$ integral.
+On each of the 72 progressions starting at $n_0+s$, $0\le s<72$,
+clearing fixed denominators gives a nonzero sequence
+\[
+             y_l=b^\top(I+3V)^l c
+                 =\sum_{i=0}^l 3^i t_i\binom li,\qquad
+             t_i=b^\top V^i c\in\Z .
+\]
+Here nonzero follows from the already proved progression order.
+
+By Cayley--Hamilton the $t_i$ satisfy a monic integral recurrence of
+order $d$. If the first $d$ terms vanished then all would vanish,
+contradicting the nonzero progression sequence.
+Write $a=\min_{0\le i<d}v_3(t_i)$ with $v_3(0)=+\infty$.
+Replace $t_i$ and $y_l$ by $3^{-a}t_i$ and $3^{-a}y_l$ throughout.
+The recurrence preserves integrality and the scaling preserves the
+zero set. At least one of the first $d$ new $t_i$ is a unit modulo three.
+For any $M\ge d-1$ form the polynomial
+\[
+ F_M(X)=\sum_{i=0}^M (3^i t_i/i!) X(X-1)\cdots(X-i+1).
+\]
+It has the required zeros for $0\le l\le M$. The minimum 3-adic
+valuation of its falling-factorial coefficients is at most $d-1$.
+For $i\ge2d-2$ the valuation is at least
+$i-\sum_{h\ge1}\lfloor i/3^h\rfloor> i/2\ge d-1$.
+Divide by the power of three of minimum valuation. Reduction
+modulo 3 now gives a nonzero polynomial of degree at most $2d-3$,
+since the factorial polynomials are monic of distinct degrees.
+Each distinct integer zero supplies a monic linear factor. Their
+product divides the normalized polynomial over the rationals with
+denominators prime to three by monic division, and stays monic on
+reduction even when roots coincide modulo 3. There are at most
+$2d-3$ such zeros. Taking arbitrary $M$ and summing over the 72
+progressions proves the assertion.
+\end{proof}
+
+\paragraph{A smaller zero bound.}
+The same proof retains more information if we keep the factorial
+valuation. For $d>1$ put
+\[
+ v(i)=i-\sum_{h\ge1}\lfloor i/3^h\rfloor,\qquad
+ L_d=\max_{0\le i<d}v(i),\qquad U_d=\max\{i\ge0\mid v(i)\le L_d\}.
+\]
+A unit among the first $d$ normalized $t_i$ puts the minimum
+valuation at most $L_d$. Every term with $i>U_d$ disappears on
+reduction. Since $v(i)>i/2$ for $i>0$, the search ends at $2d-3$.
+For $d=11,55,165,330,462$ the respective values of $U_d$ are
+$10,57,166,330,462$. Thus there are at most $72U_d$ zeros.
+
+\paragraph{Delay choices.}
+Distinct delays alone do not ensure independence. The four delays
+$0,3,8,11$ already give a column relation by $H$, so their determinant
+vanishes on the tail even with independent rows. With $u=f$ and
+rows $1,E,E^2,E^3$ the value at 20 is $-19931929520$. Equally spaced delays
+$0,m,\ldots,(k-1)m$ with $m\ge1$ always work by the Vandermonde
+test on $x^m$.
+
+\section{Separation of the five oscillations}\label{laws}
+Assume independence in Theorem~\ref{rank}. For $k=2r+1$ the unique
+largest product in modulus in \eqref{cb} uses $\alpha$ and the
+first $r$ pairs. It is positive and equals $B_k$. The normalized
+limit is the corresponding real nonzero $b_I$. For $k=2r$ the two
+largest products use $\alpha$, the first $r-1$ pairs and one of
+$\xi_r,\bar\xi_r$. Taking $I$ with $\xi_r$ gives
+\begin{equation}\label{cos}
+ T_{2r}(n)/B_{2r}^n=2\Re(b_I z_r^n)+O(\gamma^n)
+\end{equation}
+for some $0<\gamma<1$ from the strict modulus gaps. This yields
+the amplitudes $R_{2r}=2|b_I|$. For the Hankel case $p_i=q_i=X^{i-1}$
+and $u=f$, the minors multiply to a squared Vandermonde. At the
+dominant odd subset complex conjugation interchanges $r$ pairs of
+columns, so the square has sign $(-1)^r$. The coefficient product
+is positive since $a(\alpha)>0$ by positivity, dominance and
+nonvanishing, and the remaining factors occur in conjugate pairs.
+
+For each size $k\in\{2,4,6,8,10\}$ fix one determinant satisfying
+both independence conditions of Theorem~\ref{rank}. For a fixed
+nonzero integer vector $h$ set $\zeta=\prod z_r^{h_r}$. It is
+algebraic and no positive power is one by Lemma~\ref{gal}. Moreover
+$|\zeta^m-1|\ge C_h^{-m}$ for some $C_h>1$. To see this multiply
+$\zeta$ by a positive integer $D$ to make it integral. The norm of
+$(D\zeta)^m-D^m$ in $\Q(\zeta)$ is a nonzero integer. Bound each
+other conjugate by $(2D\max(1,|\zeta'|))^m$ and divide out $D^m$.
+
+The mean of the corresponding character over $n=v+ml$, $0\le l<N$,
+has absolute value at most $2C_h^m/N$ by geometric summation.
+This tends to zero uniformly in $v\ge0$ and $1\le m\le M(N)$ as
+in Theorem~\ref{obs}. Trigonometric polynomials therefore converge
+in mean to their torus integrals. Uniform approximation extends
+the conclusion to continuous functions, for instance by convolution
+in each coordinate with $L^{-1}|\sum_{h=0}^{L-1} e^{\mathrm{i}h\theta}|^2$. These kernels have
+unit integral for normalized circular measure and vanish uniformly
+off any neighbourhood of zero as $L$ grows.
+
+Taking real parts after fixed rotations pushes this product measure
+to independent arcsine laws by the cosine change of variables.
+The exponentially small errors in \eqref{cos} and any finite initial
+segment leave continuous averages unchanged, uniformly since at most
+a fixed number of early indices occur. Rectangles follow by squeezing
+their indicators between continuous functions, as their boundaries
+have measure zero. This proves Theorem~\ref{obs}. The same reasoning
+gives the one-dimensional arcsine law for the normalized count and
+irrational ratio errors of Section~\ref{roots}, after division by their
+amplitudes. In particular the error exponent $\log_\lambda B$ in
+the shift variable is sharp. Indeed the weight series
+$(1+z+z^2)/(1-z-z^2-z^3)$ gives
+$W_j=\kappa\lambda^j+O(\lambda^{-j/2})$ with $\kappa>0$ by the other
+two roots being conjugate with product $1/\lambda$.
+For $h=W_j+t$ and $\beta=\log_\lambda\alpha<1$ the mean value
+theorem gives $h^\beta=\kappa^\beta\alpha^j+o(1)$. The normalized
+error after subtracting $A_t\kappa^{-\beta}h^\beta$ has amplitude
+$2|A(\xi_1)|/\kappa^{\log_\lambda B}$ on division by $h^{\log_\lambda B}$.
+
+Progression steps cannot be unrestricted. Among $N^2+1$ successive
+powers of $z_1$, two lie in a common one of $N^2$ equal arcs.
+Their index difference gives a step almost fixing the phase for
+the entire block. Choosing the starting index large with phase
+near a maximum, possible by the fixed-step law, gives blocks all
+of one sign. Also, multiple statistics at the same even order use
+a single shared phase, so the product conclusion concerns different
+orders.
+
+\section{Verification scope and limitations}\label{scope}
+\paragraph{Public certificates and local proofs.}
+The \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/dbonacci-shifts-v1.0.0}{public Lean collection (v1.0.0)}
+includes the finite counts and lower bounds of
+\cite{first,adjacent,lower,checkpoints}. The six values in \cite{places}
+have a separate certificate. The Lean results described in the next two
+paragraphs are reported in the archived manuscript. Their source
+files and verification programs are not included here.
+
+According to that account, the local development uses the partial
+machine convention of Section~1. It proves the memory equivalence for length $j+2$,
+the left comparisons from index six, curvature positivity and growth,
+uniqueness of the rate, the six sharp envelopes and simultaneous
+leading estimates with error base $1.3$. From the residual graph it
+proves the exact minima for $l,c$ and the two individual order
+certificates. For $l$ the last $Q$ failure is at forward index
+$n=0$, for $c$ at $n=20$. The centre proves the lower bound on
+any common order. Version~3 also reports Lean proofs of the curvature recurrence with
+its boundary failure, trivial integral kernels, the first-axis
+intersection and a simultaneous Smith description of the full images.
+
+For all three offsets $-1,0,1$, version~3 reports that
+\texttt{R09.exact\_paths} identifies the minimum at $j\ge4$ with
+the number of distinct type-tagged path labels. Its account of the
+compressed Lean calculation covers the left and central columns.
+
+\paragraph{Proofs in this article.}
+The prefix estimate \eqref{moving} and its moving-offset consequence,
+the common upper bound for all fixed offsets, the recurrence and
+individual order for the right column, the basis determinants,
+the signed determinant in Theorem~\ref{pulse}, the field calculations,
+mixed determinants, zero bounds and limit laws use the mathematical
+proofs given here. To repeat selected finite graph and arithmetic
+checks, save the unmodified \href{https://aixiv.online/src/2612.10257v3}{aiXiv version~3 source}
+as \texttt{v3.tex}. From the \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/57e4f5f6e2f53fd9bc48b934ee2f1d8b4aa8727b}{public supplement}
+run \texttt{python3 -IB verify.py v3.tex}. The
+\href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0}{S8 copy (v1.0.0)}
+checks the v3 length ($62\,059$ bytes) and SHA-256. Its ten input
+blocks are unchanged here. Compare the output with \texttt{summary.json}.
+Two implementations reproduce the six middle graphs, including
+all $153\,869$ rows and $204\,166$ labelled edges. The calculation
+also checks the two basis determinants. It does not replay the local Lean proofs.
+To compare the ten input blocks with this edition, run
+\mbox{\texttt{python3 -IB tribonacci\_tables.py main.tex}} with the script from
+\texttt{components/tribonacci} in \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0}.
+It compares the text of 56 lines. Recomputing the graphs still
+requires S8 and the original v3 source.
+
+As a separate control we also start from the length-$(h+1)$ prefix
+of $\T$ and enumerate reachable factors as in \cite{he}. From a factor
+$u$, digit $e$ selects the factor of length $h+1$ beginning at $e$
+in $\sigma(u)$, provided $e<|\sigma(u_0)|$. The first image contributes
+at least $e+1$ letters and the other $h$ images at least one each.
+The output is the last letter. Refine by output and labelled successors until stable, with
+missing transitions marked separately. On the quotient, propagate
+sets of states by common digits, discarding undefined images. Starting
+with all states, the first depth at which every set has size at most
+one agrees with Lemma~\ref{memory} for $0\le h\le160$. This procedure
+also gives $243,339,549$ states for shifts $1705,3136,10611$.
+
+The arguments do not give the extremizers or the distribution of
+minimal sizes over whole blocks of shifts. Constants for an individual
+offset may depend on that offset. The zero bound counts exceptions
+and gives no bound for the location of the last one.
+
+The finite presentation and growth estimates build on earlier work.
+Version~3 reports the use of OpenAI Codex in that work.
+
+\paragraph{Author contributions and use of artificial intelligence.}
+Xiao Yichen set the research goals, made the project decisions
+and read the manuscript in full. OpenAI Codex prepared this revision
+and checked selected references and computations.
+\par\emph{AI use reported in aiXiv 2612.10257v3.}\quad
+OpenAI Codex developed the mathematics and wrote the manuscript.
+It also developed and checked the Lean proofs, wrote and ran verification
+programs, reviewed the literature and typeset the paper.
+\par\emph{Related software.} The project in~\cite{checkpoints} credits DeepSeek Flash
+with earlier analysis of input conventions and the canonical-input
+argument, and MiMo with checking statements. These credits apply to
+that software. OpenAI Codex wrote the separate public verification program.
+The local Lean files and test programs described in version~3 are
+not included here. Section~\ref{scope} links to a separate public
+program for selected finite checks.
+
+% Finite identities follow the contribution statement.
+\appendix
+\section{Reconstructing the finite identities}\label{rows}
+The two successor columns are followed by their skips. A dash denotes
+the empty word. The seed column gives $D_q(0),D_q(1),D_q(2)$.
+\begin{center}\small
+\begin{tabular}{rc c rr cc}
+\toprule
+$q$&$w_q$&seeds&$\delta_0$&$\delta_1$&$v_{q,0}$&$v_{q,1}$\\
+\midrule
+ 0 & 01020 & 1, 2, 4 & 11 & 2 & 0 & 01 \\
+ 1 & 10201 & 1, 2, 4 & 12 & 13 & 0 & 02 \\
+ 2 & 02010 & 1, 2, 4 & 14 & 6 & 0 & 01 \\
+ 3 & 20100 & 1, 2, 4 & 15 & 11 & - & 00 \\
+ 4 & 01001 & 1, 2, 4 & 11 & 2 & 0 & 01 \\
+ 5 & 10010 & 1, 2, 4 & 16 & 17 & 0 & 02 \\
+ 6 & 00102 & 1, 2, 4 & 18 & 0 & 0 & 01 \\
+ 7 & 20101 & 1, 2, 4 & 15 & 11 & - & 00 \\
+ 8 & 01010 & 1, 2, 4 & 11 & 2 & 0 & 01 \\
+ 9 & 10102 & 1, 2, 4 & 19 & 20 & 0 & 02 \\
+ 10 & 20102 & 1, 2, 4 & 15 & 11 & - & 00 \\
+ 11 & 10201 & 1, 2, 3 & 21 & 4 & 0 & 02 \\
+ 12 & 20100 & 1, 2, 3 & 22 & 23 & - & 0 \\
+ 13 & 01001 & 1, 3, 5 & 24 & 25 & 0 & 010 \\
+ 14 & 10010 & 1, 2, 3 & 25 & 8 & 0 & 02 \\
+ 15 & 00102 & 2, 4, 7 & 23 & 26 & 01 & 010 \\
+ 16 & 20101 & 1, 2, 3 & 22 & 23 & - & 0 \\
+ 17 & 01010 & 1, 3, 5 & 24 & 27 & 0 & 010 \\
+ 18 & 10102 & 1, 2, 3 & 27 & 0 & 0 & 02 \\
+ 19 & 20102 & 1, 2, 3 & 22 & 23 & - & 0 \\
+ 20 & 01020 & 1, 3, 5 & 24 & 21 & 0 & 010 \\
+ 21 & 20100 & 1, 1, 2 & 6 & 0 & - & 0 \\
+ 22 & 00102 & 2, 3, 6 & 0 & 1 & 01 & 010 \\
+ 23 & 01020 & 2, 3, 6 & 2 & 3 & 01 & 010 \\
+ 24 & 10201 & 2, 3, 5 & 4 & 5 & 02 & 020 \\
+ 25 & 20101 & 1, 1, 2 & 6 & 0 & - & 0 \\
+ 26 & 10201 & 2, 3, 6 & 13 & 28 & 02 & 020 \\
+ 27 & 20102 & 1, 1, 2 & 6 & 0 & - & 0 \\
+ 28 & 10010 & 1, 3, 5 & 29 & 18 & 0 & 020 \\
+ 29 & 20101 & 2, 3, 5 & 23 & 26 & 0 & 00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Use exact finite sets, numbering each new set once on discovery.
+For each pair $(y,F)$ in a set, loop through $(p,e)=(0,0),(1,0),(2,0)$
+if $y=0$, $(0,1)$ if $y=1$, and $(1,1)$ otherwise. Form the array
+$G(q)=F(\delta_e(q))$ on $A_p$. Insert $(p,G)$ in the set keyed
+by the selected entry of $G(I(p))$. The resulting dictionary is
+the entire outgoing row, one edge for each key. Start with the
+singleton of the final type and its label array. For the middle
+graph initialize with all converted starts and replace the inner
+loop by the parent-edge rule in Section 4.
+
+To check a row identity start with a unit mass at its indicated
+start. Send every mass along each outgoing edge and sum at destinations.
+Save through step 54 and form the signed sum with coefficients
+$(p_0,p_3,p_6,p_8,p_9,p_{11},p_{14},p_{17})=(1,-4,5,-1,-2,1,1,-1)$,
+all others zero. For a column identity sum destination values
+at each source, starting with the terminal counts. For determinant
+checks one may use ordinary rational elimination or fraction-free
+elimination with the preceding pivot as exact divisor.
+
+A second calculation can compress the row symbols first. For
+each legal edge $y\stackrel{e}{\longrightarrow}x$ form the table
+$O_y(q)\mapsto O_x(\delta_e(q))$ by iterating over $q\in A_y$.
+Reject two incompatible values at the same key. Compose these
+small maps in the reverse search, starting with identity maps.
+The resulting arrays already represent the endpoint maps $\phi$.
+Minimize only the parent machines, and retain every distinct start
+before the middle construction. For a check on the six middle
+graphs in table order, the edge counts with labels retained are
+\[
+ 86743,\quad34589,\quad20625,\quad28094,\quad23312,\quad10803.
+\]
+Evaluate each signed row by starting with $z_0=e_A$ and iterating
+$z_i=z_{i-1}M+p_i e_A$ through $i=54$, setting $p_i=0$ above
+degree seventeen. At step 53 the numbers of nonzero entries
+over the respective starts are $144,60,36,60,48,24$, all of
+absolute value one. At step 54 all are zero.
+For an independent check on the two basis determinants the
+residues modulo 101 are 3 and 91 respectively.
+\section{An arithmetic consequence and numerical examples}
+The axis calculation gives another way to recover the Smith factors.
+Let $C$ act on value columns as in Theorem~\ref{rank}.
+Since $CK_n=K_{n+1}$ for $n\ge21$, $C$ preserves the common lattice
+$\Lambda=K_n\Z^{11}$. The vectors $C^i e_0$, $0\le i\le10$,
+are an integral basis. After $e_0$ they have leading coordinate
+one successively at positions $10,9,\ldots,1$ with zeros at smaller
+indices, by the superdiagonal ones of $C$. Thus $m=48918063$ kills
+the entire quotient by Theorem~\ref{pulse}, and the order of $e_0$
+shows that $m$ is its exponent. The product of all remaining
+invariant factors is $440262567/m=9$. They divide $m$, which is
+divisible by three exactly once. The only possible list is eight ones followed by $3,3,m$.
+
+Here is the first simultaneous measurement on the recurrence tail.
+The last column gives $D_k(21)$ for each size, obtained by integer
+elimination on the leading submatrices of $K_{21}$.
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$k$&order&$D_k(21)$&$k$&order&$D_k(21)$\\
+\midrule
+1&11&21279&7&330&$-104145843879$\\
+2&55&$-837874$&8&165&86555751652\\
+3&165&$-8253444091$&9&55&7884099864\\
+4&330&$-11847507212$&10&11&$-4175651196$\\
+5&462&3190073544&11&1&$-440262567$\\
+6&462&34079163140&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+These initial signs need not persist at odd sizes. For example,
+the size-five determinant is first negative on this tail at $n=25$
+and is eventually positive by Theorem~\ref{obs}.
+
+\begingroup
+\raggedright\small
+% References follow the contribution statement.
+\begin{thebibliography}{99}
+
+\bibitem{he}
+Zixuan He.
+\newblock Exact minimal automata for shifted {Tribonacci} words.
+\newblock World Research State, WRS-P006010-v1, 10 December 2026.
+  \href{https://worldresearchstate.com/research/papers/WRS-P006010/v/1/}{Version record}
+  and \href{https://worldresearchstate.com/research/papers/WRS-P006010/v/1/paper.pdf}{PDF},
+  pp.~3--5. The PDF has SHA-256 prefix \texttt{d2b96c5c5318659d}.
+\bibitem{linear}
+Delaram Moradi, Narad Rampersad, and Jeffrey Shallit.
+\newblock Complexity of linear subsequences of {Fibonacci}-automatic sequences.
+\newblock arXiv:2603.21645v1. \url{https://arxiv.org/abs/2603.21645v1}, 2026.
+\bibitem{word}
+Hamoon Mousavi and Jeffrey Shallit.
+\newblock Mechanical proofs of properties of the {Tribonacci} word.
+\newblock arXiv:1407.5841v2. \url{https://arxiv.org/abs/1407.5841v2}, 2014.
+\bibitem{moradi}
+Delaram Moradi.
+\newblock State complexity of linear relations and linear subsequences of
+  automatic sequences.
+\newblock Thesis, University of Waterloo, 2026.
+  \url{https://uwspace.uwaterloo.ca/items/a27e121a-60a5-4fb0-8eec-6181f51164f1}.
+\bibitem{fib}
+Delaram Moradi, Pierre Popoli, Jeffrey Shallit, and Ingrid Vukusic.
+\newblock State complexity of shifts of the {Fibonacci} word.
+\newblock arXiv:2603.18858v1. \url{https://arxiv.org/abs/2603.18858v1}, 2026.
+\bibitem{first}
+Ranbaixin.
+\newblock Exact state complexity of the first 33 shifts of the {Tribonacci}
+  word.
+\newblock PALOMAR, version 1.
+  \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000104&version=1},
+  2026.
+\newblock Formal specification and finite certificates.
+\bibitem{lower}
+Ranbaixin.
+\newblock State lower bounds for positive shifts of {$d$}-bonacci words.
+\newblock PALOMAR, version 1.
+  \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000066&version=1},
+  2026.
+\newblock \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci}{Source used for the registration}.
+\newblock Earlier development at
+  \url{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/799bb94c8b328742e587af421b0512d4c7c12bcc}.
+\bibitem{adjacent}
+Ranbaixin.
+\newblock Six exact live-state counts for shifted {Tribonacci} words.
+\newblock PALOMAR, version 1, 2026.
+  \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000205&version=1}.
+\bibitem{places}
+Ranbaixin.
+\newblock \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/AdditionalShifts.lean}{\texttt{AdditionalShifts.lean}},
+  theorem \texttt{Tribonacci.six\_additional\_shifts}.
+\newblock \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/releases/tag/automata-supplement-v1}{\texttt{automata-supplement-v1}},
+  20 December 2026.
+\bibitem{checkpoints}
+Ranbaixin.
+\newblock Two exact shifts and a place-value bound for $d$-bonacci words.
+\newblock Lean sources,
+  \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints}{version \texttt{5.5.0-rc.590fb20fc8}, commit \texttt{2fccc19a45}}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

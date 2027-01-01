@@ -1,0 +1,974 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[textwidth=159mm,top=28.5mm,bottom=26.5mm,includefoot,footskip=8mm]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Short alphabets for prescribed periods of coded substitutions and the cost of one-bit comparisons},pdfauthor={Xiao Yichen}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8cm}{\Large Short alphabets for prescribed periods of coded substitutions}\\[4pt]
+{\large and the cost of one-bit comparisons}}
+\author{Xiao Yichen}
+\date{\small Revision of \href{https://aixiv.online/pdf/2612.10256v4}{aiXiv 2612.10256v4}\quad$\cdot$\quad 1 January 2027\\[2pt]
+This article and its \LaTeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Preserve mathematical symbols when extracting text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+\fi
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+\begin{abstract}
+For a uniform substitution on $n\ge2$ letters, a coding partitions
+the letters at each level according to equality of the coded blocks.
+We prove that the least eventual period is the order of an element
+of $\mathrm{GL}(n-1,\mathbb Z)$. For systems with a fixed start
+and no reachability requirement, uniformly in the width $k\ge2$,
+the logarithm
+of the maximum number of distinct partitions differs from the logarithm
+of the maximum permutation order on $n-1$ letters by
+$O((\log\log n)^2)$. This rules out exponential growth in
+Question~13 of Nicolas and Pritykin. We also minimize the alphabet
+size for prescribed periods. For an odd period $P>1$, let $s$ count its prime factors of exponent one and $h$ those of higher exponent. Without a designated start, at width $k\ge2$ put $g=\max(1,\lceil s/k\rceil)$. If $h\le(k-2)g$, the minimum is $g+\sum_{p^a\parallel P}\varphi(p^a)$. The lower bound holds whenever $P$ divides the period.
+At $s=k$ and $h=k-2$, a strongly connected system with a binary coding
+attains this minimum. Folded cycles extend the range when fewer slots
+are occupied. At width two, alternating increments also give a strongly
+connected three-prime family. For an unknown system on $n$ letters,
+the worst-case cost of recovering the onset and period by one-bit level
+comparisons differs by $O(\log n)$ from the cost of identifying an odd
+integer by divisibility tests when its maximal prime-power factors sum
+to at most $n$. The reduction remains valid with a fixed start, two
+colours and strong connectivity. We estimate the logarithm of the number
+of attainable onset-period pairs to within $O(\log n)$ and isolate the
+contribution of prime squares.
+\end{abstract}
+
+\section{The model and the minimum}
+
+Let $X$ consist of $n$ letters. A substitution of width $k$ is a list of maps $T_j:X\to X$. The image of $x$ is their ordered list of values at $x$. Write $xw$ for the result of reading a word of column indices from left to right. For a coding $c$ to any colour set, let $E_t$ compare the lists obtained after $t$ iterations followed by $c$. We keep the labels in $X$. Equal block lengths give
+\[
+ x E_t y\iff (\forall |w|=t)\ c(xw)=c(yw),
+ \qquad E_{t+1}=\bigcap_j T_j^*E_t .
+\]
+Here pullback applies the map to both letters. Deterministic evolution on a finite set gives a unique onset $b$ and least positive eventual period $L$. Indeed the states before the first repeated state are distinct, and from the earlier occurrence onwards the intervening segment cycles. For $e>0$,
+\begin{equation}\label{eq:law}
+ E_t=E_{t+e}\iff t\ge b\ \text{ and }\ L\mid e .
+\end{equation}
+A fixed start is a letter $z$ with $T_0z=z$. Reachability from $z$ means that every letter occurs in some iterate of $z$. Strong connectivity means this holds from every letter. We take $n\ge1$ and $k\ge2$, so a fixed start is prolongable. A requirement of a fixed start imposes no uniqueness condition. Without it we allow fixed letters.
+
+Nicolas and Pritykin~\cite[Question 13]{np} ask whether a single
+system can produce exponentially many distinct relations as $n$
+grows. Their morphism has a fixed start, the coding uses at most $n$
+colours and all letters are retained. Their extension to words is
+determined by the relation on letters. By \eqref{eq:law} the number
+of relations is $b+L$. We show in Theorem~\ref{th:total} that its
+maximum has logarithm asymptotic to $\sqrt{n\log n}$, with a sharper
+comparison to permutation orders. There is no exponential growth
+in $n$. Describing the whole orbit for each given system is a
+separate question.
+
+For odd $P>1$ put
+\[
+ F(P)=\sum_{p^a\parallel P}p^{a-1}(p-1),\qquad
+ s=\#\{p:p\parallel P\},\qquad h=\#\{p:p^2\mid P\}.
+\]
+All sums indexed by $p$ use primes. Let $\epsilon=1$ if a fixed start is required and $0$ otherwise. Set $g=\max(1,\lceil(s+\epsilon)/k\rceil)$.
+
+\begin{theorem}\label{th:main}
+Every system with $P\mid L$ satisfies $n\ge F(P)+g$. If
+\begin{equation}\label{eq:range}
+                      h\le (k-2)g,
+\end{equation}
+equality is possible with $L=P$ and both binary colours used. This minimum imposes no reachability condition. For $g=1$ the construction is strongly connected and has onset at most two.
+
+If $s\le k$ and $h\le k-2$, the same minimum holds when a letter
+$z$ must reach every letter. For $\epsilon=1$ this very $z$ must
+satisfy $T_0z=z$. In the case $s=k$ and $\epsilon=1$ the construction
+with an extra start has two strongly connected components.
+\end{theorem}
+
+A single group can hold $k$ primes of exponent one and $k-2$ further prime powers, even when each short prime exceeds all the heights $p^{a-1}$ used for higher powers. The construction shares columns between the two kinds of cycles. Section~\ref{sec:fold} gives a further range by varying the construction from group to group. For $g>1$ the disjoint union has no point from which all groups can be reached.
+
+\paragraph{Related work.}
+We use the equivalences of Nicolas and Pritykin~\cite[Section 4.1]{np}.
+Exact-length languages on pairs connect the problem with unary
+automata~\cite{to}. Our dimension bound uses the same cyclotomic
+cost that occurs in the study of torsion in integral linear groups
+by Levitt and Nicolas~\cite{ln}. The column maps here can be singular
+and need not commute. Our use of products of prescribed length
+concerns the eventual period of their spans. Related problems ask
+when such a span is the full matrix algebra~\cite{jc} or how short
+representatives can be in a finite matrix semigroup~\cite{matrix}.
+
+Earlier work~\cite{cycles} gives the repeat law, bounds on $b,L$, and a realization of any permutation order on $m\ge1$ symbols using $m+1$ letters with both colours and a reachable fixed start. The solver in \cite{orbits} computes the parameters, gives a finite certificate and uses at most $T+M(M+1)/2$ comparisons with $T,M$ as in Section~\ref{sec:questions}. Here we study the optimal worst-case number of comparisons when the substitution and coding are hidden.
+
+The same level relations occur in the study of input
+order~\cite{input}, where they control automaton sizes for comparing
+aligned factors. Here the resources are letters and comparison queries.
+
+Unpublished working notes in this project supplied arguments on scalar twists, the odd totient cost for exact periods, folded cycles, a binary construction under $B>(p-1)a$ in the notation of Section~\ref{sec:binary}, common onsets and the leading entropy constant. We give self-contained arguments, extending the cost to selected divisors with a column count and giving a two-way reduction of the query problem. We make no priority claim.
+
+\section{A dimension bound with a column count}\label{sec:lower}
+
+We work on the rational space of functions on $X$ modulo constants. Let $X_j$ denote pullback by $T_j$, and $A_m$ the span of all products of length $m$ after extending scalars to $\overline{\Q}$. The sets of products come from a finite monoid and evolve deterministically. Thus the spaces have a least eventual period $q$. Testing evaluation differences on $A_m$ applied to the colour indicators recovers $E_m$, so $L\mid q$.
+
+We first work more generally with any tuple of rational matrices
+of size $l\ge1$ for which the spans $A_m$ of products of length $m$
+are eventually periodic with least period $q$. This condition
+is substantive. With the single generator $\operatorname{diag}(1,2)$
+the successive spans are distinct lines. For the column maps
+$l=n-1$ when $n\ge2$. Define
+\[
+  C_0(N)=\sum_{\substack{p^a\parallel N\\p^a>2}}\varphi(p^a).
+\]
+In particular $C_0(1)=C_0(2)=0$ and $C_0$ agrees with $F$ on odd
+integers. We prove $C_0(q)\le l$. After that we return to column
+maps to obtain the extra cost in Theorem~\ref{th:main}.
+
+\subsection{Detecting the length period}
+
+Make $\overline{\Q}^{\,l}$ a module over the free unital $\overline{\Q}$-algebra by letting its $k$ generators act by the matrices $X_j$. A simple composition factor is active if some generator acts nontrivially. All inactive factors have the same type, a line with zero actions. A twist by $z\in\mu_q$ multiplies every generator by $z$. It preserves the submodules. Group the active simple types occurring in the module according to equivalence under these twists. For each group $G$ let $D_G$ be the order of the subgroup generated by all twists taking an occurring type in $G$ to an occurring type there, including itself.
+
+\begin{lemma}\label{lem:twist}
+The least common multiple of the $D_G$ is $q$, with empty lcm one.
+\end{lemma}
+\begin{proof}
+Write $D$ for this lcm. Suppose $q>1$. In every twisted module prescribe the scalar $z^D$ on all active simple factors and zero on the inactive ones. If twisting active types $S,T$ by $z,w$, respectively, gives
+isomorphic factors, twisting $S$ by $z/w$ gives $T$. Hence the order
+of $z/w$ divides $D_G$ for their group and thus divides $D$.
+It follows that $z^D=w^D$. An inactive type remains inactive, so
+the prescription is consistent on all simple types.
+
+There exists a free polynomial $B$ realizing the prescriptions. Indeed Burnside's matrix algebra theorem~\cite[p.~1]{yahaghi} makes the algebra on each simple a full matrix algebra. Its annihilator is maximal two-sided, and different types have distinct annihilators by uniqueness of the simple type of a full matrix algebra. For each ideal take a product of elements of the others, each congruent to one modulo the chosen ideal. Linear combinations give the required scalars.
+
+Use univariate polynomial interpolation modulo $T^l$ and $(T-\lambda)^l$ for the distinct nonzero prescribed values. Choose polynomials in $B$ called $a,u$, both zero modulo the former power and with respective residues $1,\lambda$ modulo the latter powers. On the twist by $z$ the diagonal blocks of $B$ along a composition series are scalar with values in $\{0,z^D\}$. Thus $B(B-z^D)$ lowers this series and $B^l(B-z^D)^l=0$. The polynomial for $u-z^D a$ is divisible by $T^l(T-z^D)^l$, so $u=z^D a$ on the whole module, including nonsplit extensions. Also each $(1-a)X_j$ acts by zero on each composition factor, so any product of $l$ such expressions vanishes.
+
+For a word of length $m\ge l$, insert $1-a$ before each of its first $l$ generators. Expand the zero product and express the original word as a signed sum of terms with at least one $a$ inserted. Replace the first insertion in each term by $u$. In twist $z$ the result evaluates to $z^{m+D}$ times the original untwisted operator. Average with weights $z^{-m-D}/q$ to recover the original operator.
+Each homogeneous component of degree $j$ has $j\ge m$ and receives
+the multiplier
+\[
+  \frac1q\sum_{z\in\mu_q}z^{j-m-D}=
+  \begin{cases}
+    1 & j\equiv m+D\pmod q,\\
+    0 & \text{otherwise}.
+  \end{cases}
+\] For $m$ in the periodic tail this gives $A_m\subseteq A_{m+D}$. Iterating around the residues gives equality, so $q\mid D$. The reverse divisibility is immediate.
+\end{proof}
+
+\subsection{An affine estimate including the power of two}
+
+For positive integers $x,y$ we use
+\begin{equation}\label{eq:mul}
+              C_0(xy)\le x\max(1,C_0(y)).
+\end{equation}
+It suffices to multiply by a prime $p$ at a time.
+If $C_0(y)=0$, then $y=1$ or $2$ and the new cost is at most $p$.
+Otherwise $C_0(y)\ge2$. Increasing the exponent of a prime already
+contributing to the cost multiplies its contribution by $p$.
+A new prime contributes at most $p-1$. Raising $2$ to $4$ adds
+two, also within the stated bound.
+
+\begin{lemma}\label{lem:affine}
+Let a group of affine permutations of $\Z/m\Z$ preserve a nonempty
+set of $N$ points whose differences generate the additive group.
+If the multiplier image has index at most $v$ in the unit group,
+then $vN\ge C_0(m)$.
+\end{lemma}
+\begin{proof}
+Quotient by the subgroup of pure translations, of order $d$.
+The set is a union of full cosets and gives $N/d$ points modulo
+$m/d$ whose differences still generate. Reduction of units is
+onto, so the index cannot increase. The induced group is abelian
+since commutators are translations. A proof in the abelian case
+therefore suffices by \eqref{eq:mul} and $vN/d\ge1$.
+
+In that case split the prime-power components into $I$, where some
+multiplier differs from one modulo the prime, and the rest $J$.
+Let $V$ be the multiplier image on $I$, $K$ the kernel of this
+map from the affine group, and $W$ the multiplier image of $K$
+on $J$. The full multiplier image has order $|V||W|$. The indices
+$v_I,v_J$ of $V,W$ in the corresponding unit groups thus satisfy
+$v_Iv_J\le v$. Each projection $W_p$ lies in the principal units,
+a $p$-group. Their orders are pairwise coprime, so
+$W=\prod_{p\in J}W_p$.
+
+We allocate each nonzero cost to one or two full orbits of the
+preserved set. A component of modulus two carries no cost.
+For $p^a$ in $I$, a map whose multiplier differs
+from one modulo $p$ has a unique fixed point on this component,
+common to all maps by commutativity. Some point of the set differs
+from it by a unit. Allocate this component to the orbit of that
+point. A map stabilizing its $K$-orbit has trivial multiplier here,
+since composing with a member of $K$ makes it fix that point.
+
+For a component in $J$ let $H$ be the projected affine image of $K$.
+It is a $p$-group with multiplier image $W_p$. If $W_p$ is cyclic,
+lift a generator to $H$. Choose two projected points differing by a
+unit. Their orbit lengths under the lift are powers of $p$.
+The larger length returns both and hence kills the multiplier.
+The $H$-orbit of the corresponding point has size divisible by
+$|W_p|$, and its size divides the size of the original $K$-orbit
+by equivariance. Allocate this component to the enclosing full orbit.
+
+\paragraph{The noncyclic case.}
+Only $2^a$ with $a\ge3$ can remain. Some map $y\mapsto uy+c$ of
+$H$ has $u\equiv3\bmod4$, since the units congruent to one modulo
+four are cyclic (powers of $5$, by successive squaring).
+If $c$ is odd, any map in $H$ fixing a point also fixes its image
+under this map. The two points differ by a unit, so the stabilizer
+is trivial. We may allocate the component as before.
+
+If $c$ is even, move the origin to a fixed point of this map, using
+$\gcd(u-1,2^a)=2$. Commutativity now forces every translation
+part in $H$ to be zero or $2^{a-1}$. Take an odd point in the
+translated set. Its stabilizer has order at most two, since its
+multiplier is determined by its translation part. If its orbit
+has size at least $|W_2|$, divisibility follows as both are powers
+of two. Otherwise $|H|=|W_2|$, and the stabilizer contains
+\[
+                y\longmapsto(1+2^{a-1})y+2^{a-1}.
+\]
+The multiplier projection is injective. If a multiplier had order
+at least four, an even power would be a nontrivial involution
+congruent to one modulo four, necessarily $1+2^{a-1}$ by factoring
+$u^2-1$ for an involution $u$. But every even power in $H$ has
+zero translation part. Hence every multiplier squares to one.
+There are at most four such units, as one of $u-1,u+1$ is divisible
+by exactly one factor of two. Noncyclicity forces $|W_2|=4$.
+
+On this component the displayed map fixes exactly the odd residues.
+It lifts to a member of $K$ commuting with the whole group. Hence
+each projected group element preserves the fixed set and its complement.
+Both parities occur by the hypothesis on differences, so an odd point
+and an even point represent different full orbits. The chosen odd
+point has $H$-orbit size two, and every even point moves under the
+displayed map. Both $K$-orbit sizes are therefore divisible by
+$2=|W_2|/2$. Allocate half of $\varphi(2^a)$ to each full orbit.
+
+\paragraph{Summing the allocations.}
+For each full orbit $O$, denote its allocated components by
+$I_O,J_O$, recording a half by $e_p=2$ and a full allocation by
+$e_p=1$. The number of $K$-orbits in $O$ is at least
+$|\mathrm{pr}_{I_O}V|$ by the stabilizer test above. Indeed, the
+stabilizers of these $K$-orbits coincide because the acting group is
+abelian. The $K$-orbits have a common size by normality, divisible by
+$\prod_{p\in J_O}(|W_p|/e_p)$.
+Projecting the unit groups cannot increase either index. Thus
+\[
+ v|O|\ge
+ \prod_{p\in I_O}\varphi(p^a)
+ \prod_{p\in J_O}\frac{\varphi(p^a)}{e_p},
+ \qquad p^a\parallel m \text{ in each factor}.
+\]
+Every assigned cost, including a half when used, is at least two.
+Their product bounds their sum. Summing over all $O$ proves the lemma.
+\end{proof}
+
+The split can be necessary in this orbit argument. Modulo eight
+the maps $y\mapsto -y$ and $y\mapsto 5y+4$ generate an abelian
+group with all four multipliers. The invariant set
+$\{0,4,1,7\}$ has generating differences and two orbits of size two.
+
+\subsection{Charging selected divisors}
+
+\begin{proposition}\label{prop:length}
+For rational $l\times l$ matrices whose exact-length product spans
+have least eventual period $q$, every divisor $D$ of $q$ satisfies
+$C_0(D)\le l$.
+\end{proposition}
+\begin{proof}
+
+Conjugation permutes the occupied types with multiplicity and their twist groups by rationality and Jordan--Hölder. One may use a finite Galois extension containing $\mu_q$ and a basis adapted to the composition series. Extend its automorphisms to the algebraic closure. The induced permutation is independent of the extensions since all the factor matrices are defined over that field.
+
+Assign each full power $p^a\parallel D$ to one Galois orbit of groups with $p^a\mid D_G$, possible by Lemma~\ref{lem:twist}. Let $R$ be the product assigned to a given orbit. Let $v$ count its groups, $N$ count distinct occupied types in a representative group, $m$ be their common dimension and $d$ the size of the self-twist subgroup of a type. The orbit uses at least $vNm$ dimensions.
+
+We have $m\ge d$. An intertwiner with a primitive $d$th root twist satisfies $JX_j=\zeta X_jJ$ on the simple. Starting with an eigenvector of $J$, some generator always gives a nonzero image, since a vector killed by all generators spans an inactive submodule. The successive first $d$ eigenvalues are distinct.
+
+Put $d_0=\gcd(d,R)$. Index types by twists from a base type, modulo self-twists. The occupied indices include zero and generate a cyclic group of order $D_G/d$. Project to order $R/d_0$. This is possible since for every prime $p$,
+\[
+ v_p(R/d_0)=\max(0,v_p(R)-v_p(d))\le v_p(D_G/d).
+\]
+The projected set has at most $N$ points and its differences still generate. The stabilizer of the representative group acts affinely on the indices. Conjugating the base type gives the translation, and conjugating roots of unity gives the multiplier. This action descends through the cyclic quotient. The stabilizer has index $v$, and the full Galois group maps onto the cyclotomic group. Reduction on units is onto, so the multiplier image after projection has index at most $v$. Lemma~\ref{lem:affine} and \eqref{eq:mul} yield
+\[
+                 C_0(R)\le d_0\max(1,C_0(R/d_0))\le vNm .
+\]
+The products assigned to different orbits are coprime. Additivity
+gives $C_0(D)\le l$.
+\end{proof}
+
+\subsection{The column surcharge for an odd divisor}
+
+Return to $l=n-1$ and use the preceding assignment with $D=P$.
+Now $C_0(R)=F(R)$ for every assigned product. The statement for
+$n=1$ is vacuous since $L=1$.
+
+Call the orbit visible in column $j$ if the column on one type has a nonzero eigenvalue. This holds then on every type by twisting and conjugation. The nonzero spectrum of a column on functions modulo constants is the permutation spectrum on cyclic letters with one copy of one deleted. All remaining letters give a nilpotent block by distance to the cycles. A scalar twisting one occupied type to another is a ratio of nonzero eigenvalues in any visible column, including for self-twists. Hence $R$ divides the lcm of cycle lengths in each such column.
+
+For positive odd $w$ let $C(w)=F(w)+s_w$, where $s_w$ counts the primes of exponent one and $F(1)=s_1=0$. For odd $x>1$ and positive odd $y$ we claim
+\[
+                 C(xy)\le x\max(1,F(y)).
+\]
+For $y=1$ the individual costs are at most the corresponding prime powers, whose sum is at most their product. For $y>1$ first take $x$ to be a prime $r$. If $r\mid y$, its new contribution is $r$ times its old totient, with no surcharge. Every other contribution including any surcharge is at most $r$ times its old totient. For $r\nmid y$ we have $C(ry)=F(y)+s_y+r\le rF(y)$ since $s_y\le F(y)/2$, $F(y)\ge2$ and $r\ge3$. Iterate using $F\le C$.
+
+An orbit invisible in every column has $m\ge2$ by activity. If $d_0=1$, its dimension is at least $2F(R)\ge C(R)$. Otherwise use the claim with $x=d_0$ and $y=R/d_0$, together with the affine estimate and $m\ge d_0$. This gives at least $C(R)$ dimensions in either case.
+
+Let $u$ count singleton factors assigned to globally invisible orbits and $s_j$ those assigned to orbits visible in column $j$. The cyclic letters in that column number at least the sum of the assigned visible prime powers, plus $\epsilon_j$ for a required fixed point there. Indeed each power divides some cycle length, and the powers allocated to one cycle have sum at most their product. A required loop uses a separate letter. Additional fixed letters need no assumption here. In fact each contributes another cyclic letter outside the allocated cycles.
+Write $V_j$ for the total dimension of the orbits visible in column $j$,
+counted with multiplicity, and $c_j$ for its number of cyclic letters.
+Let $P_j$ be the product of the powers assigned to these orbits.
+A composition series gives a block triangular matrix, so all $c_j-1$
+nonzero eigenvalues counted with multiplicity lie in these blocks.
+With $\epsilon_j=\epsilon$ for the first column and zero elsewhere,
+\[
+ V_j\ge c_j-1\ge F(P_j)+s_j+\epsilon_j-1,\qquad
+ (n-1)-V_j\ge F(P/P_j)+u .
+\]
+The second inequality uses only orbits invisible in this column.
+The surcharge $u$ comes entirely from orbits invisible in every column.
+Adding gives
+\[
+ n-F(P)\ge u+s_j+\epsilon_j .
+\]
+Here $p^a-\varphi(p^a)=p^{a-1}$ supplies one unit for each visible singleton. Since $\sum_j s_j\ge s-u$, summing gives $k(n-F(P))\ge s+(k-1)u+\epsilon$. The dimension estimate alone gives $n\ge1+F(P)$. Together these prove the lower bound of Theorem~\ref{th:main}.
+
+\section{Sharing columns between short and long cycles}\label{sec:construction}
+
+\subsection{A system of coordinate lines}
+
+Use columns $A,J,B_1,\ldots,B_{k-2}$. For each column $j$ take a coordinate $x_j$ modulo $q_j$, where $q_j$ is one or at least three. Modulus one denotes the zero group. For $1\le i\le m\le k-2$ take $H_i\ge3$ further coordinates $x_{i,r}$, $0\le r<H_i$, of modulus $p_i\ge2$. All moduli in this construction may be composite. Arithmetic on a coordinate is always in its own group.
+
+Start with the zero vector. The following instructions specify full coordinate lines by giving the one free coordinate and the other entries which may differ from zero. Include the lines even for modulus one, when they consist of one point. In rows with index $i$ we write $H=H_i$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Line & Free coordinate & Other assignments\\
+\midrule
+$A$ or $J$ & $x_A$ or $x_J$, respectively & none\\
+$E_{i,0}$ & $x_{i,0}$ & $x_J=1$\\
+$B_i$ for $i\le m$ & $x_{B_i}$ & $x_J=1,\ x_{i,0}=-1$\\
+$B_i$ for $i>m$ & $x_{B_i}$ & $x_J=1$\\
+$E_{i,1}$ & $x_{i,1}$ & $x_J=1,\ x_{i,0}=-1,\ x_{B_i}=1$\\
+$E_{i,r}$ for $2\le r<H$ & $x_{i,r}$ & $x_A=r-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take the union as the alphabet. Starting from zero and adding lines in the table order, each meets the preceding union in exactly its point of free coordinate zero. The preceding union has that coordinate zero everywhere. Consequently the size is
+\begin{equation}\label{eq:size}
+                1+\sum_j(q_j-1)+\sum_i H_i(p_i-1).
+\end{equation}
+
+For a step $x\mapsto y$ in column $j$, put $y_j=x_j+1$. If $j=B_i$ put $y_J=1$. All remaining entries are zero except those prescribed by the following rules.
+\begin{align*}
+ y_{i,r}&=x_{i,r-1} &&(j=A,\ 2\le r<H_i),\\
+ y_{i,0}&=x_{i,H_i-1} &&(j=J,\ 1\le i\le m),\\
+ y_{i,0}&=-1,\quad y_{i,1}=x_{i,0}+1 &&(j=B_i,\ 1\le i\le m).
+\end{align*}
+Thus a turn on the long cycle reads $JB_i A^{H_i-2}$ starting just before arrival at position zero. The entry $-1$ places the $B_i$ line at the point of $E_{i,0}$ which will give zero on $E_{i,1}$. It is this placement that permits simultaneous use of column $B_i$.
+
+\begin{lemma}\label{lem:transport}
+The column maps preserve the alphabet. Each short line $j$ rotates under $j$ and collapses under every other column. Each long line moves bijectively to its successor under the designated arrival column and collapses under any other choice. The system is strongly connected. Column $j$ has a fixed point exactly when $q_j=1$.
+\end{lemma}
+\begin{proof}
+Column $A$ takes $E_{i,1}$ to $E_{i,2}$ with $x_A$ changing from zero to one, and the subsequent lines up to the last advance with their attachment values increasing by one. All other points go to the $A$ line. Column $J$ sends each last line to $E_{i,0}$ since the input there has $x_J=0$. All other points go to the $J$ line. For $B_i$ with $i\le m$, the inputs on $E_{i,0}$ have $x_{B_i}=0$ and go to $E_{i,1}$. An input with $x_{i,0}=-1$ goes to the $B_i$ line. Every remaining input has $x_{i,0}=x_{B_i}=0$ and goes to $E_{i,1}$. Unused $B_i$ columns map into their short line. The formulas now give the stated actions on every free coordinate.
+
+From anywhere a sufficiently long run of $A$ reaches its short line and hence zero. From zero repeated $J$ visits the $J$ line, including the point with $x_J=1$. This is on every $E_{i,0}$. A full turn adds one, giving the entire line and then every subsequent line. The $B_i$ lines can be entered at their attachments and traversed by $B_i$. The line $A$ is reached directly. Finally column $j$ adds one to $x_j$. If $q_j=1$ its short line is a fixed point, and otherwise no point is fixed.
+\end{proof}
+
+\subsection{Binary observation and exact least period}
+
+Give each letter the parity of the following number,
+\[
+       \#\{j:x_j=1,\ q_j>1\}+\#\{i:x_{i,1}=1\}.
+\]
+Along each counted line all other summands are constant. Thus both colours occur whenever \eqref{eq:size} exceeds one. For a line with modulus $d$ a singleton test compares the truth values of $x_e=a$ on two input letters. A test pulled back through all columns and intersected becomes the single test on the predecessor line with phase translated back. Every wrong column has constant output in the tested coordinate.
+
+\begin{lemma}\label{lem:tests}
+For all $t\ge2$ and $e\ge0$, $E_t=E_{t+e}$ if and only if $e$ is a multiple of every $q_j$ and every
+\begin{equation}\label{eq:period}
+                  D_i=\begin{cases}
+                         H_i & p_i=2,\\
+                         H_i p_i & p_i\ge3 .
+                       \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+At length two the only path preserving variation in a marked short coordinate $j$ is $jj$. For a marked long coordinate $(i,1)$ it is $JB_i$. All these paths are distinct. Thus no two nonconstant summands can cancel on a given path. Equality at level two is the intersection of the singleton tests $x_j=-1$ for $q_j>1$ and $x_{i,H_i-1}=0$ for the long cycles. This is the base of an induction using the pullback rule above.
+
+Each test moves back one line at each step, decreasing its marked phase by one per full turn. Tests on different coordinates can be distinguished by varying one free coordinate on its line. In particular the full relation on that line sees exactly the test placed there, or is universal if none is placed there. For modulus at least three, two different singleton tests on the same line give distinct partitions, as can be seen by comparing one singleton with a third phase. For modulus two either test gives the discrete partition. These facts give precisely \eqref{eq:period} and the short moduli, in both directions.
+\end{proof}
+
+With all short moduli nontrivial and $m>0$ the onset is exactly two. At level one the restrictions to $E_{i,0}$ and $B_i$ both have a nonconstant test, on the same column $B_i$. The lines meet at $x_{i,0}=-1$, $x_{B_i}=0$. Take a point on each line changing its test from the value at this intersection. The two points agree at level one, since each flips only that same bit. The individually transported tests separate them at level one plus any positive common multiple. Equation~\eqref{eq:law} excludes an earlier onset.
+
+\subsection{Several groups and start conditions}
+
+Distribute the $s$ primes of exponent one among $g$ groups with one short modulus per column per group, reserving the first column of the first group if required. Give unused slots modulus one. Distribute the $h$ remaining prime powers among the groups, at most $k-2$ per group. For $p^a$ take $H=p^{a-1}$ and phase modulus $p$. These choices are possible by \eqref{eq:range}. The disjoint union has $F(P)+g$ letters. The restrictions already force every eventual period to be a multiple of $P$.
+
+Every word $w$ of length $P$ acts idempotently on this disjoint union. In each group follow an output coordinate backwards through $w$. The first mismatch makes it independent of the input. Without a mismatch a short coordinate returns to its original value since $q_j\mid P$. A long coordinate returns to the same position after $P/H_i$ turns with zero net phase increment since $H_ip_i\mid P$. Thus each output coordinate is constant on its group or unchanged, and $xww=xw$.
+
+For $t\ge P$ duplicate the final $P$ symbols of a word distinguishing a pair at length $t$. This preserves both endpoints, even across groups. Hence $E_{t+P}\subseteq E_t$. These finite relations stabilize along each residue class, giving eventual period $P$. The proof requires full phase turns. At $H=3$, $p=2$ and all short moduli one, $AJB_1$ changes the phase at position one by one. Duplicating that word need not preserve an endpoint, even though the partition period is three.
+
+For the reachability assertion only $s=k$ and $\epsilon=1$ remains. Take one group with every short slot occupied. Add a letter $z$ of colour zero fixed by $A$ and sent to the old zero vector by every other column. The new size is $F(P)+2$. By Lemma~\ref{lem:transport}, $z$ reaches all letters. No old letter reaches $z$, and the old group has no fixed letter in any column. This construction gives exactly one fixed point for the first column.
+
+To preserve both endpoints of a word of length at least $2P$, write its first two blocks of length $P$ as $u,v$. If $u=A^P$, duplicate $u$, which acts idempotently also on $z$. Otherwise $u$ sends the enlarged alphabet into the old group, so duplicate $v$. Again $E_{t+P}\subseteq E_t$ for sufficiently large $t$. The old group forces $P$ to divide every eventual period, completing Theorem~\ref{th:main}.
+
+\begin{corollary}\label{cor:strong}
+For $s=k$, $h\le k-3$ the fixed-start minimum $F(P)+2$ is attainable even with strong connectivity.
+\end{corollary}
+\begin{proof}
+Replace a short prime modulus $q$ by a long cycle of height $q$ and modulus two. The cost rises from $q-1$ to $q$, and $h+1\le k-2$. Lemma~\ref{lem:tests} retains exactly the factor $q$. Order the vacated short slot first. Lemma~\ref{lem:transport} supplies a fixed point and strong connectivity. This proof uses only one group.
+\end{proof}
+
+\begin{example}
+At width three take short moduli $5,7,11$ and one long cycle of height three and modulus three. The period is $3465=3^2\cdot5\cdot7\cdot11$. The minimum is $1+4+6+10+6=27$, or $28$ with a fixed start, even if reachability from that start is required. For a multigroup example, take $k=3$, five short primes $7,11,13,17,19$ and the two squares $9,25$. With a fixed start and no reachability condition the minimum is $2+62+6+20=90$.
+\end{example}
+
+\subsection{Folded cycles and low occupancy}\label{sec:fold}
+
+Here is a second way to use the columns, adapted from the folded-cycle construction in the working notes. A group may have at most $k$ cycles. Give each a distinct ordinary column. A cycle of height $H=1$ or $H\ge3$ has positions $0,\ldots,H-1$ of modulus $p\ge3$. All positions use the ordinary column for arrival except position one, if present, which uses any different column. On a match copy the cyclic predecessor, adding one only at position zero. On a mismatch reset to zero. Take all states reachable from the zero vector, including zero. An empty group has just that vector.
+
+Consider two distinct positions with indices $r\le i$, possibly on
+different cycles. Their backwards readings differ within $i+1$ steps. On different cycles the symbols at offset $r$
+differ unless $i=r+1$. In that case use offset $r+1$, where the
+reading from $r$ has wrapped to its last position, which cannot be
+position one. On the same cycle with $0<r<i$ use offset $r-1$,
+and with $0=r<i$ use offset $i-1$.
+
+A nonzero entry at $r$ needs at least $r+1$ matching arrivals. The highest nonzero position is therefore unique, and its matching suffix fixes every lower entry by mismatch. Conversely, take full turns ending at zero position and advance another $r$ steps to realize any nonzero value at $r$. Other entries at least as high vanish by mismatch or insufficient history. This counts exactly $1+\sum_i H_i(p_i-1)$ states. From any state, sufficiently many turns ending at a chosen zero position, with the number adjusted modulo its phase modulus, return to the zero vector. Hence each group is strongly connected. Repeating a column unused by height-one cycles fixes the state obtained by one application to zero. Indeed a new nonzero entry at position one would require two different consecutive symbols. Any column used by a height-one cycle has no fixed point.
+
+Colour a state by the presence of a phase one at some position zero. At positive lengths the last symbol permits at most one such test. Hence equality is the intersection of the individual tests followed backwards. A sufficiently long matching suffix for any position fixes all other coordinates, and extra turns run through all phases. These lines give the necessity of each $H_i p_i$ by the argument of Lemma~\ref{lem:tests}. Full phase periods suffice even across groups by the block duplication proof above, which also works for unions with the shared-column groups.
+
+\begin{proposition}\label{prop:fold}
+Put $r=s-(g-1)k$. Without a reachability condition, the minimum $F(P)+g$ in Theorem~\ref{th:main} holds throughout
+\[
+              h\le (k-2)g+\max(0,2-r).
+\]
+For $g=1$ the realization is strongly connected.
+\end{proposition}
+\begin{proof}
+We have $0\le r\le k-\epsilon$. Fill $g-1$ shared-column groups with $k$ short primes each, allowing $k-2$ higher powers in each. For $r\ge2$ use another such group with $r$ short primes. For $r<2$ use the folded construction with $r$ short primes and up to $k-r$ higher powers. The total capacity for higher powers is the displayed bound. In the final group, if a fixed start is required, order the columns so that the first is unused by short cycles. This is possible since $r<k$ in that case. Each prime power $p^a$ has height $p^{a-1}$, hence adds precisely its totient. The union uses both colours since $P>1$, and Theorem~\ref{th:main} supplies the lower bound.
+\end{proof}
+
+Using only folded groups gives the sufficient condition $s+h\le gk$. A spare slot or a higher power can then occupy the first slot if a fixed point is required. For instance, at width two, group $9,5$ together and $7,11$ together. This realizes $3465$ on $28$ letters with a fixed start in the first group. The groups are disjoint. At width three take short primes $11,13,17$ and power $9$ in a shared-column group, then prime $19$ and powers $25,49$ in a folded group. This realizes seven factors in six ordinary slots and costs $126$ letters, including a fixed start.
+
+\begin{proposition}\label{prop:phase}
+Suppose the alphabet is partitioned into $g$ nonempty groups preserved by all columns. Take finitely many addresses. Each address $i$ belongs to a group and takes all $p_i$ phases there. It has a predecessor in the same group of the same modulus. Its partition pulls back under one designated arrival column to the predecessor partition, and under every other column to the universal relation. If the infinite backwards readings of arrival columns are distinct within each group, then
+\[
+                         n\ge g+\sum_i(p_i-1).
+\]
+\end{proposition}
+\begin{proof}
+For each $i$ follow a matching word long enough to differ backwards from every other reading in the group. A mismatch makes the other output coordinate constant. At $i$ the output partition is the partition of the iterated predecessor, with $p_i$ classes. Thus the projected rows contain a full line in each coordinate. Keep the group label in every row. Erasing coordinate $i$ merges at least $p_i$ distinct rows into one, and every remaining line survives projection. At the end there are $g$ labels. The initial number of rows is at most $n$.
+\end{proof}
+
+This argument applies to both constructions. In the shared-column case each long reading has one $J$ per turn followed in forward order by its own $B_i$, and short readings are constant. The addresses need not identify the letters uniquely. Separation is essential. Duplicating a three-phase coordinate with the same arrival column gives only three states on the diagonal, below the putative bound five. Proposition~\ref{prop:phase} concerns specified phase systems. The dimension argument of Section~\ref{sec:lower} needs no such representation.
+
+\section{A two-column family with alternating increments}\label{sec:binary}
+
+The construction with $A,J,B_i$ needs three columns to share a short slot with a long cycle. At width two a different mechanism uses the sum on a matched suffix.
+
+\begin{theorem}\label{th:binary}
+Let $p,q,s_0$ be distinct odd primes, $a=p^{u-1}$ and $B=q^{v-1}$ with $u,v\ge2$. If
+\[
+                         B\ge(p-2)a+5,
+\]
+then the minimum for $P=s_0p^u q^v$ at width two is $1+F(P)$ even with both binary colours, a fixed start and strong connectivity.
+\end{theorem}
+
+\begin{proof}
+We first give a criterion for cyclic binary words labelling arrivals. Each word of length $h$ carries a coordinate modulo $d\ge3$ at each position, and increments summing to one modulo $d$. A step copies the previous coordinate plus the increment on a matching arrival and sets it to zero otherwise. Require that for every two distinct positions $e,f$, possibly in different words, the backwards readings differ somewhere. Let $\delta_{e|f}$ be the sum of increments on the $e$ side of the common suffix, stopping just before that mismatch. Suppose
+\begin{equation}\label{eq:suffix}
+                  \delta_{e|f}=0\quad\text{or}\quad\delta_{f|e}=0 .
+\end{equation}
+Take the set of all vectors satisfying $x_e=\delta_{e|f}$ or $x_f=\delta_{f|e}$ for each pair. It contains zero. For different arrival symbols the two sums are zero and at least one coordinate resets. Equal symbols give either a joint reset, allowed by \eqref{eq:suffix}, or a joint advance transporting the pair condition from the predecessors. Hence the set is invariant.
+
+Let $M$ be the largest common suffix length for distinct positions,
+taking $M=0$ if there are no such pairs. Fix an input vector $x$ and
+a position $e$ on a word of length $h$ and modulus $d$. For each
+$t$ with $th>M$, read $t$ full turns ending at $e$. The output at $e$
+is $x_e+t$ modulo $d$. At every $f\ne e$ it is $\delta_{f\mid e}$,
+since the first mismatch encountered backwards resets that coordinate.
+Thus $d$ consecutive choices of $t$ in this range reach every point
+of the same full line from $x$.
+The set has size exactly $1+\sum h(d-1)$, summed over words. On projecting away one coordinate all fibres have size at most one except over the single tuple of forced values, where the whole line occurs. The projected pair conditions give the upper bound by induction. For the lower bound apply the line projection argument of Proposition~\ref{prop:phase} to the union of these lines. Thus they cover the set, and the action is strongly connected.
+
+If each word contains a position labelled differently from a given symbol, a sufficiently high power of that symbol acts as a constant map. 
+The resulting constant letter is fixed by that symbol, since the power
+commutes with the symbol. Any fixed letter must be this image.
+Colour by the parity of phase-one indicators at one chosen position in each word. This uses both colours by the free lines. Beyond the common suffix bound the matching paths for those positions are distinct. As in Lemma~\ref{lem:tests}, the marked position moves backwards, and its phase decreases by one per turn, giving least period $\lcm(hd)$.
+
+Use the single symbol $0$ with modulus $s_0$ and increment one. With $\ell=B-(p-2)a-4\ge1$, use also the cyclic words
+\[
+           U=0\,1^{a-1},\qquad V=011\,0^\ell\,1\,U^{p-2}
+\]
+with respective moduli $p,q$. On $U$ give the zero and first one increment zero, then alternate $+1,-1$ starting and ending with $+1$. On $V$ give only the second one of its initial $011$ increment one. Call this position the mark. The words have the indicated lengths and turn sums. Both are primitive. In $U$ there is a unique zero and in $V$ a unique run of exactly one symbol $1$. Their different lengths then guarantee separation. Comparisons with the singleton satisfy \eqref{eq:suffix} since all zero positions in $U,V$ have zero increment.
+
+In $U$ two different positions on ones have unequal numbers of consecutive ones ending there. Their matching suffix is the shorter run. Its prefix sum on the shorter side is zero for odd length. For even length the other side sums to zero by alternation away from the first one. A zero against a one gives an empty match.
+
+For two copies of $V$, a match seeing both marks would have to contain them at different times. At the earlier mark the other copy must also be ending a run of ones, to match the following zero. If $\ell>1$, every other run ends before a single zero, so the match stops before the next one. If $\ell=1$, the continuation after the mark begins $010$ while that after any other run begins $011$. Neither of the first two continuation symbols can contain the other mark, which is preceded by a one. This excludes a match seeing both.
+
+Finally compare $U$ with $V$. Only a suffix seeing the mark matters. At the mark the $U$ side is at its $j$th consecutive one. For $j=1$ the preceding symbol already differs and the sum is zero. For $j\ge3$ just two ones agree backwards, giving sum zero. For $j=2$ the initial $011$ agrees together with the $p-2$ preceding copies of $U$ and one further preceding one. The next symbols backwards differ since the latter one in $V$ is preceded by zero. The sum in $U$ is
+\[
+                            1+(p-2)+1=p .
+\]
+After the mark the next symbol in $V$ is zero. A match continuing that far requires the last one in $U$, and can add at most a zero and the first one before a mismatch, since the one after $0^\ell$ is isolated. Both have zero increment. This proves \eqref{eq:suffix} in all cases. Symbol one gives a fixed point and may be ordered first. The lower bound is Theorem~\ref{th:main}.
+\end{proof}
+
+For example $p=3$, $a=9$, $q=B=17$ and $s_0=5$ give $295$ letters for $P=39015$. Here $B<2a$. In general $V$ consists of $p-2$ copies of $U$ following a prefix of length $4+\ell$.
+
+Here $\ell=4$, $U=011111111$ and $V=01100001011111111$.
+For each ordered choice of one end position in each word, read
+backwards cyclically until the first disagreement, adding the
+increments of the matching symbols modulo the corresponding primes.
+Within a single word take end positions $i<j$. The entries count
+which of the left and right sums are nonzero.
+\[
+\begin{array}{crrrrr}
+\toprule
+  &\text{pairs}&\text{neither}&\text{left only}&\text{right only}&\text{both}\\
+\midrule
+ U,U&36&8&12&16&0\\
+ U,V&153&91&53&9&0\\
+ V,V&136&124&10&2&0\\
+\bottomrule
+\end{array}
+\]
+For example, at positions $(2,2)$ in $U,V$, numbered from zero,
+the match has length 13 and sums $(0,1)$ modulo $(3,17)$.
+
+For the same recipe with $\ell=0$ the suffix condition can fail.
+Take $p=a=3$, $q=B=7$, $s_0=5$. The words $011$ and $0111011$
+have maximal common suffix $110110$ in the cyclic readings ending
+at their initial zeros. The next letters backwards are $0$ and $1$,
+respectively. The increments on that suffix sum to $2$ modulo $3$
+and $1$ modulo $7$, violating \eqref{eq:suffix}. This example concerns
+the choice of words and increments only.
+
+\section{One-bit comparisons and a bounded integer problem}\label{sec:questions}
+
+The algorithm knows the alphabet size $n$ and the common width $k$, but receives neither the substitution nor the coding. A query at any two nonnegative levels $i,j$ returns one bit indicating whether $E_i=E_j$. The task is to determine $(b,L)$. We count deterministic adaptive queries in the worst case, with unbounded internal computation and level sizes. Write $Q$ for this cost in each of three classes. In the first, systems
+are unrestricted. In the second they use both binary colours and every letter
+is reachable from a designated letter fixed by column zero. In the third
+we also require strong connectivity. Other fixed points are allowed.
+
+For odd integers $d\ge1$ let $W(d)=\sum_{p^a\parallel d}p^a$.
+This is the additive function $\ell(d)$ of Nicolas~\cite[pp.~175--176]{nicolas}
+restricted to odd integers. Define
+\[
+  \cB_n=\{d\ge1:d\text{ odd},\ W(d)\le n\}.
+\]
+Let $D(n)$ be the minimum worst-case number of divisibility tests $d\mid u$ for identifying an unknown $d\in\cB_n$, with arbitrary positive integers $u$. One test asks whether all exponents are at most specified thresholds.
+
+Equivalently, $\cB_n$ is the set of odd orders of permutations of $n$ letters. Assign each maximal prime power to a cycle whose length it divides. Powers on one cycle have sum at most their product, hence at most the cycle length. Conversely take disjoint cycles of the prescribed lengths and add fixed points. In the squarefree case the count is the cumulative number of partitions into distinct odd primes, including the empty partition. For general odd orders each prime contributes at most one power. Erd{\H o}s and Tur{\'a}n~\cite[Theorem I]{et} obtained the leading
+logarithmic asymptotic for the number of distinct permutation orders.
+Restricting to odd orders preserves that leading term, since removing
+the power of two has fibres of size at most $1+\lfloor\log_2 n\rfloor$.
+
+\begin{theorem}\label{th:queries}
+Uniformly for $k\ge2$, as $n\to\infty$,
+\[
+                 Q=D(n)+O(\log n).
+\]
+Let $H$ count the attainable pairs $(b,L)$ and $H_*$ be the largest number of periods attainable at a single onset. In each class,
+\[
+       \log H_*=\log|\cB_n|+O(\log n),\qquad
+       \log H=\log|\cB_n|+O(\log n).
+\]
+The same statements hold upon restricting periods and integers simultaneously to squarefree odd values.
+\end{theorem}
+
+\subsection{Bounding the unknown parameters}
+
+We give the onset bound from \cite{cycles}. Let $M=\binom n2$, $T=\max(1,n-2)M$ and $U=\lcm(1,\ldots,M)$ for $n\ge2$. A word of length $t\ge T$ distinguishing a pair by its endpoint colours visits only off-diagonal unordered pairs. Within the first $M$ steps some such pair repeats after a prefix of length $a$ and a loop of length $l$ with $a+l\le M$. Inserting $U/l$ copies of the loop works at length $t+U$.
+
+Conversely take such a word of length $t+U$. For the repeated pair $x,y$ let $V_j$ span the row differences $\mathbf e_{xw}-\mathbf e_{yw}$ over all words of length $jl$. Prepending the loop gives $V_j\subseteq V_{j+1}$, allowing a sign. Equality persists since the next span is the sum of the images under length-$l$ transformations. The dimensions start at one and are at most $n-1$, hence stabilize by $j=n-2$. Write $t-a=jl+r$ with $0\le r<l$. For $n\ge3$ we have $a+(n-2)l\le(n-2)(a+l)\le T$,
+so $j\ge n-2$. For $n=2$ this last inequality is automatic. Applying the last $r$ steps and a separating colour indicator gives a functional nonzero on $V_{j+U/l}=V_j$. Some generator thus gives a distinguishing word of length $t$. We conclude $b\le T$ and $L\mid U$.
+
+At level $T$ a positive displacement tests divisibility by $L$. A binary search with displacement $U$ recovers $b$. The two-part and three-part of $L$ are at most $M$ each and can be determined by varying just one exponent of $U$ at a time. All this costs $O(\log n)$.
+
+For each odd prime $p\ge5$ write $p'$ for the preceding odd prime. Replace $p^a\parallel L$ by $(p')^a$, omitting two and three. The resulting integer $d$ satisfies
+\[
+          W(d)\le\sum_{p^a\parallel L,\ p\ge5}p^{a-1}(p-1)\le n-1
+\]
+by Theorem~\ref{th:main} applied to the relevant odd divisor. The empty sum needs no theorem. Every question about $d$ can be asked in one comparison, by setting the exponent of $p$ in the displacement to the exponent of $p'$ in the question, capped at its bound in $U$, and allowing the full two- and three-parts. This proves the query upper bound. The omitted parameters have polynomially many choices, giving the counting upper bound.
+
+\subsection{Total levels of one system}
+
+Let $g_{\rm S}(m)$ be the maximum order of a permutation of $m$
+letters, and $G(m)$ the maximum finite order in
+$\mathrm{GL}(m,\Z)$. Write $R_k(n)$ for the maximum of $b+L$
+among width-$k$ systems with a fixed start, without imposing
+reachability. This counts all distinct relations in one system.
+Here $H$ counts the possible answers across systems and
+$Q$ measures the number of comparisons needed to learn one answer.
+
+\begin{theorem}\label{th:total}
+For every system with $n\ge2$, $L$ is the order of an element of
+$\mathrm{GL}(n-1,\Z)$. With $T$ as above, uniformly for $k\ge2$,
+\[
+ g_{\rm S}(n-1)\le R_k(n)\le T+G(n-1),\qquad
+ 0\le \log\frac{R_k(n)}{g_{\rm S}(n-1)}
+       =O((\log\log n)^2)
+ \quad(n\to\infty).
+\]
+In each of the three query classes,
+$\log\max(b+L)\sim\sqrt{n\log n}$.
+\end{theorem}
+\begin{proof}
+Since $L\mid q$, Proposition~\ref{prop:length} gives
+$C_0(L)\le n-1$. For each maximal prime power in $L$ greater
+than two take the companion matrix of its cyclotomic polynomial.
+These integral invertible blocks have those exact orders. If
+$L\equiv2\bmod4$, negate one odd-order block to double its order,
+using a single entry $-1$ when $L=2$. Fill out with identity
+blocks. This realizes $L$ in the indicated dimension, including
+$L=1$. The estimate $b\le T$ gives the upper bound.
+
+For the lower bound take every column to be the same permutation
+of order $g_{\rm S}(n-1)$ on $n-1$ letters, extended by a fixed
+start $z$. Colour exactly one letter per old cycle bright and leave
+$z$ dark. The class of $z$ identifies the dark set at each level.
+Thus a repeat requires that every marked letter return to its own
+position, which happens precisely at multiples of $g_{\rm S}(n-1)$.
+This construction has onset zero and permits unreachable letters.
+
+By Nicolas~\cite[Theorem 2(i)]{nicolas},
+$\log(G(m)/g_{\rm S}(m))=O((\log\log m)^2)$ unconditionally.
+Since $\log g_{\rm S}(m)\sim\sqrt{m\log m}$ by Landau's theorem~\cite{landau}
+and $T$ is polynomial, this proves the claimed comparison.
+
+The upper bound applies even without a fixed start. For a lower
+bound in all three query classes take the product of odd primes
+up to $(1-\delta)\sqrt{n\log n}$ for fixed $0<\delta<1$. By the
+prime number theorem and partial summation their sum is asymptotic
+to $(1-\delta)^2 n$, so \eqref{eq:slack} below holds for large $n$.
+The common-onset construction below realizes this period in every
+class. Its logarithm is asymptotic to the cutoff. Let $\delta$
+decrease to zero.
+\end{proof}
+
+The simulation below needs a common onset known before any comparisons.
+
+\subsection{Realization at one common onset}
+
+We give the padding argument to control both the onset and the number of letters. Put $s_*=\lceil\sqrt{2n}\rceil+1$. Suppose $d\in\cB_n$ has $r$ maximal prime powers $m_i$ and
+\begin{equation}\label{eq:slack}
+             W(d)\le n-20\sqrt n .
+\end{equation}
+Then $r\le\sqrt{2n}$ by distinctness. For sufficiently large $n$ the
+following construction works even in the third class.
+Use $r+2$ groups in cyclic order. The first consists only of $z$,
+the next $r$ are cycles of lengths $m_i$ with phases starting at zero,
+and the last consists of $x_V,\ldots,x_0$, where $V=n-W(d)-2\ge s_*$.
+Column zero fixes $z$, advances each cycle by one, and sends $x_i$
+to $x_{\max(i-1,0)}$. Column one sends each group to the entrance of
+the next, with entrances $z$, the phase-zero points, and $x_V$.
+Duplicate column one as needed. The bright points are $z$, phase one
+of each cycle, and $x_{V-s_*+1}$. Every entrance can be reached from
+any point by positive powers of column one, and column zero then covers
+its group. This proves strong connectivity on exactly $n$ letters.
+
+For $t\ge s_*\ge r+1$, the words $0^{t-j}1^j$ with $1\le j\le r+1$
+separate all groups. Indeed only the entrance $z$ is bright, so every
+group other than the first gives a single hit in a different position,
+and the first gives none. Within a group any occurrence of column one
+merges the pair. The word $0^t$ gives a rotating singleton test on each
+cycle, of least period $m_i\ge3$, and the universal relation on the
+last group for $t\ge s_*$. For every $t<s_*$ the pair $x_{V-s_*+1+t},x_0$
+disagrees at $t$ and agrees at every later level. Thus the answer is
+$(s_*,d)$, also when $d=1$. The test by a rotating singleton is faithful because an
+equivalence with one singleton class and one class of size $m_i-1\ge2$
+determines the singleton uniquely.
+
+\subsection{Simulating comparisons in the reverse direction}
+
+Given an unknown $d\in\cB_n$, find its largest maximal prime power $m$ by binary search, using $m=1$ for $d=1$. The test $m\le u$ is precisely $d\mid\lcm(1,\ldots,u)$. The integer $d'=d/m$ satisfies \eqref{eq:slack} for large $n$. Indeed this is immediate if $m\ge20\sqrt n$. Otherwise $W(d)\le20\sqrt n\,\pi(20\sqrt n)=o(n)$ by the prime number theorem, where $\pi(x)$ counts primes.
+
+Run a comparison tree for the chosen system class on the answer pair $(s_*,d')$. By construction it occurs in that class at the given width. Equal levels always agree and unequal levels with smaller index below $s_*$ always disagree. Every remaining comparison, at displacement $e>0$, is the test $d\mid me$. This simulation needs no factorization of the unknown $d'$. When the tree returns $d'$, multiply by the previously determined $m$ to recover $d$. Hence $D(n)\le Q+O(\log n)$. At most $n$ choices of $m$ give the same $d'$, proving the counting lower bounds. Both transfers preserve the indicated squarefree restriction. This proves Theorem~\ref{th:queries}.
+
+For context, the reduction also gives the order of growth without a precomputed decision tree. Put $x=\sqrt{n\log n}$ and query the presence of each odd prime up to $x$ separately. In each interval $(jx,(j+1)x]$ for $j\ge1$, divide the primes up to $n$ into batches of at most $2^j$. One divisibility question tests absence from any chosen subset by forbidding those primes and allowing all others up to their bounds. In each batch, test for emptiness, locate one present prime by at most $j$ binary splits on a hit, remove it and repeat. Emptiness tests ending batches cost
+\[
+ O\left(\log n+\sum_{j\ge1}\frac{(j+1)x}{2^j\log x}\right)
+\]
+if for $j>\lceil\log_2 n\rceil$ one pools the entire tail in a single batch of depth $\lceil\log_2 n\rceil$. The hit costs sum to at most $2n/x$ by the weight constraint. Exponents beyond one can occur only below $\sqrt n$ or at it and use $O(\pi(\sqrt n)\log\log n)$ additional questions by binary search. Thus $Q=O(\sqrt{n/\log n})$, with a matching order from the next section.
+
+\section{Answer counts beyond the leading term}
+
+All logarithms below are natural. Use $a=1$ for squarefree odd integers and $a=\infty$ for all odd integers. Write $\cB_n^{(a)}$ for the corresponding family. Define
+\[
+  Z_a(\lambda)=\prod_{p\ge3}\left(1+\sum_{1\le j\le a}e^{-\lambda p^j}\right),
+  \qquad S_a(n)=\min_{\lambda>0}\bigl(n\lambda+\log Z_a(\lambda)\bigr).
+\]
+Fix one answer count from Theorem~\ref{th:queries}, either $H$ or $H_*$.
+Write $H_1$ for its value with squarefree odd periods and $H_\infty$
+for its value with unrestricted periods, including even ones. The
+products $Z_a$ are the odd-prime versions of those in
+\cite[pp.~417--418]{et}. The proof of Lemma~II there separates the
+higher powers. We evaluate the contribution of the prime squares. Set
+\[
+ A=\frac{\pi^2}{12},\qquad X=\sqrt{\frac{n\log n}{2A}},\qquad
+ C=\int_0^\infty\log(1+\tfrac12 e^{-u^2})\,du .
+\]
+
+\begin{theorem}\label{th:entropy}
+For each system class of Theorem~\ref{th:queries},
+\begin{align*}
+ \log H_a &= S_a(n)+O(\log n),\\
+ \log H_\infty-\log H_1 &\sim 2C\frac{\sqrt X}{\log X}.
+\end{align*}
+For unrestricted periods, $Q\ge (S_\infty(n)-O(\log n))/\log 2$ and
+\[
+          \liminf_{n\to\infty}\frac{Q}{\sqrt{n/\log n}}
+             \ge \frac{\pi\sqrt{2/3}}{\log 2}.
+\]
+\end{theorem}
+
+The query bound involving $S_\infty(n)$ uses the unrestricted period
+count $H_\infty$. This qualification clarifies Theorem~11 of aiXiv
+version~3. The difference compares two counts at the same $n$. It avoids replacing the squarefree prime sum by a leading approximation whose error could exceed the displayed difference.
+
+\begin{proof}
+For $\lambda>0$ independently choose for each odd prime a value $Y_p$ in $\{0,p,p^2,\ldots\}$, truncated at exponent $a$, with probabilities proportional to $e^{-\lambda Y_p}$. The sum $Y$ is almost surely finite since the nonzero probabilities are summable. The product and its differentiated logarithm converge locally uniformly for positive $\lambda$, by comparison with sums over all integers. The mean is $-(\log Z_a)'$, with derivative $-\operatorname{Var} Y<0$.
+
+As $x=1/\lambda\to\infty$ we have
+\begin{align}\label{eq:moments}
+ \log Z_a(1/x)&\sim Ax/\log x, & \mathbb E Y&\sim Ax^2/\log x,\\
+ \sigma^2=\operatorname{Var}Y&\asymp x^3/\log x,&
+ \sum_p\mathbb E|Y_p-\mathbb E Y_p|^3&=O(x^4/\log x).\nonumber
+\end{align}
+For clarity, the prime number theorem gives $\sum_p f(p/x)\sim (x/\log x)\int_0^\infty f$ for the nonnegative continuous functions used here with positive integral and exponential decay. On a compact interval away from zero use step functions. The initial interval of scaled size $\delta$ contributes $O(\delta)$ after normalization in the limit. On intervals $[j,j+1]$ for $j\ge1$ the normalized number of primes is $O(j+1)$, giving a summable tail. For squarefree choices the first two integrals are those of $\log(1+e^{-u})$ and $u/(1+e^u)$. Both equal $A$ by termwise integration and the Basel sum. For second and third moments use $u^r e^{-u}$ as a majorant after scaling, and for the variance use primes in $[x,2x]$ where zero and $p$ each have probability bounded below.
+
+For $j\ge2$ the number of powers up to $y\ge2$ is $O(\sqrt y\log(2y))$, by counting bases and exponents. Thus for $0\le r\le3$ their sums of $(p^j/x)^r e^{-p^j/x}$ are $O(\sqrt x\log x)$ by the same interval argument. To see why this controls the scaled raw moments, put
+$b_p=\sum_{j\ge2}e^{-p^j/x}$. Adding higher powers decreases the
+probability of choosing $p$ by at most $e^{-p/x}b_p$. Multiplication
+by $(p/x)^r$ gives $O(b_p)$, since $u^r e^{-u}$ is bounded on
+$[0,\infty)$. The change in the logarithm of the local factor is at most
+$b_p$ as well. Centering the absolute third moment costs at most a constant factor by convexity. This proves \eqref{eq:moments}.
+
+For either choice the mean ranges from infinity down to zero. At the unique minimizer $\lambda_a$ it equals $n$ and $x_a=1/\lambda_a\sim X$, by \eqref{eq:moments}. The finitely supported choices correspond bijectively to odd integers $d$ of the chosen type. The probability of the configuration for $d$ is $e^{-\lambda W(d)}/Z_a(\lambda)$. Hence
+\[
+ |\cB_n^{(a)}|=Z_a(\lambda)\sum_{w=0}^n e^{\lambda w}\Pr(Y=w).
+\]
+Taking $\lambda=\lambda_a$ gives $|\cB_n^{(a)}|\le e^{S_a(n)}$. For the lower bound apply the uniform Berry--Esseen bound to finite
+sums of the independent centered variables
+$Y_p-\mathbb E Y_p$~\cite[Sec.~1]{pinelis}. For a standardized sum $S$
+and $z<0$, use $\Pr(S\le z)=\lim_{u\uparrow -z}\Pr(-S>u)$.
+The uniform error here is at most a constant times the sum of the third absolute moments divided by $\sigma^3$, hence $O(x_a/\sigma)$. The countable version follows by truncation since variances and third moments are summable, passing at continuity points and then by right continuity. For a sufficiently large fixed $K$ the normal mass between $-Kx_a/\sigma$ and zero exceeds twice the error by at least $c x_a/\sigma$ for some $c>0$, since $x_a/\sigma\to0$. Thus
+\[
+ |\cB_n^{(a)}|\ge Z_a(\lambda_a)e^{\lambda_a n-K}
+           \Pr(n-Kx_a<Y\le n)
+        \ge e^{S_a(n)-K}c x_a/\sigma .
+\]
+The logarithmic loss is $O(\log n)$. Apply Theorem~\ref{th:queries}.
+
+Finally write $\Delta(\lambda)=\log Z_\infty(\lambda)-\log Z_1(\lambda)$. Exponents at least three contribute $O(x^{1/3}\log x)$ by counting bases as above. The remaining sum is
+\[
+ \sum_{p\ge3}\log\left(1+\frac{e^{-p^2/x}}{1+e^{-p/x}}\right)
+                   \sim 2C\sqrt x/\log x .
+\]
+Indeed on the scale $p=u\sqrt x$ the functions converge uniformly on compact sets and are dominated by $e^{-u^2}$. Minimality bounds $S_\infty-S_1$ between $\Delta(\lambda_\infty)$ and $\Delta(\lambda_1)$. Both have the claimed equivalent and $\log n=o(\sqrt X/\log X)$. The leaf count of a binary tree and $S_a\sim 2\sqrt{2A}\sqrt{n/\log n}$ finish the proof.
+\end{proof}
+
+\section{Formal statements and verification}\label{sec:formal}
+
+Codex replayed the six \texttt{CodedOrbits} proofs from one local
+file against the original challenge with Lean~4.35.0.
+The separate projects~\cite{cycles,orbits} use the namespace \texttt{NP13}.
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/668802fc2222e1814ad0818284f9f5d1cfabd359/results/layer-checkpoints}{column supplement}
+proves \eqref{eq:mul} and gives subexponential bounds with a permutation
+column or a \texttt{HasBlocks} certificate for $L$.
+Theorem~\ref{th:total} (Theorem~10 of version~3) gives the general estimate.
+\par
+The construction uses simultaneous substitution on lists and Boolean coding.
+The first result, \texttt{realize}, treats linked groups of height-one
+cycles with optional conditions on the start and reachability.
+The second, \texttt{folded}, specializes \texttt{mixed} below to $p_i\ge3$.
+
+\paragraph{A local test for the true period.}
+The theorem \texttt{CodedOrbits.certify} takes a proposed starting level $b_0$ and relations $R_{i,r}$ indexed cyclically modulo positive $D_i$. It assumes $E_{b_0}=\bigcap_i R_{i,0}$ and
+\[
+               \bigcap_j T_j^*R_{i,r}=R_{i,r+1}.
+\]
+For any two distinct residues on coordinate $i$, some pair must distinguish those relations while satisfying every test on all other coordinates at every residue. These are finite checks for finite index sets. Equal block lengths and induction give $E_{b_0+t}=\bigcap_i R_{i,t\bmod D_i}$. The pair hypothesis proves that equality at displacement $e$ is equivalent to $D_i\mid e$ for all $i$. In Lemma~\ref{lem:tests}, use $b_0=2$ and the rotating singleton tests starting there. The free lines supply exactly the required pairs. Version~3 reports a formal proof of this implication and the list recurrence. The construction of those lines and the verification of its hypotheses for arbitrary heights are mathematical arguments here.
+
+\paragraph{Two-phase cycles.}
+For $k\ge2$, \texttt{CodedOrbits.mixed} allows a finite nonempty family of at most $k$ cycles with moduli $p_i\ge2$ and heights $H_i\ge1$ different from two. It gives $1+\sum_i H_i(p_i-1)$ letters with strong connectivity, both colours and the periods \eqref{eq:period}. A spare column or a height greater than one supplies a fixed start. The onset is zero for one cycle and one for several. Indeed at level zero two bright points of distinct cycles agree, whereas a positive common multiple of the full turn periods distinguishes them. For one cycle the singleton test already applies at zero.
+
+\paragraph{Grouped upper and lower bounds.}
+The theorem \texttt{CodedOrbits.grouped} realizes a nonempty family with $p_i\ge3$, $H_i\ge1$, $H_i\ne2$ in $g$ groups at width $k\ge2$ whenever the number of cycles is at most $gk$. It gives exactly $g+\sum_i H_i(p_i-1)$ letters and both colours. The eventual displacements are precisely the common multiples of $H_ip_i$. The theorem supplies a fixed first letter with a spare slot or a height greater than one. It proves the folded-only construction of Section~\ref{sec:fold}, including comparisons across groups, without asserting an onset or reachability across groups.
+
+The theorem \texttt{CodedOrbits.phaseBound} proves Proposition~\ref{prop:phase}, using a finite address set, a surjective group label and a predecessor map. In Lean, a phase is defined on all letters and used only in its own group. A height $H$ contributes $H$ addresses. For $H=p^{a-1}$ with modulus $p$, the sum of the address costs is $\varphi(p^a)$. This explains the match with the grouped upper bound. The arithmetic specialization and identification of the particular coordinate systems are made here on paper.
+
+\paragraph{Checks and limitations.}
+Version~3 describes a program that reconstructed the labelled
+equivalences through their first repeat for the strongly connected
+padding above. It checked both graph orientations, tested two widths
+and included period one. A second program tested an alternative
+construction with absorbing letters and the two integer simulations.
+The published account gives aggregate counts for several experiments
+without listing all the parameter tuples.
+The general dimension and column bounds, including
+Proposition~\ref{prop:length} and Theorem~\ref{th:total}, the
+shared-column construction, hybrid packing, alternating construction,
+query reduction and asymptotic estimates are paper proofs. The original test programs have also been recovered. A separate
+implementation reproduced the shared-column checks on 1280 distinct
+tuples in 1728 runs. Each of the 56 tuples without a long cycle occurs
+nine times, accounting for all $56\cdot8=448$ duplicates.
+Version~3 reports onset two in the width-three example
+of period 3465 on both 27 and 28 letters. The reported tests also cover
+folded group pairs, 60 binary suffix configurations, three binary
+realizations including $39015$, and seven common-onset systems.
+No proof depends on these experiments.
+
+The general minimum outside the stated ranges and the cost of reachability across several groups remain open here. The query bound leaves the cost per test and the leading constant for $D(n)$ undetermined.
+
+\clearpage
+\paragraph{Author contributions and use of artificial intelligence.}
+Xiao Yichen set the research goals, allocated resources, made project
+decisions, reviewed the full manuscript and directed its dissemination.
+OpenAI Codex developed and checked the Lean proofs and prepared this revision.
+\par\emph{AI use reported in aiXiv 2612.10256v3.}\quad
+OpenAI Codex developed the mathematics and wrote the manuscript.
+It also developed and checked the Lean proofs, wrote and ran verification
+programs, reviewed the literature and typeset the paper.
+\par\emph{Related software.} The registered cycle and solver projects
+credit DeepSeek Flash and MiMo only for earlier work on the wider
+project. Version~3 is the source for the six
+\texttt{CodedOrbits} claims and the tests described above.
+The local Lean development and verification programs are not included in this preprint.
+
+\small\raggedright
+% References follow the contribution statement.
+\begin{thebibliography}{99}
+
+\bibitem{np}
+Fran{\c c}ois Nicolas and Yuri Pritykin.
+\newblock On uniformly recurrent morphic sequences.
+\newblock {\em International Journal of Foundations of Computer Science},
+  20(5):919--940, 2009.
+\newblock \url{https://doi.org/10.1142/S0129054109006966}.
+\bibitem{to}
+Anthony~Widjaja To.
+\newblock Unary finite automata vs. arithmetic progressions.
+\newblock \url{https://arxiv.org/abs/0812.1291v1}.
+\bibitem{ln}
+Gilbert Levitt and Jean-Louis Nicolas.
+\newblock On the maximum order of torsion elements in {GL}$(n,\mathbf{Z})$ and
+  {Aut}{$(F_n)$}.
+\newblock {\em Journal of Algebra}, 208(2):630--642, 1998.
+\newblock \url{https://doi.org/10.1006/jabr.1998.7481}.
+\bibitem{jc}
+Yifan Jia and Angela Capel.
+\newblock A generic quantum Wielandt's inequality.
+\newblock {\em Quantum}, 8:1331, 2024.
+\newblock \url{https://doi.org/10.22331/q-2024-05-02-1331}.
+\bibitem{matrix}
+Georgina Bumpus, Christoph Haase, Stefan Kiefer, Paul-Ioan Stoienescu
+and Jonathan Tanner.
+\newblock On the size of finite rational matrix semigroups.
+\newblock \url{https://arxiv.org/abs/1909.04756v2}.
+\bibitem{cycles}
+{Ranbaixin}.
+\newblock Repeated relations and permutation periods of uniform substitutions.
+\newblock Fixed project revision,
+  \url{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/bb3c480ec7606e548749d6b504dcf32879a9cf41/results/layer-cycles}.
+\newblock See also the \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9d36bdc1b813ad7b08b1f2df49d51a4378a655d6/results/layer-cycles}{registered revision}
+and its \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000204&version=1}{Palomar record}.
+\bibitem{orbits}
+{Ranbaixin}.
+\newblock Computing the exact orbit of coded block relations.
+\newblock Fixed project revision,
+  \url{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver}.
+\newblock \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000150&version=1}{Palomar record for the orbit solver}.
+\bibitem{input}
+Xiao Yichen.
+\newblock Input order and the state complexity of aligned factor equality.
+\newblock \url{https://aixiv.online/pdf/2612.10244v3}.
+\bibitem{yahaghi}
+Bamdad R. Yahaghi.
+\newblock Theorems of Burnside and Wedderburn revisited.
+\newblock \url{https://arxiv.org/abs/1507.00377v3}.
+\bibitem{nicolas}
+Jean-Louis Nicolas.
+\newblock Comparaison des ordres maximaux dans les groupes
+$\mathrm{GL}(n,\mathbb Z)$ et $S_n$.
+\newblock {\em Acta Arithmetica}, 96(2):175--203, 2000.
+\newblock \url{https://doi.org/10.4064/aa96-2-6}.
+\bibitem{et}
+Paul Erd{\H o}s and P{\'a}l Tur{\'a}n.
+\newblock On some problems of a statistical group-theory. {IV}.
+\newblock {\em Acta Math. Acad. Sci. Hungar.}, 19:413--435, 1968.
+\newblock \url{https://users.renyi.hu/~p_erdos/1968-11.pdf}.
+\bibitem{landau}
+Jean-Louis Nicolas.
+\newblock On Landau's function $g(n)$.
+\newblock \url{https://arxiv.org/abs/1312.2569v1}.
+\bibitem{pinelis}
+Iosif Pinelis.
+\newblock More on the nonuniform Berry--Esseen bound.
+\newblock \url{https://arxiv.org/abs/1302.0516v3}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1854 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173856}
+\definecolor{accent}{HTML}{006461}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Binary three-weight codes of length 32 and reconstruction from minimum supports},pdfauthor={Xiao Yichen}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Binary codes of length 32}
+\fancyhead[R]{\small\sffamily\color{ink}Reconstruction from minimum supports}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb{F}_2}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\GL}{GL}
+
+% Preserve mathematical symbols when extracting text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+\fi
+\author{Xiao Yichen}
+\makeatletter
+\newcommand{\paperbyline}{\textit{\@author}}
+\makeatother
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent}CODING THEORY \quad / \quad PREPRINT}\\[11pt]
+{\LARGE\bfseries\color{ink}Binary three-weight codes of length 32\\[3pt]
+and reconstruction from minimum supports\par}
+\medskip
+\paperbyline\par
+{\small 1 January 2027 \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\begin{abstract}
+We classify binary linear codes of length $32$ and dimension ten
+whose nonzero weights belong to $\{12,16,20\}$. The four permutation
+classes arise from two eleven-dimensional codes. In each, the $1024$
+complements of the all-ones line split into orbits of sizes $992$ and
+$32$. We relate these classes to shortenings at length $31$,
+to the intersection graph of the parents and to the nine classes of
+ten-dimensional subcodes of those parents. These nine classes have
+minimum distance at least twelve and covering radius twelve.
+A different question arises if only the
+supports of the minimum words are given. Among binary linear codes of length $32$,
+dimension ten and minimum distance at least twelve with a position
+outside every weight-twelve support, twenty permutation classes give
+nineteen isomorphism classes of support systems on the full set of
+positions. For a fixed labelling, ten systems have a unique reconstruction,
+eight have two equivalent reconstructions and one has two inequivalent
+reconstructions. Finally, in each of
+the four three-weight classes we determine the possible ranks of the
+weight-twelve words in subcodes of every dimension. The linked Lean 4
+developments include the parent classifications and finite checks.
+\end{abstract}
+
+\section*{Introduction}
+
+How much information about a binary linear code is lost if we retain
+only its words of weight twelve? This question has two different
+answers even among codes of the same length and dimension.
+If the words span the code, reconstruction is immediate. If their
+span has codimension one, the missing coset may still be forced.
+In one of the incidence systems analysed here, two choices of coset
+give inequivalent codes on the same positions.
+
+We start with ten-dimensional codes of length 32 whose nonzero weights are drawn
+from the three central values \(12,16,20\). Adjoining the all-ones
+word produces a larger code without lowering the minimum distance
+below twelve. Conversely, removing one dimension while excluding the
+all-ones word gives a complement. This reduces the equality problem
+to classifying the larger codes and determining their actions on
+complements. The presence of a zero column separates the two orbits
+within each parent. No symmetry of the unknown code is prescribed.
+
+The setting changes in Sections~\ref{base-layers}--\ref{geom-recovery}.
+There we allow other weights and make the additional hypotheses
+explicit. Extendibility is detected by covering radius. A position
+missed by all minimum words gives a different reduction, by puncturing.
+In that family the number of four-subsets lying in exactly two minimum
+supports determines the incidence system up to isomorphism.
+Section~\ref{rank-table} returns to the four three-weight classes and
+studies subcodes, including ones with no words of weight twelve.
+
+Jaffe's abstract~\cite{base-Jaffe} reports two binary
+\([32,11,12]\) codes. Bouyukliev and Jacobsson~\cite{base-BJ}
+list two classes for each of \([31,10,12]\) and \([32,11,12]\).
+Chubenko and Kurz~\cite{base-CK} give matrices for both length-31 codes.
+Earlier matrices also yield all four three-weight examples, in some
+cases after adding a zero column or deleting a generator
+\cite{base-CK,base-Brouwer,base-KKS}. The coordinate identifications
+are recorded in~\cite{base-All}. We prove exhaustiveness independently
+of those lists and cite related work at each step. A final section identifies the proof files and
+explains which computations must be checked.
+
+\section{Two parents and four three-weight classes}\label{base-four}
+
+A binary linear code is a subspace of \(\F^n\). We count subspaces on
+labelled positions and take equivalence under all coordinate permutations.
+Write \(A_w(C)\) for the number of words of weight \(w\), \(d(C)\) for
+the least nonzero weight and \(z(C)\) for the number of coordinates
+vanishing on \(C\). A column means the coordinate functional on the code.
+A check is a set of positions whose columns sum to zero. A code is
+projective when its columns are distinct and nonzero. Zero and repeated
+columns are allowed at the outset.
+
+Call a length-\(32\) code \(D\) a \emph{parent} if \(\dim D=11\) and
+\(d(D)\ge12\). For explicit representatives use
+\(K=\mathbb F_{32}=\F[X]/(X^5+X^2+1)\), writing elements in the
+polynomial basis with the constant bit first. For \(e\in\{3,5\}\) and
+\(c\in\F\), let \(D_e\) and \(C_{e,c}\) be the row spaces of the matrices
+with respective columns
+\[
+       (1,x,x^e)^{\top},\qquad (x,x^e+c)^{\top}
+       \quad (x\in K).
+\]
+Expand \(x\), \(x^e\) and \(x^e+c\) in five bits each. The leading entry
+of a parent column is a single bit. The parent rows appear in
+\texttt{Sep32Defs.lean} and the four representatives in \texttt{Four32.lean}. The finite checks use their binary rows directly.
+
+\begin{theorem}\label{base-thm-four}
+At length \(32\) and minimum distance at least \(12\), the maximum
+dimension is \(11\). The parents form two classes represented by \(D_3,D_5\).
+They contain the all-ones word \(\mathbf 1\) and have the same permutation
+group of order \(4960\) in the displayed labelling.
+
+At length \(32\), restricting the nonzero weights to \(\{12,16,20\}\)
+gives maximum dimension \(10\). At equality the four \(C_{e,c}\) represent
+distinct classes and exhaust the possibilities. The pair consisting of
+\(z(C)\) and the permutation class of \(C+\langle\mathbf 1\rangle\)
+is a complete invariant. The table counts complements to \(\langle\mathbf 1\rangle\) inside one
+fixed parent.
+\[
+\begin{array}{ccrrrcr}
+\toprule
+c&z&A_{12}&A_{16}&A_{20}&\mathrm{Complements}&|\Aut(C)|\\
+\midrule
+1&0&246&527&250&992&5\\
+0&1&310&527&186&32&155\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\subsection{The equality condition and the extension}
+
+Let \(N=|C|\), \(F=n-2w\) at weight \(w\), and
+\[
+ K_j(w)=[t^j](1-t)^w(1+t)^{n-w}.
+\]
+Each \(K_j\) is a sum of sign characters indexed by \(j\)-subsets.
+On summing over \(C\), a subset contributes \(N\) if its columns sum
+to zero and \(0\) otherwise. In particular every such sum is nonnegative.
+
+Suppose \(n>2\) and \(F^2\in\{0,2n\}\) off the zero word. Write \(m(v)\)
+for the number of unordered pairs of distinct positions with column sum
+\(v\). Squaring \(K_2=(F^2-n)/2\) and summing gives
+\[
+ N\binom n2\ \le\ N\sum_v m(v)^2
+   =\binom n2^{\!2}+(N-1)n^2/4 .
+\]
+Thus \(N\le n^2\), with equality precisely when the pair sums are
+distinct. The hypothesis holds for the three allowed weights at length
+\(32\). At dimension ten a repeated column would give equal pair sums
+using any third position. Hence \(z\le1\). Summing \(F\) and \(F^2\)
+gives
+\[
+ A_{12}-A_{20}=128z-4,\qquad A_{12}+A_{20}=496.
+\]
+Both spectra have all three weights. The full-support codes are projective.
+Adjoining \(\mathbf 1\) gives a parent with weight enumerator
+\[
+            1+496Z^{12}+1054Z^{16}+496Z^{20}+Z^{32}.
+\]
+To check attainment, use the ten nonconstant rows of each \(D_e\).
+The proofs in \texttt{Orbit32Parent3} and \texttt{Orbit32Parent5}
+check all \(2^{10}\) inputs to the binary encoders. Each nonzero input
+has output weight \(12,16\) or \(20\), proving injectivity and giving
+dimension ten. Adjoining the constant row gives dimension eleven.
+
+\subsection{Why the parent hypothesis forces this spectrum}
+
+For a word of weight \(0<b<2d\) in a code of distance at least \(d\),
+project onto its zero positions. It spans the kernel, because any further kernel word
+and its sum with the chosen word would have total weight \(b<2d\).
+Each nonzero residual
+word of weight \(r\) has two lifts of total weight \(b+2r\). The
+dimension therefore drops by one and the distance is at least
+\(d-\lfloor b/2\rfloor\).
+
+There is no even \([13,5]\) code of distance at least six. Weight ten
+would leave four dimensions on three positions, and two words of weight
+twelve would differ in two positions. Summing \(F^2+2F=13+2K_1+2K_2\)
+gives at least \(416\), whereas the values at \(0,6,8,12\) give at most
+\(195+30\cdot3+99=384\).
+
+A \([19,10]\) code of distance at least six could be made even by
+puncturing and appending parity. Its \(171+969\) pairs and triples of
+positions give only \(1024\) possible column sums. For a colliding pair of sets, the column sum over their nonempty
+symmetric difference is zero. Enlarge their union to a six-set \(S\)
+and choose \(i\) in the symmetric difference. Vanishing on
+\(S\setminus\{i\}\) forces vanishing on all of \(S\). Deleting
+these six positions leaves an even subcode of dimension at least five
+on thirteen positions, a contradiction. To check attainment at dimension nine, form all
+nonempty binary sums of the following row masks from \texttt{Example19.lean},
+with bit zero first. The minimum output weight is six.
+\[
+    255,\ 1628,\ 2387,\ 13095,\ 20569,\ 37709,\ 70211,\ 135729,\ 266614 .
+\]
+
+In a parent, weights \(13,14\) would leave ten dimensions of length
+\(19,18\) and distance at least \(6,5\), respectively. The second case
+reduces to the first by appending parity. Weight \(19\) leaves a
+\([13,10]\) residual of distance at least three, although thirteen
+unit vectors cannot occupy distinct cosets among eight. For \(17,18\)
+the pairs of residual positions outnumber the cosets
+(\(105>32\), \(91>16\)). Two pair indicators in one coset differ by a
+word of weight four by the distance bound. Its lifts have total weight
+\(25\) or \(26\), forcing weight \(13\) or \(14\).
+
+At length \(32\) expand
+\[
+ F(F+32)(F^2-64)=960+960K_1+240K_2+192K_3+24K_4 .
+\]
+The zero word alone contributes the lower bound \(960\cdot2048\).
+All other terms on the left are nonpositive after the exclusions.
+Thus the only possible positive weights are \(12,16,20,32\). Weight
+\(32\) must occur by the bound \(N\le32^2\) for the other three weights.
+A higher dimension would allow eleven dimensions vanishing on a chosen
+coordinate, contradicting the presence of~\(\mathbf 1\).
+
+Every complement in a parent now has the three allowed weights. Fix one
+such complement \(U\), for instance a coordinate kernel. All complements
+are graphs of linear maps \(U\to\langle\mathbf 1\rangle\). Of the
+\(2^{10}\) maps, exactly the \(32\) distinct coordinate forms on \(U\)
+give a zero position. Adjoining \(\mathbf 1\) to \(U\) recovers the
+parent, so the frequencies computed above apply to every parent.
+
+\subsection{Reducing an arbitrary parent to twelve cases}
+
+A parent is doubly even, hence self-orthogonal. Every nonempty check
+has even size because \(\mathbf 1\) is present. Distinct columns and
+pair sums on a complement exclude sizes two and four. Take a minimum support
+\(A\) of size twelve and let \(B\) be its complement. The set \(A\) is
+a check. Any eleven columns on \(A\) vanish on the nonzero indicator
+of \(B\), so they are dependent. Splitting off a proper check therefore
+partitions \(A\) into two checks \(P,Q\) of size six.
+
+The kernel on restriction to \(A\) consists of zero and the indicator
+of \(B\). Any other kernel word and its complement on \(B\) would be
+nonzero with total weight twenty.
+The image is the full product of the two even subspaces on \(P,Q\).
+Choose a pivot in each block and lift the five pairs through each pivot.
+Their restrictions to \(B\), called tails, can be complemented
+independently. Together with the indicator of \(B\) the lifts generate
+the parent.
+
+The five tails from \(P\) have distinct columns on \(B\). Otherwise
+the sum of two evaluations on \(B\) would be a sum over some
+\(S\subseteq Q\), also over \(Q\setminus S\). Both \(2+|S|\) and
+\(8-|S|\) would be at least six. Index the characters of these
+five-bit columns by the even subsets of \(P\), using the pivot as parity
+bit. For two- and four-subsets the tail weights are respectively \(10\)
+and \(8\) or \(12\), by considering both lifts. The corresponding
+character sums are \(0\) and \(\pm4\). Parseval leaves
+\(32\cdot20-20^2-15\cdot4^2=0\) for the square of the six-set sum.
+
+Translate the columns to omit zero. Fourier inversion at zero gives
+five positive four-subset sums among the fifteen. Join the two omitted vertices of each
+such subset. At a singleton (the all-ones vector for the pivot), a vertex of degree \(d\)
+gives the unnormalised sum \(20+4(4d-5)=16d\in\{0,32\}\). The five edges form a five-cycle
+and an isolated point. After permuting the block and ordering \(B\),
+the five-bit columns in decimal, least significant bit first, are
+\[
+\begin{gathered}
+3,6,12,15,17,23,24,27,29,30,\\
+1,2,4,8,11,13,16,21,22,26 .
+\end{gathered}
+\]
+
+\paragraph{Finite coverage in Lean.}
+Read each tail as a mask with position zero at the low bit. Choose bit
+\(19\) zero on the five tails from \(Q\). Each tail and each pairwise
+sum has weight ten, and adding any two-set or six-set tail from \(P\)
+must give weight eight or twelve. Since \(A\) has zero tail, the two six-set masks agree up to complement.
+The mask for \(P\) is \(1047552\), so bit \(19\) forces the bitwise XOR of the five \(Q\)-tails to be \(1023\).
+The six-set test flips the upper ten bits, forcing half-weights four and six in either order.
+The verified filters leave \(1120\) candidate rows. Permutations
+preserving the first projection and changes of lifts reduce the first
+row to fourteen choices. Order the remaining four rows increasingly
+and recover the last from the sum. The proof checks that every admissible
+tuple occurs in the twelve-entry list in \texttt{Clique32Defs.lean}.
+This step includes the implications justifying each pruning test.
+For every entry a coordinate bijection and the images of the generator
+rows give inclusion in \(D_3\) or \(D_5\). Equal dimension gives equality.
+The coverage and reconstruction are both part of the proof~\cite{base-All}.
+A \href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/1413dd346d0a31f045bc0fcfebb2364e8a7bd49c}{separate supplement}
+checks the row constraints in both directions and proves the twelve
+ordered tuples distinct. The first row must be a listed representative.
+Only the remaining four rows are required to be in increasing order.
+This is a count before classification up to coordinate permutation.
+
+\subsection{Separation, orbits and stabilizers}
+
+Both representatives admit the rotation \(R(x)=Xx\) of the nonzero
+points. Under a putative equivalence the two order-\(31\) subgroups
+can be aligned by conjugation, since \(31^2\nmid32!\). A further
+rotation makes the equivalence fix \(1\). The resulting permutation multiplies exponents
+of \(X\) by a unit modulo \(31\). The exponents \(0,2,3,4,9,11\)
+give a check on \(D_5\). For each of the thirty multipliers,
+\texttt{Sep32.lean} exhibits a row of \(D_3\) violating the transported
+check.
+
+A complement has columns \((x+s,x^e+t)^{\top}\). Translating the
+positions clears the first parameter after row operations. Rotation
+is transitive on the nonzero remaining parameters. The representatives
+\(C_{e,0},C_{e,1}\) have different zero counts, and an equivalence of
+complements carries their parents to each other.
+
+To bound the group orders, fix \(\{0,1\}\) setwise. Join two distinct
+remaining positions \(i,j\) when the sum of columns at \(0,1,i,j\) equals a pair
+sum. With neighbour sets \(N(i)\) and \(N(0)=N(1)=\varnothing\), use
+\[
+ L(i,j)=\sum_{k\in N(j)} |N(i)\cap N(k)|^2 .
+\]
+The two \texttt{Aut32Table} certificates show that \(L(2,2)\) occurs
+ten times on the diagonal. Once \(2\) is fixed, the singleton entries
+in its row fix \(22\) or \(24\) coordinates. Every word must then be
+fixed by minimum distance, and distinct columns force the identity.
+This bounds the order by \(10\binom{32}{2}=4960\).
+The common permutations \(R\), \(x\mapsto x+1\) and \(x\mapsto x^2\)
+attain this bound. They act transitively on ordered pairs of distinct
+points, and the five powers of squaring have different images of \(2\)
+while fixing \(0,1\). This proves equality of the two groups.
+Orbit--stabilizer gives \(4960/992=5\) and \(4960/32=155\) for
+the complements. Each class of group order \(g\) contributes \(32!/g\)
+labelled subspaces.
+
+Bouyukliev and Jacobsson report the two parent classes and group
+orders~\cite{base-BJ}. The multiplier argument and common group have
+precedents in~\cite{base-RZ,base-BC}. Charpin's coset counts give the
+two complement distributions for \(D_3\), and Brouwer's arrays yield
+examples for \(D_5\) on deletion of a generator~\cite{base-Charpin,base-Brouwer}.
+For the full-support spectrum, Table~3.1 of~\cite{base-KKS} gives
+a lower bound on the number of projective types. The finite coverage
+above supplies the exhaustion step independently of those tables.
+
+\section{Shortening to length 31 and the two dual families}\label{base-short}
+
+For a code \(E\), write \(\delta_E(y)=\min_{x\in E}\wt(y+x)\) and
+\(R(E)=\max_y\delta_E(y)\). Here shortening at a position means taking
+the kernel of its coordinate form and then deleting that position.
+
+\begin{theorem}\label{base-thm-short}
+At length \(31\) and minimum distance at least \(12\), dimension ten
+is optimal. Its two classes arise by shortening \(D_3,D_5\). Each has
+distinct nonzero columns, group order \(155\), and weight enumerator
+\[
+        1+310Z^{12}+527Z^{16}+186Z^{20}.
+\]
+In each class there are \(31!/155\) labelled subspaces, six invariant
+under a specified \(31\)-cycle. For every such optimum \(C\),
+\(R(C)=11\) and the farthest vectors are exactly \(\mathbf 1+C\).
+\end{theorem}
+
+\subsection{Forcing the three weights}
+
+Appending a zero coordinate rules out dimension eleven by
+Theorem~\ref{base-thm-four}. For dimension ten the key step is to force
+the three weights before adjoining \(\mathbf 1\). We give the residual
+argument from~\cite{base-Short}.
+
+In an even \([17,8]\) code of distance at least six any four columns are
+independent. Otherwise shortening at those positions leaves at least
+five dimensions on thirteen positions, already excluded. Thus the sums
+of \(K_1,\ldots,K_4\) vanish. Put
+\[
+\begin{aligned}
+ Q(w)&=2(6-w)(8-w)(10-w)(12-w)\\
+     &=45+15K_1+15K_2+3K_3+3K_4,\\
+ T(w)&=4(8-w)(10-w)(12-w)=66+30K_1+9K_2+3K_3 .
+\end{aligned}
+\]
+The sum of \(Q\) equals \(Q(0)=45\cdot256\), ruling out \(14,16\).
+Summing \(T\) gives \(66\cdot256=3840+192A_6\), so \(A_6=68\).
+Extend a \([17,9]\) code of distance at least five by parity.
+A word of weight \(14\) or \(16\) could be retained in eight dimensions
+after shortening at a zero, which is impossible. At length \(18\),
+\(Q=45+15K_2+3K_4\). Its sum is at least \(45\cdot512\) and only
+weights \(0,18\) can contribute, each with \(45\cdot256\). Thus
+the original code contains \(\mathbf 1\) by puncturing, and has at
+least \(68\) words of weight six by shortening at the parity position.
+
+Now suppose an even \([31,10]\) code of distance at least twelve has
+a word \(x\) of weight fourteen. Its residual has the latter length-\(17\)
+parameters. Each weight-six word lifts to weights twelve and fourteen,
+giving at least \(68\) distinct words of weight fourteen. For each such
+\(x\), lifting the residual all-ones word gives a pair with sum \(x\),
+total weight \(48\) and disjoint zero sets.
+
+At most seven values of \(x\) can arise from two words of weight
+\(24\). Their seven-element zero sets meet pairwise in at most one
+position. If there are \(p\) sets and \(r_i\) contain position \(i\),
+the number of disjoint pairs is
+\[
+   \binom p2-\sum_i\binom{r_i}{2}
+      \le 3p-\frac{9p^2}{31}\le\frac{31}{4},
+      \qquad 31\sum_i r_i^2\ge(7p)^2 .
+\]
+Some word \(a\) must therefore have weight \(b\ge26\).
+Two distinct words have total weight at most \(50\) by minimum distance,
+so \(a\) is unique. Write \(B\) for its zero set and \(H\) for the
+subcode vanishing on \(B\), of dimension \(h\ge b-21\). Apart from
+at most seven exceptions, each \(x\) is one throughout \(B\),
+since its lifting pair contains \(a\).
+
+For \(b=26\), addition of \(a\) pairs the words of \(H\) other than
+\(0,a\) into weights \(12,14\), giving at least fifteen exceptions.
+For \(b=28,30\), weight \(24\) is impossible, so \(H\) contains no
+word of weight \(14\). Average the square of the sign sum on
+\(\supp(a)\) over \(H\). The result counts ordered pairs of equal
+coordinate forms on \(H\), including the diagonal, so it is an integer
+at least \(b\). On a coset of \(H\) this average cannot increase,
+since a surviving character contributes \(1\) or \(-1\).
+
+For \(b=30\), pairing by \(a\) gives weights \(12,18\) away from \(0,a\)
+and the average is \(36+1728/2^h\), impossible for \(h\ge9\).
+For \(b=28\), the pairs have weights \(12,16\), giving \(16+1536/2^h\).
+Thus \(h=7\) and the average is \(28\). Projection onto \(B\) has
+rank three. In a coset projecting to a unit vector on \(B\), paired
+weights sum to \(30\) and neither is \(14\). Restriction to \(\supp(a)\)
+therefore gives weights \(11,17\) and average square \(36\), a contradiction.
+
+This excludes \(14\). Weight \(18\) would leave a \([13,9]\) residual
+of distance at least three. Its even subcode has dimension at least
+eight, so the length-\(13\) obstruction forces weight four. Its lifts
+total \(26\), forcing \(14\) again. Finally
+\[
+       4(12-w)(16-w)(20-w)=15+15K_1+3K_2+3K_3 .
+\]
+The zero word reaches the lower bound \(15\cdot1024\) on the sum.
+Every remaining term is nonpositive. This forces the three weights
+in the even case.
+
+Puncturing any coordinate and appending parity preserves dimension
+and gives an even code of distance at least twelve. An odd weight
+\(w<31\) could give either \(w-1\) or \(w+1\), yet the allowed weights
+contain no pair differing by two. Weight \(31\) would give \(30\).
+This removes the parity assumption.
+
+\subsection{Recovering the parent and counting cyclic copies}
+
+Append a fixed zero position and adjoin \(\mathbf 1\). This gives a
+parent, necessarily unique since every parent contains \(\mathbf 1\).
+Shortening there inverts this operation on labelled subspaces. The new
+position is the unique zero of the padded code, so deleting it preserves
+equivalence and the automorphism group. The one-zero row of
+Theorem~\ref{base-thm-four} now gives the two classes, profiles and orders.
+
+A group of order \(155\) has a subgroup of order \(31\). Every element
+of order \(31\) acts trivially on the five cosets of this subgroup, so
+belongs to it. Each of the thirty nonidentity elements is a \(31\)-cycle.
+Choosing a start point yields \(30\cdot31\) cyclic orderings with
+\(155\) per resulting labelled code. Thus each class gives six copies
+invariant under the standard shift.
+
+If \(\delta_C(y)\ge11\), adjoining \((y,1)\) to the padded code gives
+a parent. Its all-ones word forces \(y+\mathbf 1\in C\).
+Conversely every vector of \(\mathbf 1+C\) sees \(186,527,310,1\) words
+at distances \(11,15,19,31\), respectively. These are exactly the
+\(1024\) farthest vectors. For earlier classifications, explicit matrices
+and cyclic covering radii, see~\cite{base-BJ,base-CK,base-DS}.
+
+\subsection{Dual spectra, designs and covering radii}
+
+Let \(E\) be either a length-\(31\) optimum or a length-\(32\) parent.
+For \(N_j(y)=|\{v\in E^\perp:\wt(v+y)=j\}|\), character summation gives
+\[
+   |E|N_j(y)=\sum_{x\in E}(-1)^{x\cdot y}K_j(\wt(x)).
+\]
+Indeed a \(j\)-subset contributes precisely when its indicator plus
+\(y\) belongs to \(E^\perp\). Setting \(y=0\) recovers the MacWilliams
+identity~\cite{base-MW}. Substitution of the two enumerators determines
+every dual coefficient. The tables \texttt{profile31} and
+\texttt{profile32} in \texttt{ShortChallenge.lean} give the coefficient
+lists. Their first positive weights are five and six, with multiplicities
+\(186\) and \(992\), respectively.
+
+For every centre, the same formula yields
+\[
+ \begin{aligned}
+ n=31:\quad &N_3+N_2+5N_1+5N_0=5,\\
+ n=32:\quad &N_4+8N_3+10N_2+40N_1+40N_0=40 .
+ \end{aligned}
+\]
+The corresponding combinations of \(K_j\) vanish at every positive
+primal weight. In length \(31\), take \(y\) of weight two. Removing
+the zero word leaves four minimum supports containing the pair.
+In length \(32\), take \(y\) of weight three and use \(K_3+5K_1\).
+Its values \(5120,-5120\) at \(0,32\) enter with opposite signs, giving
+\(N_3+5N_1=5\). Again four minimum supports contain the triple.
+This yields designs \(2\text{-}(31,5,4)\) and \(3\text{-}(32,6,4)\)
+directly, in agreement with the design criterion of~\cite{base-AM}.
+Both designs also follow from Ding and Li~\cite[Theorems~13 and~15]{base-DL}
+at \(m=5\). For length \(31\), order the nonzero field elements by powers
+of \(X\). The two duals are the cyclic codes \(C_{1,3}\) and \(C_{1,5}\),
+since the checks are the sums against \(x\) and \(x^e\). Their complete
+regularity and covering radius three are recorded in~\cite[Theorem~2.5]{base-RZ}.
+
+The identities bound the dual covering radii by three and four.
+Since \(186\binom53<\binom{31}3\) and \(992\binom64<\binom{32}4\),
+some triple in length \(31\) and some four-set in length \(32\)
+are contained in no minimum support. Their indicators have no dual word within
+distance two, and evenness of the length-\(32\) dual excludes distance
+three for the four-set. Both bounds are sharp. At a farthest centre the
+identities give five and forty nearest dual words, respectively.
+
+\section{Covering layers and the nine extendible classes}\label{base-layers}
+
+Here an extension raises the dimension on the same \(32\) positions.
+A ten-dimensional code \(C\) is \emph{extendible} if it lies in a parent.
+Let \(t(C)\) count four-element sets of positions meeting the support
+of every word of weight \(20\) in \(C\).
+
+\begin{theorem}\label{base-thm-layers}
+Every binary \([32,10]\) code \(C\) with \(d(C)\ge12\) satisfies
+\(R(C)\le12\). Equality holds precisely for the extendible codes.
+There are nine equality classes, distinguished by \(t(C)\). Four omit
+\(\mathbf 1\) and five contain it. Each extendible code lies in one
+or two labelled parents. This number equals the number of cosets of
+\(C\) of minimum weight twelve.
+\end{theorem}
+
+Harada and Suda~\cite{base-HS} considered length-\(32\) codes maximal
+under inclusion among those containing \(\mathrm{RM}(1,5)\) and having
+weight set exactly \(\{0,16-a,16,16+a,32\}\) for some \(0<a<16\).
+They found two \([32,11,12]\) classes and \(102\) ten-dimensional
+classes. None of the \(102\) is among the nine equality classes in
+Theorem~\ref{base-thm-layers}, since their computations give minimum
+distance \(12\) and covering radius \(10\) for \(101\) of them
+and minimum distance \(8\) for the remaining class. They also report
+covering radius eight for both parents~\cite[p.~18]{base-HS}.
+
+\subsection{Minimum words span the parent}
+
+Among the \(496\) minimum supports in a parent, \(496-310=186\) contain
+a given point. For three distinct points the sum of the coordinate
+forms takes value one on \(\mathbf 1\) and is distinct from every
+coordinate form by pair-sum distinctness. Thus \(246\) minimum words
+have even parity on the triple. Fix two points and sum over the third,
+including repeats. The total is \(30\cdot246+2\cdot310=8000\).
+A minimum word contributes \(20\) if the two entries agree and \(12\)
+otherwise. This gives \(240\) disagreements and pair incidence
+\((2\cdot186-240)/2=66\). The triple incidence \(\lambda\) follows from
+\[
+          496-246=3\cdot186-6\cdot66+4\lambda,
+          \qquad \lambda=22 .
+\]
+This recovers the minimum-support design by counting complements
+(see also~\cite{base-DL}).
+
+The other \(495\) minimum supports meet a fixed one in \(2,4,6\) points.
+Counting supports, incident points and incident pairs gives
+\(60,255,180\) occurrences, respectively. A fixed word of weight
+\(12\) therefore has \(180\) ordered decompositions into two minimum
+words. Complementation gives \(60\) for weight \(20\). For a word of
+weight \(16\), the intersection size \(m\) with a minimum support lies
+in \(\{4,6,8\}\). Summing \((m-4)(m-6)\) over the minimum supports gives
+\(8\cdot120\), hence \(120\) decompositions. Finally \(\mathbf 1\)
+is the sum of a minimum word and its complement. The minimum words span
+the parent.
+
+If \(\delta_C(y)\ge12\), adjoining \(y\) gives a parent. A strict
+inequality would put all its minimum words in \(C\), contradicting
+spanning. Conversely a parent through \(C\) supplies one nonzero coset
+modulo \(C\), necessarily of minimum weight twelve. These constructions
+are inverse. When \(\mathbf 1\notin C\), the only possible parent is
+\(C+\langle\mathbf 1\rangle\), and it works exactly for the four classes
+of Theorem~\ref{base-thm-four}.
+
+\subsection{The distance distribution of a parent}
+
+Let \(M_j\) count the cosets of \(D\) of minimum weight \(j\).
+The number of vectors at distance \(j\) is \(2048M_j\).
+Both parent types have the same distribution.
+\[
+\begin{array}{crrrrrrrrr}
+\toprule
+j&0&1&2&3&4&5&6&7&8\\
+\midrule
+M_j&1&32&496&4960&35960&201376&691920&842208&320199\\
+\bottomrule
+\end{array}
+\]
+Errors of weight at most five give distinct cosets. Six-sets in the same coset
+are disjoint, and four such sets would sum to a word of weight \(24\).
+Writing \(u_i\) for the number of cosets with \(i\) six-set leaders,
+count leaders, ordered pairs and ordered triples of distinct leaders
+in a common coset to obtain
+\[
+\begin{aligned}
+ u_1+2u_2+3u_3&=\binom{32}6,&
+ 2u_2+6u_3&=496\binom{12}6,&
+ 6u_3&=496\cdot180 .
+\end{aligned}
+\]
+For the last count, \((A,B,C)\mapsto(A\cup B,A\cup C)\) is a
+bijection to ordered minimum supports meeting in six points. Thus
+\((u_1,u_2,u_3)=(492528,184512,14880)\).
+
+\paragraph{Finite covering certificates.}
+For each representative the \texttt{Odd32} proof in~\cite{base-Layers}
+forms \(H\) by adding to \(D\) one word from each of three tables of
+size \(32\). Lean checks closure under addition and the actions of the
+rotation and a parent automorphism sending \(0\) to \(1\). For every
+\(j\) it checks a witness \(k\) with \(e_j+e_1+e_0+e_k\in H\), where
+\(e_i\) denotes a unit vector. Thus \(\bigcup_j(e_j+H)\) is stable
+under addition of \(e_1+e_0\), and by rotation under every \(e_j+e_0\).
+This covers all odd vectors. Move the distinguished point to \(0\)
+and reduce the first table index to \(0\) or \(1\) by rotation modulo
+the parent. For each of the remaining \(2\cdot32^2\) triples a checked
+parent word lies within distance seven. Every even vector has an odd
+neighbour and hence lies within distance eight. Addition of a unit
+vector exchanges the two parities of cosets. Subtracting the lower
+layers from the two equal halves gives the last two counts and \(R(D)=8\).
+
+\subsection{Separating and exhausting the hyperplanes}
+
+Write the words of \(D_e\) as
+\[
+  x\longmapsto \epsilon+a\cdot x+b\cdot x^e,
+       \qquad \epsilon\in\F,\quad a,b\in\F^5 .
+\]
+The dots pair coefficient bits. Each row of Table~\ref{base-catalogue}
+gives the kernel of a form on \((\epsilon,a,b)\), with \(a_0,b_0\)
+the constant bits. Write \(g=|\Aut(C)|\) and let \(p\) count parents
+through the labelled code.
+
+\begin{table}[htbp]
+\centering
+\caption{Ten-dimensional codes of covering radius twelve at
+length \(32\) and distance at least twelve. The last row occurs
+in both parent types.}\label{base-catalogue}
+\begin{tabular}{clrrrrrr}
+\toprule
+\(e\)&Form&\(t\)&\(A_{12}\)&\(A_{16}\)&\(A_{20}\)&\(g\)&\(p\)\\
+\midrule
+3&\(\epsilon+b_0\)&230&246&527&250&5&1\\
+3&\(\epsilon\)&930&310&527&186&155&1\\
+5&\(\epsilon+b_0\)&305&246&527&250&5&1\\
+5&\(\epsilon\)&1085&310&527&186&155&1\\
+\midrule
+3&\(a_0\)&270&240&542&240&10&1\\
+3&\(a_0+b_0\)&240&256&510&256&20&2\\
+5&\(a_0\)&390&240&542&240&10&1\\
+5&\(a_0+b_0\)&280&256&510&256&20&2\\
+3 or 5&\(b_0\)&160&240&542&240&160&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each representative Lean checks the encoding of all \(1024\) words.
+At position \(i\) store a mask for the words of weight \(20\) vanishing
+there. A four-set contributes to \(t\) precisely when the four masks
+have empty intersection. This computes the distinct entries of the
+third column. For the last row the binary linear permutation with basis
+images \((1,29,22,17,25)\) pulls the exponent-five kernel back to the
+exponent-three kernel.
+
+For a complement, \(t\) also counts cosets of minimum four whose
+translate by \(\mathbf 1\) has minimum ten. Indeed a four-set gives a
+unique leader. A disjoint weight-\(20\) support gives translated minimum
+eight. Otherwise the translated minimum is even and at least ten.
+It cannot be twelve, since the unique farthest coset is
+\(\mathbf 1+C\). In particular, within the four complement classes a
+zero position occurs exactly when \(t\ge930\).
+
+\paragraph{Finite stabilizer bounds.}
+For the three forms \(a_0,a_0+b_0,b_0\) the checked upper bounds on
+\(g\) are \(10,20,160\). To reproduce the tests, join \(i\ne j\)
+when the columns \(v_i,v_j\) differ and there exist positions
+\(k\notin\{i,j\}\) and \(l\) with \(v_i+v_j+v_k=v_l\).
+The index \(l\) may equal \(i\) or \(j\). With adjacency
+matrix \(A\) and \(B=A^2\) form
+\[
+    W(r,i)=\sum_j (1+A_{ij})(1+A_{rj}) B_{rj}^{\,2}.
+\]
+For the first two forms the diagonal allows ten images of \(2\).
+Fixing it, the pairs \((W(i,i),W(2,i))\) separate the points except
+possibly \(0,1\) for the second form. For the common row use \(e=3\).
+There are at most \(32\) images of \(0\), then five of \(2\) once \(0\)
+is fixed. With both fixed, \(5\) can map only to \(5\) or \(26\).
+The equation \(v_0+v_2+v_{26}=v_{24}\) rules out \(26\), since
+\(v_0+v_2+v_5\) is absent. The three rows indexed by \(0,2,5\)
+then distinguish all positions.
+
+\paragraph{The counting argument.}
+For a fixed parent \(D\), let \(s_D(C)\) count its hyperplanes equivalent
+to \(C\) and let \(p_D(C)\) count parents equivalent to \(D\) through
+\(C\). Counting permutations carrying \(C\) into \(D\) gives
+\[
+             s_D(C)\,g=4960\,p_D(C).
+\]
+For the middle form \(a_0+b_0\), positions \(0,1\) agree on the kernel.
+Swapping them preserves the kernel and moves the parent, since otherwise
+a parent word separating them would give a weight-two difference.
+The three lower bounds for \(s_D\) are therefore \(496,496,31\).
+They sum to the \(1023\) hyperplanes containing \(\mathbf 1\), and
+their \(t\)-values separate them. Equality forces the orders and
+multiplicities in the table. The other \(1024\) hyperplanes are the
+complements already counted. The common row has one parent of each type.
+
+On labelled positions the counts with one and two parents are
+\(3040\cdot32!/4960\) and \(527\cdot32!/4960\), respectively.
+Two distinct parents sharing a hyperplane intersect in precisely that
+hyperplane. Each parent thus meets \(496\) others of its own type and
+\(31\) of the other type in dimension ten.
+
+The weight enumerator alone cannot decide extendibility. Take the
+five coordinate functions on \(K\), the constant one and the following
+four hexadecimal masks, with bit zero at position zero.
+\begin{center}
+  \texttt{e22e8448}\quad \texttt{5cf6ca60}\quad
+  \texttt{6a9a30c0}\quad \texttt{7d822828}
+\end{center}
+This span has the enumerator of the
+common row but \(t=272\), absent from the table. The classification
+concerns only the equality case \(R(C)=12\). For an earlier example
+of parents with a common ten-dimensional subcode, see~\cite{base-FK}.
+
+Yang and Qiu~\cite[Example~4]{base-YQ} give a binary \([32,10,12]\)
+code with weight enumerator \(1+240z^{12}+542z^{16}+240z^{20}+z^{32}\).
+The same enumerator occurs in three rows of Table~\ref{base-catalogue}.
+It therefore cannot identify a permutation class.
+
+\section{Intersections on a fixed set of positions}\label{geom-graph}
+
+Keep the 32 positions labelled. Each binary $[32,11,12]$ parent is a
+vertex, and two distinct parents are adjacent when their intersection
+has dimension ten. A \emph{type} is a permutation class. Write
+$D^p=\{w\circ p:w\in D\}$, with $pq=p\circ q$. Freibert and
+Kim~\cite[Sec.~5.4]{base-FK} exhibit two inequivalent parents meeting
+in dimension ten. We study all such pairs and also the intersections
+within each type.
+
+\begin{theorem}\label{geom-components}
+The full graph is connected and bipartite. Each vertex has 496 neighbours
+of its own type, one for each coordinate transposition, and 31 of the
+other type. Retain only the edges between types. Two vertices lie in the
+same component of this smaller graph exactly when they have the same
+space
+\[
+ A(D)=\{w\in D:\ \forall s\in\Aut(D),\
+           s^2=1\implies w\circ s\in\{w,w+\mathbf 1\}\}.
+\]
+This space has dimension six. Each component has 64512 vertices of
+each type.
+\end{theorem}
+
+\subsection{Edges and the affine space}
+Use $K=\F[t]/(t^5+t^2+1)$ and the parents $D_e$ of
+Section~\ref{base-four}, whose words are the functions
+$x\mapsto c+a(x)+b(x^e)$ for $e=3,5$, binary linear forms $a,b$
+and $c\in\F$. The two parents have the same coordinate group
+$G=K^+\rtimes H_0$ on these positions. Here $H_0=\langle R,F\rangle$
+with $R(x)=tx$ and $F(x)=x^2$, so $|H_0|=155$ and $|G|=4960$.
+Put $M=I+F+F^{-1}$. Its basis images are $(1,29,22,17,25)$, where
+bit $j$ gives the coefficient of $t^j$.
+
+Every parent contains $\mathbf 1$. Among its 1023 hyperplanes
+containing $\mathbf 1$, the incidence counts of Section~\ref{base-layers}
+give 496 with no further parent, 496 with one more parent of the same
+type and 31 with one more of the other type. Interchanging two
+positions fixes the hyperplane on which they agree and moves the
+parent, since a change of weight two cannot lie in the parent.
+Distinct pairs give distinct hyperplanes by uniqueness of pair sums.
+This exhausts the edges within a type. By the identification of the
+common hyperplane, the ordered edges with types $3,5$ in that order
+are precisely $(D_3^p,D_5^{Mp})$.
+
+Transpositions connect each type and this edge joins them.
+Translations on $K$ are even permutations, as are $M$ and the
+elements of $H_0$. Thus the signs $\operatorname{sgn}(p)$ at $D_3^p$
+and $-\operatorname{sgn}(p)$ at $D_5^p$ are well defined and reverse
+along every edge.
+
+Since $H_0$ has odd order, the elements of $G$ whose
+square is the identity are precisely the translations. The condition on $w$ becomes
+$w(x+y)=w(x)+w(y)+w(0)$. Hence $A(D_e)$ is the space of affine
+functions. Its nonconstant words have weight 16. This description
+transports under relabelling. A transposition leaves a common space of
+32 affine words, those agreeing at the two positions. Since $M$ is
+linear, edges between types preserve the entire space.
+
+For the converse, work only with edges between types. The permutations
+$p$ for which $D_3^p$ is reachable from $D_3$ form a group by
+transport and reversal of walks. It contains $G$ and also
+$M^{-1}GM$ via $D_5^M$. Five products in $R$ and $M^{-1}RM$,
+verified in Lean, give the elementary row additions around a directed
+five-cycle. For distinct $i,j,k$, squaring the product of the
+additions $i\to j$ and $j\to k$ gives $i\to k$. Row reduction now
+gives the full binary linear group, and the translations give the
+affine group. Also $D_3^{M^{-1}}$ is adjacent to $D_5$. Conversely
+a permutation preserving the affine functions must be affine, by
+testing the five coordinate functions. This proves the component
+criterion and gives
+\[
+ \frac{32\cdot31\cdot30\cdot28\cdot24\cdot16}{4960}=64512
+\]
+vertices on either side. Removing translations from the left leaves
+one copy of $H_0\backslash\GL(5,2)$ on each side.
+
+\subsection{Distances and antipodes}
+
+In this subsection, distances refer to the graph retaining only edges
+between types. Put $P_0=D_3$, $P_1=D_5$, $U_0=M$, $U_1=M^{-1}$.
+The neighbours of $P_s^p$ are
+\[
+             P_{1-s}^{U_sR^a p},\qquad a\in\mathbb Z/31\mathbb Z.
+\]
+An equality between two entries would put
+$U_sR^{a-a'}U_s^{-1}$ in $H_0$, since it fixes zero. Comparison
+with $R^uF^v$ at $1$ determines $u$. Testing at $2$ and $4$ excludes
+all nonzero differences for all five $v$. As the degree is 31, these neighbours
+exhaust the possibilities.
+
+Let $W_n$ denote the endpoints of walks of \emph{exactly} $n$ steps
+from $D_3$, allowing backtracking. Table~\ref{geom-walks} counts
+orbits under right multiplication by $H_0$, which fixes the root.
+\begin{table}[htbp]
+\centering
+\caption{Numbers of orbits of each size among the walk endpoints.}
+\label{geom-walks}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Size 1 & Size 31 & Size 155 & $|W_n|$\\
+\midrule
+0 & 1 & 0 & 0 & 1\\
+1 & 0 & 1 & 0 & 31\\
+2 & 1 & 0 & 4 & 621\\
+3 & 0 & 1 & 53 & 8246\\
+4 & 1 & 1 & 302 & 46842\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lean checks a walk to each representative. To prove exhaustion through
+step four it checks $31(1+1+5+54)=1891$ transitions. For each current
+row $p$ and each $a$ there is a row $q$ at the next step satisfying
+$q=l U_{n\bmod 2}R^a p r$ with $l,r\in H_0$. The chart gives the same
+vertex after left multiplication by $l$, since $l$ fixes both
+standard parents. The right factor accounts for the orbit.
+
+The orbit certificates use linearized polynomials
+$L_c(x)=\sum_{0\le i<5,\ c_i\ne31}t^{c_i}x^{2^i}$ for the nonidentity rows,
+with $c_0=c_1=0$. Exponents are residues modulo 31 and the symbol
+31 denotes an absent term. The coefficients are unique and the maps
+can be compared on five basis vectors. If
+$L_d=R^aF^bL_c R^uF^v$, normalizing the first two coefficients
+gives, for $r=-b-v$ modulo five,
+\[
+ d_j=2^b\big(c_{r+j}-c_r+(2^j-1)(c_r-c_{r+1})\big).
+\]
+Here $c_r,c_{r+1}$ must be present, and a missing $c_{r+j}$ gives
+a missing $d_j$. Each row minimizes $1024c_2+32c_3+c_4$ over these
+at most 25 transformations. Distinct minima separate the rows. For
+size 155 only the identity gives a tie. For size 31 this holds
+when the right factor is restricted to rotations. Identities
+$L_c F^i=h_iL_cR^{y_i}$ with $h_i\in H_0$ supply the matching upper
+bound for the short walks.
+
+At step five, 425 walks certify at least $414\cdot155+11\cdot31=64511$
+distinct endpoints other than $D_5$. No walk of this length reaches
+$D_5$. Every first neighbour meets $D_5$ in dimension six, as five
+check rows vanishing on $D_5$ give the identity on the nonlinear
+rows of $D_5^M$, and $H_0$ transports this calculation. An edge
+raises the intersection dimension by at most one. The steps remaining
+after the first must therefore number at least five and be even.
+
+Every vertex on the starting side has a neighbour other than $D_5$,
+so $|W_6|=|W_7|=64512$. Subtracting $|W_{n-2}|$ from $|W_n|$
+for $n\ge2$ gives the sphere sizes
+\[
+\begin{array}{c@{\quad}rrrrrrrr}
+ n & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+ \# & 1 & 31 & 620 & 8215 & 46221 & 56265 & 17670 & 1 .
+\end{array}
+\]
+The symmetry below transports them to every root. Of the four
+nontrivial orbits at distance two, two have one transition back
+to the first sphere and two have two. Thus 310 vertices have one
+common neighbour with the root and 310 have two. This rules out
+distance regularity.
+
+The unique antipode of $D_3$ is $D_5$. In fact two parents are
+antipodal exactly when they are distinct and their coordinate groups
+are equal as subgroups on the given positions. To see this, relabel one parent as $D_3$ or $D_5$.
+For a parent $E$ with the same group $G$, each translation changes
+every word of $A(E)$ by a constant. Hence $A(E)$ is contained in
+$A(D_3)=A(D_5)$, and equality follows from dimension six. On the opposite side $R$ moves every
+endpoint in the five-step certificate by changing its right index
+$(a,i)$ to $(a+2^i,i)$. This leaves only $D_5$ fixed. On the starting
+side a candidate $D_3^p$ would have a companion $D_5^p$ with the same
+group, forcing $D_5^p=D_5$ and hence $D_3^p=D_3$. Rank checks give
+$D_3\cap D_5=A(D_3)$ and $\dim(D_5\cap D_3^M)\le7$. A common word
+outside the affine space attains the second bound. The latter pair
+are the antipodes of the endpoints of an edge. Their intersection
+dimension requires at least four steps. Their types require odd
+distance, so the five-step coverage gives distance five.
+
+\subsection{The automorphism group of one component}
+
+Represent vertices of the standard component by linear maps
+$p\in\GL(5,2)$. For the trace pairing $\operatorname{Tr}(xy)$ write $p^*$ for the
+adjoint and $\rho(p)=(p^*)^{-1}$. Since $F^*=F^{-1}$, $R^*=R$ and
+$M^*=M$, the map $P_s^p\mapsto P_{1-s}^{\rho(p)}$ is well defined on
+the two coset spaces and preserves adjacency. Composing it with the
+coordinate action of $M$ reverses the edge $D_3,D_5^M$. Relabelling
+now gives transitivity on ordered edges.
+
+To bound the abstract stabilizer of this ordered edge, index the
+two neighbourhoods by
+\[
+ L_j=D_5^{MR^j},\qquad Q_i=D_3^{M^{-1}R^i M}.
+\]
+Lean checks all 31 outgoing steps at each $L_j$, obtaining 20 adjacent
+pairs $(Q_i,L_j)$ with $i,j\ne0$. In each neighbourhood, two distinct
+vertices have just the centre as common neighbour exactly when their
+indices differ by an element of $S=\{\pm1,\pm2,\pm4,\pm8,\pm16\}$
+modulo 31. The check at zero suffices by rotation.
+
+A permutation preserving this relation and fixing zero sends $1$ to
+some $s\in S$. After multiplication by $s^{-1}$ it fixes both $0$
+and $1$. Give these points colours $3$ and $1$ respectively, and
+every other point colour $0$. This permutation preserves each
+successive colouring under the simultaneous rule
+\[
+ c'(i)=\left(17c(i)+\sum_{a\in S}c(i+a)^2\right)\bmod 4093.
+\]
+The numbers of colours are $3,6,18,30,31$. The last colouring forces
+the normalized permutation to be the identity. Of the 100 possible
+pairs of multipliers, only $(2^j,2^j)$ for $0\le j<5$ preserve
+the adjacency table. Right multiplication by $F^{-j}$ realizes them.
+Fixing one neighbourhood pointwise therefore fixes the other,
+and this implication propagates along walks. The ordered edge
+stabilizer has order five. The full automorphism group of the
+component has order
+\[
+                   129024\cdot31\cdot5=19998720.
+\]
+A symmetry of the graph with just the edges between types agrees
+on a component with a coordinate permutation exactly when it
+preserves the type of one vertex there. Indeed, after matching an incident ordered edge by
+relabelling, the remaining action is one of the five coordinate
+actions above. In Lean a symmetry of a component acts as the identity
+off the component.
+
+\section{A position missed by the minimum words}\label{geom-missed}
+
+Let $\mathcal C$ consist of binary linear codes $C$ of length 32,
+dimension ten and minimum distance at least 12 for which some position
+$i$ is \emph{missed}, meaning $w_i=0$ whenever $w\in C$ has weight 12.
+No position is marked for equivalence. The hypothesis allows both
+zero and repeated columns. Throughout, a column denotes a coordinate
+functional on the code.
+
+\begin{theorem}\label{geom-twenty}
+There are twenty permutation classes in $\mathcal C$, ten over
+each of the two length-31 types. Sixteen are projective. On fixed
+positions there are $2017\cdot32!/155$ codes. Their weight distributions
+are given in Table~\ref{geom-weights}.
+\end{theorem}
+
+\subsection{One-coordinate extensions}
+
+Puncturing any position is injective because there is no word of
+weight one. Puncturing at $i$ preserves the lower bound of twelve
+exactly when $i$ is missed. By Section~\ref{base-short} the punctured
+code then has weights $12,16,20$ with frequencies $310,527,186$
+besides the zero word. For the two base types see also
+\cite[p.~23]{base-BJ}. Thus on $C$ a position is missed if and only
+if its column is the parity form. Since the other 31 columns are
+distinct and nonzero, the missed positions form either a singleton
+or the pair of positions of a repeated nonzero column.
+
+Write $B$ for the punctured code padded with zero at $i$ and $e_i$
+for the unit vector there. All one-coordinate extensions of the punctured code at fixed dimension have the form
+\[
+                  C=\{x+f(x)e_i:x\in B\},\qquad f\in B^* .
+\]
+Every $f$ works. An equivalence can be made to match the chosen
+positions by swapping the equal columns if necessary. It then
+induces an equivalence of the padded codes carrying one form to the
+other, and any such equivalence lifts. Forgetting the mark doubles
+the stabilizer order exactly in the repeated case.
+
+At $x\in K$ the columns of $B$ are $(x,x^e)$, $e=3,5$, with $i$
+at zero. The base group of order 155 acts on the replacement
+column $(a,b)$ through
+\[
+             (a,b)\mapsto(ua,u^e b),\qquad
+             (a,b)\mapsto(a^2,b^2),\qquad u\in K^\times.
+\]
+If $a=0$ there are two orbits according as $b=0$ or $b\ne0$.
+Otherwise normalize $a$ to one and use the squaring orbits on
+$b/a^e$. Table~\ref{geom-systems} lists the ten representatives
+in order for each $e$. The orbit sizes are $1$ at index 0,
+$31$ at indices 1 through 3 and $155$ at indices 4 through 9.
+Index 0 has a zero column and index 3 has a repeated column.
+
+A \emph{triple} consists of three distinct positions whose columns
+sum to zero. The padded code has distinct sums of unordered pairs,
+including the pairs through its zero column. Any triple in $C$ must
+therefore contain $i$ and is unique if present. The representative
+checks give exactly indices 5, 7 and 8. Summing $32!/|\Aut(C)|$ over
+the classes gives, in units of $32!/155$, contributions $2$ from
+zero columns, $31$ from repetitions and $1984$ from projective codes.
+The projective contribution splits into $930$ with a triple and
+$1054$ without.
+
+\subsection{The four weight distributions}
+
+For a form $g$ on $B$ put $b_j(g)=\sum_{x\in B,\,\wt(x)=j}(-1)^{g(x)}$.
+Let $I_1,I_2$ indicate that $f$ is a column of $B$ or a sum of two
+columns at distinct positions, respectively. For $f\ne0$, summing
+the zeroth, first and second powers of $32-2\wt(x)$ against the
+character of $f$ gives
+\[
+\begin{aligned}
+ b_{12}(f)+b_{16}(f)+b_{20}(f)&=-1,\\
+ 32+8\big(b_{12}(f)-b_{20}(f)\big)&=1024I_1,\\
+ 1024+64\big(b_{12}(f)+b_{20}(f)\big)&=2048I_2 .
+\end{aligned}
+\]
+Indeed the coordinate signs sum to $32-2\wt(x)$ and each unordered
+pair has two orders. For nonzero $f$, the padded zero ensures $I_2=1$
+whenever $I_1=1$. For nonzero $f$ that is not a column, $I_2$
+detects a triple. The zero form leaves all weights unchanged. If $B$ has $N_j$ words
+of weight $j\in\{12,16,20\}$, their contributions to $A_j$ and
+$A_{j+1}$ in $C$ are $(N_j+b_j(f))/2$ and $(N_j-b_j(f))/2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Nonzero words in the four weight distributions for $\mathcal C$.}
+\label{geom-weights}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Columns & $A_{12}$ & $A_{13}$ & $A_{16}$ & $A_{17}$ & $A_{20}$ & $A_{21}$\\
+\midrule
+Zero & 310 & 0 & 527 & 0 & 186 & 0\\
+Repeated & 190 & 120 & 255 & 272 & 66 & 120\\
+Projective, triple & 158 & 152 & 255 & 272 & 98 & 88\\
+Projective, no triple & 150 & 160 & 271 & 256 & 90 & 96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The last layers at lengths 31 and 32}
+
+Write $\bar z=z+\mathbf 1$. We write $d(z,E)=\delta_E(z)$ for distance to a code
+and $d(z,x)=\wt(z+x)$ for distance to a word. For the punctured code $B'$ the known
+radius is 11~\cite[Table~I]{base-DS}. The two outer layers satisfy
+\[
+ d(z,B')\ge10\ \Longleftrightarrow\ d(\bar z,B')\le1,\qquad
+ d(z,B')=11\ \Longleftrightarrow\ \bar z\in B'.
+\]
+Thus the all-one coset is uniquely deepest. Its 31 single-coordinate
+flips are the distinct cosets at distance ten.
+
+To see this, first use a word $z$ of length 32 with $z_i=1$ and
+$d(z,B)\ge11$. If $z$ is even its distance is at least 12, so the
+extreme layer of the padded code gives $\bar z\in B$.
+If $z$ is odd, the parent $B+\langle\mathbf 1\rangle$ has a word
+within distance seven by the odd-word bound of
+Section~\ref{base-layers}. This word must be $\bar x$ for $x\in B$.
+Thus $y=z+\bar x$ has odd weight at most seven and $y_i=0$.
+
+For $k=3,5,7$, every $k$-set avoiding $i$ contains at least
+$(k+3)/2$ zeros of some weight-20 word $u$ of $B$. Lean verifies
+this finite assertion for both base types. A rotation moves one
+chosen point to label $1$. For each of 186 checked witness words,
+a hexadecimal digit starts at $5,4,3$ for $k=3,5,7$, respectively.
+Each zero on a selected point increments that digit. Reaching eight
+certifies the bound. Lean checks the absence of carries and the
+recursion including or excluding each remaining point. Only one
+witness per set is needed. Applying this to the support of $y$
+if $\wt(y)=k$ would give
+\[
+             \wt(u+y)\ge20-k+2\cdot(k+3)/2=23,
+\]
+so $d(z,x+u)\le9$, a contradiction. Hence $d(\bar z,B)\le1$.
+The converse follows from the upper weight 20. Puncturing subtracts
+one from $d(z,B)$ and leaves $d(\bar z,B)$ unchanged, proving the
+claims about $B'$.
+
+For $f\ne0$ suppose $d(y,C)\ge11$. Setting $y_i$ to one gives a
+word at distance at least 11 from $B$. After translating $y$ by
+a codeword of $C$, the previous argument makes $w=\bar y$ zero off
+$i$ with at most one exception $j$. Also $\wt(w+v)\le21$ for all
+$v\in C$. If there is an exception, let $g$ be column $j$ of $B$.
+Every word $x\in B$ of weight 20 killed by $g$ gains one at $j$ on
+adding $w$ off $i$, forcing $f(x)=w_i$ on this slice. Hence
+\[
+ b_{20}(f)+b_{20}(f+g)=(-1)^{w_i}\big(186+b_{20}(g)\big).
+\]
+Since $b_{20}(g)=-54$, the right side is $\pm132$. If $f\ne g$, the bounds $-54\le b_{20}(h)\le10$
+for nonzero $h$ put the left side in $[-108,20]$. Thus $f=g$, the left side is $132$, and $w_i=0$. Hence $j$ is missed.
+
+It follows that the farthest cosets for $f\ne0$ are the all-one
+coset and its single flips at the missed positions. All attain
+distance 11. Indeed $A_{21}>0$, and a flip at a parity position
+takes weight 20 to 21 and weight 21 to 20. There are three such
+cosets for a repetition and two for a projective code. For $f=0$
+the radius is 12 and only the all-one coset attains it. Each of
+these length-32 cosets contains 1024 words.
+
+\section{Recovering a code from its minimum supports}\label{geom-recovery}
+
+Keep the family $\mathcal C$ of Section~\ref{geom-missed}. Identify
+each binary word with its support. Let $\mathcal L$ be the set of
+weight-12 words, retaining \emph{all} 32 positions, including isolated
+points. A reconstruction is a member of $\mathcal C$ with exactly
+these minimum words on these positions. Write $m$ for the number
+of reconstructions. Isomorphism of systems allows all coordinate
+permutations. Define
+\[
+ q(\mathcal L)=
+ \#\{T:|T|=4,\ \#\{L\in\mathcal L:T\subseteq L\}=2\}.
+\]
+
+\begin{theorem}\label{geom-nineteen}
+The twenty code classes give nineteen isomorphism classes of systems.
+Two systems in this family are isomorphic exactly when $q$ agrees.
+For a fixed labelled representative in each of ten classes, the
+reconstruction is unique. Eight further classes admit two distinct
+but equivalent reconstructions. The remaining system,
+with $q=10050$, has two inequivalent reconstructions.
+\end{theorem}
+
+\subsection{Recognition and the span}
+
+For a binary code of length $n$ and dimension $k$, let $p$ count
+unordered pairs of distinct positions with equal columns. Let $h$
+count the columns equal to the parity form, the sum of all columns.
+Character orthogonality gives
+\[
+ E(C)=\sum_{x\in C}\big(n-2\wt(x)-(-1)^{\wt(x)}\big)^2
+      =2^k(n+1+2p-2h).
+\]
+If $h>0$, a chosen parity position participates in $h-1$ equal pairs.
+Equality $p=h-1$ holds exactly when deleting it leaves distinct
+columns. For $h=0$ equality is impossible. For even $n$ and any integer
+$s\ge0$, the equation $E(C)=(n-1)2^s$ therefore holds exactly when
+$k=s$ and some parity position can be deleted leaving distinct columns. The odd factors
+force the exponents to agree. At odd length five, the repetition code
+and the code of words $(a,a,b,b,a+b)$ both have energy 32.
+
+At length 32, membership in $\mathcal C$ is equivalent to minimum
+distance at least 12 and $E(C)=31744$, even without specifying $k$.
+This follows by the parity characterization and puncturing. With
+$k=10$ and the distance bound fixed, equivalent tests are
+$E(C)<33792$ or the three equalities
+\[
+ A_{12}+A_{13}=310,\quad A_{16}+A_{17}=527,\quad A_{20}+A_{21}=186 .
+\]
+The possible energies are spaced by $2\cdot1024$. The three sums
+account for all nonzero words, and each pair of weights has equal
+squared terms, giving $31^2+310\cdot7^2+527+186\cdot9^2=31744$.
+
+Both boundaries are sharp. A projective three-weight example of
+Section~\ref{base-four} has $p=h=0$ and energy 33792. Split a
+weight-12 support into two six-sets. The 36 distinct cross sums of
+columns cannot all be columns. Choose a sum absent from the columns
+and replace one summand by this sum. This invertible shear preserves
+projectivity, changes weights by at most one and lowers the chosen
+weight to 11. The other summand becomes the parity column, giving
+energy 31744.
+
+Now put $H=\Span(\mathcal L)$ over $\F$. In the description
+$C=\{x+f(x)e_i:x\in B\}$, the minimum words are precisely the
+weight-12 words of $B$ killed by $f$. For any form $g$ on $B$
+annihilating them, summing on the slice $f(x)=0$ gives
+\[
+       b_{12}(0)+b_{12}(f)=b_{12}(g)+b_{12}(g+f).
+\]
+Here $b_{12}(0)=310$ and $-10\le b_{12}(u)\le70$ for $u\ne0$.
+The left side is at least 300. If $g$ and $g+f$ were both nonzero,
+the right side would be at most 140. Hence the annihilator is exactly
+$\langle f\rangle$ and $H=\ker f$ in $B$. In $C$ this is the even
+part. It has dimension ten in the zero-column case and nine otherwise.
+
+\subsection{Parents of the span}
+
+Fix any missed position $i$ and set $J=H+\langle\mathbf 1\rangle$.
+The reconstruction with cleared code $B$ determines a parent
+$V=B+\langle\mathbf 1\rangle$ containing $J$, by the weights of $B$.
+Conversely for such a parent set $B_V=\{v\in V:v_i=0\}$. It has
+dimension ten and $B_V\cap J=H$. Keep the words of $H$ unchanged and
+add $e_i$ to each word of $B_V$ outside $H$. This is linear because
+$H$ has codimension zero or one in $B_V$. The changed words have
+weight at least 13 and the weight-12 words in $H$ are precisely
+$\mathcal L$. The parity rule makes the two constructions inverse.
+Thus $m$ is the number of parents containing $J$.
+
+For $\dim H=10$, $J$ itself is the unique parent. Otherwise $J$ is
+a hyperplane in each such parent and there are at most two.
+If two reconstructions are equivalent, so are their parents, since
+one may first match the chosen missed positions by interchanging
+equal parity columns. By Theorem~\ref{geom-components}, two
+distinct equivalent parents containing $J$ differ by a transposition.
+Its fixed hyperplane in either parent is their intersection $J$.
+Conversely a repeated pair of columns in $J$ gives a transposition
+fixing $J$ pointwise and moving the parent. The resulting second
+parent yields a second reconstruction by the bijection.
+
+A repetition in $J$ occurs exactly when $C$ has a repetition or a
+triple. Two columns agreeing on $H$ differ on $C$ by zero or the
+parity form. In the latter case, absent a repetition, they form a
+triple with $i$. Conversely any triple uses $i$, so the remaining
+two columns agree on $H$ and hence on $J$. A repeated pair stays
+equal on $J$ as well.
+
+\subsection{The four-point count and the unique ambiguity}
+
+Four-point incidence counts also occur in Harada's study of ternary
+self-dual codes~\cite[pp.~136--137]{geom-Harada}. Here a single
+frequency suffices. Table~\ref{geom-systems} gives $q_e$ for the
+two base types. Write $g=|\Aut(C)|$ and $s=|\Aut(\mathcal L)|$,
+both acting on all 32 positions. All entries except $q_e$ agree
+between types at a given index.
+
+\begin{table}[htbp]
+\centering
+\caption{Twenty code classes and nineteen systems in $\mathcal C$.
+A position must be missed by all minimum words.
+The column replaces the padded zero. The count $m$ uses fixed positions.}
+\label{geom-systems}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rcrrrrrr}
+\toprule
+Index & Column & $|\mathcal L|$ & $q_3$ & $q_5$ & $m$ & $g$ & $s$\\
+\midrule
+0 & $(0,0)$ & 310 & 155 & 310 & 1 & 155 & 155\\
+1 & $(1,0)$ & 150 & 10240 & 10615 & 1 & 5 & 5\\
+2 & $(0,1)$ & 150 & 10050 & 10050 & 2 & 5 & 5\\
+3 & $(1,1)$ & 190 & 4285 & 4655 & 2 & 10 & 20\\
+4 & $(1,2)$ & 150 & 10114 & 10474 & 1 & 1 & 1\\
+5 & $(1,3)$ & 158 & 9493 & 9430 & 2 & 1 & 2\\
+6 & $(1,6)$ & 150 & 10289 & 10277 & 1 & 1 & 1\\
+7 & $(1,7)$ & 158 & 9417 & 9356 & 2 & 1 & 2\\
+8 & $(1,8)$ & 158 & 9451 & 9398 & 2 & 1 & 2\\
+9 & $(1,9)$ & 150 & 10264 & 10311 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each representative Lean proves that the 1024 combinations of
+the ten rows enumerate the code bijectively. At each position a bit
+set records the indices of weight-12 words containing it. The proof
+verifies these bits and counts four-sets by including or excluding
+the last point. The four incidence sets must intersect in exactly
+two indices. Removing one set bit from a nonempty intersection and
+testing for a singleton implements this condition. The recursion
+counts each four-set once.
+
+The sole repeated value is $10050$ at index 2. For this index the
+following permutation, with images in order from 0 through 31 read
+across the two rows, pulls the even part for $e=3$ back to that
+for $e=5$.
+\[
+\begingroup
+\setlength{\arraycolsep}{2.5pt}
+\begin{array}{*{16}{r}}
+0&1&31&30&18&19&13&12&24&25&7&6&10&11&21&20\\
+9&8&22&23&27&26&4&5&17&16&14&15&3&2&28&29
+\end{array}
+\endgroup
+\]
+In each model only row 5, numbered from zero, is nonzero at the
+inserted point. With that row replaced by zero, the ten pulled-back
+rows have combination masks in the target model
+\[
+                   (19,6,2,26,14,0,398,656,322,842),
+\]
+where bit $j$ selects row $j$. This gives inclusion, hence equality
+by dimension nine. Lean checks the inverse masks too. The minimum
+words therefore agree after relabelling. Puncturing the missed
+position in each code gives inequivalent length-31 codes. All other $q$ values separate the classes. This
+proves the isomorphism test. The formal proof also identifies the
+exceptional pair independently of the incidence counts by aligning
+missed positions on ordered edges between inequivalent parents.
+
+It follows that $m=2$ precisely for a repetition, a triple or
+$q=10050$. The first two cases give indices $3,5,7,8$, each with
+two equivalent reconstructions for each exponent. The stabilizer
+of $C$ in $\Aut(\mathcal L)$ is $\Aut(C)$. Its index $s/g$ counts
+the reconstructions equivalent to $C$, so it is two at these four
+indices and one elsewhere, including index 2. This gives the group
+orders and completes Theorem~\ref{geom-nineteen}.
+
+Summing $32!/s$ once per distinct $q$ gives the labelled counts
+\[
+\begin{aligned}
+ \#\{\mathcal L:m=1\}&=994\cdot32!/155,\\
+ \#\{\mathcal L:m=2\}&=1023\cdot32!/310.
+\end{aligned}
+\]
+Counting each system with multiplicity $m$ recovers the
+$2017\cdot32!/155$ labelled codes of Theorem~\ref{geom-twenty}.
+
+\paragraph{A limit of the transversal test.}
+The two inequivalent codes at index~2 also agree in the statistic
+$t$ of Section~\ref{base-layers}. Indeed, their even parts correspond
+under the displayed permutation, and every word of weight 20 is even.
+For either code, start with all $\binom{32}{4}$ four-sets. For each of
+the 90 words of weight 20, discard every four-set in its zero positions.
+The remaining $10085$ sets give $t$, whereas $q=10050$ counts four-sets
+in exactly two minimum supports. Thus even the full weight distribution
+together with $t$ fails to distinguish these codes.
+
+In fact, any binary linear $[32,10]$ code with the last distribution
+in Table~\ref{geom-weights} is maximal on these positions at minimum
+distance at least twelve. A proper linear supercode meeting the bound
+would contain a parent through the code, yet no parent has a word of
+weight 13. By Theorem~\ref{base-thm-layers}, every nonextendible binary
+$[32,10]$ code of minimum distance at least twelve has radius at most
+eleven. The two examples attain eleven at $\mathbf 1$, since their
+largest weight is 21.
+
+\subsection{The deepest cosets of the span}
+
+When $\dim H=9$, a coset $y+H$ of minimum weight at least 13 gives
+a reconstruction $H+\langle y\rangle$, and each reconstruction
+arises from exactly one such coset. The number of words of weight
+13 in it is $310-|\mathcal L|>0$. Thus $H$ has radius 13 and
+exactly $m$ deepest cosets, accounting for $512m$ words at distance
+13. Each coset has 120 leaders in the repeated case, 152 in the
+triple case and 160 otherwise. These distances concern $H$. The
+original dimension-ten code has radius 11 in these cases. In the
+zero-column case $H=C$ and the unique deepest coset has 1024
+words at distance 12.
+
+Xiang, Tang and Ding~\cite[Thm.~16 and Examples~17--18]{base-XTD}
+give weight distributions for shortenings at lengths 31 and 30.
+For codes with no identically zero coordinate, Bouyuklieva and
+Dzhumalieva-Stoeva~\cite{geom-BD} list the optimal binary codes of
+dimension nine at lengths 30 and 31 in Table~A7 and the two $[31,10,12]$
+classes in Table~A8. Our support systems retain isolated positions. The Lean proofs use the
+included classification arguments and finite checks.
+The graph and incidence checks accompany the corresponding proofs.
+A separate coset enumeration served as an additional check. The Lean
+proofs use none of these outputs.
+
+\section{The rank of a weight layer in a subcode}\label{rank-table}
+
+Consider a fixed ten-dimensional binary linear code \(C\) of length \(32\)
+whose nonzero weights belong to \(\{12,16,20\}\). For a subcode \(U\le C\)
+write
+\[
+  H(U)=\Span\{x\in U:\wt(x)=12\},\qquad
+  k=\dim U,\qquad r=\dim H(U).
+\]
+Here \(r=0\) if \(U\) has no word of weight twelve. We ask how much
+of \(U\) can be recovered by taking this span. The answer distinguishes
+the two types of supports of \(C\), even though both exponents in
+Section~\ref{base-four} give the same answer within each type.
+
+\begin{theorem}\label{rank-thm}
+For each fixed \(C\), the possible ranks are given by the row indexed
+by \(z=z(C)\). For a binary linear \([31,10]\) code of minimum distance at least
+twelve, use the \(z=1\) row after adjoining a zero position.
+\[
+\begin{array}{c|ccccc}
+ z &0\le k\le4&k=5& k=6&k=7&8\le k\le10\\ \hline
+ 0 &0,\ldots,k&0,1,2,3,4,5&4,5,6&6,7&k\\
+ 1 &0,\ldots,k&0,2,3,4,5&5,6&7&k
+\end{array}
+\]
+At length \(32\), the least \(k_0\) for which every subcode of
+dimension at least \(k_0\) is generated by its words of weight twelve
+is \(8-z(C)\). At length \(31\) this threshold is seven.
+\end{theorem}
+
+The bound on the loss of dimension uses only the weight interval in
+a substantial part of the argument. To prove attainment we return to
+the four explicit representatives. The invariant \(r\) records a rank
+within a fixed subcode. Generalized Hamming weights~\cite{rank-W} minimize
+the size of a support over subcodes of a given dimension. There is a
+useful point of contact. A binary two-dimensional subcode supported
+on eighteen positions and of minimum distance at least twelve has
+three words of weight twelve, since their weights sum to \(36\).
+Taking \(m=5\) gives \(d_1=12\) and \(d_2=18\) for the dual BCH code of length \(31\), by
+van der Geer and van der Vlugt~\cite[Proposition~4.3]{rank-GV}.
+
+\subsection{Two estimates for a subspace containing the light words}
+
+Call a word of weight strictly less than \(n/2\) \emph{light}.
+Take \(a,b,b',j\) to be integers and \(s\) a nonnegative integer.
+For a binary linear code \(V\) of arbitrary length \(n\), put
+\(F(x)=n-2\wt(x)\) and \(\chi_f(x)=(-1)^{f(x)}\) for \(f\in V^*\).
+Let \(m_V(f)\) be the number of positions inducing \(f\). Then
+\(z(V)=m_V(0)\) and \(P_V=\sum_f m_V(f)^2\) counts ordered pairs
+of equal columns, including the diagonal. The argument uses the first two power moments~\cite{rank-Pl}. Expanding \(F\) as the sum
+of the coordinate characters gives
+\[
+ \sum_{x\in V} F(x)\chi_f(x)=|V|m_V(f),\qquad
+ \sum_{x\in V} F(x)^2=|V|P_V.
+\]
+Indeed, the sum of a nontrivial character is zero by translation.
+
+Let \(W\le V\), \(M=|V|\), \(m=|W|\) and \(t=M/m\). Each \(g\in W^*\)
+has \(t\) extensions to \(V\). Summing
+\((x-j)(x-j-1)\ge0\) at their multiplicities \(x\) gives
+\begin{equation}\label{rank-project}
+ 2j m_W(g) + n\le P_V+j(j+1)t .
+\end{equation}
+Here the sum of \(x(x-1)\) over these extensions is at most its sum
+\(P_V-n\) over all functionals.
+
+Now suppose \(W\) contains all words of \(V\) with weight below \(n/2\).
+If \(F\le b'\) on \(W\setminus\{0\}\), with \(b'\ge0\), the sum of
+\(F(x)(1+\chi_f(x))\) over \(V\) gives
+\begin{equation}\label{rank-light}
+ M(m_V(f)+z(V))\le 2(n+(m-1)b').
+\end{equation}
+In fact the terms outside \(W\) are nonpositive. For a second estimate
+assume \(F\ge-b\) throughout \(V\) and \(F^2\le a\) on
+\(W\setminus\{0\}\). Outside \(W\) we have \(F(F+b)\le0\), so
+\[
+ M(P_V+bz(V))\le m(a+bz(W))+n^2-a.
+\]
+This holds for either sign of \(b\). For \(b\ge0\), choose a positive
+integer \(j\) with \(2jt\ge b\). Multiply by \(2j\), use
+\eqref{rank-project} at \(g=0\) to bound \(2j z(W)\) from above,
+and discard the nonnegative term \(m(2jt-b)(P_V-n)\) on the left.
+Dividing by \(j\) gives
+\begin{equation}\label{rank-quotient}
+ M\bigl(2(n+bz(V))-b(j+1)\bigr)\le 2(ma+n^2-a).
+\end{equation}
+
+\subsection{Pair sums and generation}
+
+Suppose instead that distinct unordered pairs of distinct positions
+give distinct sums of coordinate functionals on \(V\).
+Let \(W\le V\) have codimension at most \(s\), and suppose \(F\ge-b\)
+on \(W\). We claim that the light words of \(W\) generate \(W\) if
+\begin{equation}\label{rank-generate}
+ 4\bigl(n-2\cdot2^s+bz(W)\bigr)>(b+1)^2.
+\end{equation}
+Otherwise some nonzero \(g\in W^*\) vanishes on every light word in
+\(W\). At most \(2^s\) unordered pairs of distinct positions have
+sum \(g\) on restriction, one per possible extension. Write \(q\)
+for their number and \(y=m_W(g)\). Summing
+\(F(x)(F(x)+b)(1-\chi_g(x))\) over \(W\) gives a nonpositive result.
+The coefficient of \(\chi_g\) in \(F^2\) is \(2q\). Thus
+\[
+ n+y(y-1)\le P_W\le 2q+b(y-z(W)).
+\]
+Completing the square yields
+\(4(n-2q+bz(W))+(2y-b-1)^2\le(b+1)^2\), a contradiction.
+
+\subsection{Excluding ranks}
+
+First let \(U\) be any binary linear code of length \(32\) and dimension
+\(k\) with every nonzero weight in \([12,20]\). In \eqref{rank-quotient} take \(V=U\) and let \(W\)
+contain all words of weight less than sixteen. If \(t\ge4\), use
+\(a=64\), \(b=8\), \(j=1\) to get
+\[
+    (48+16z(U))M\le128m+1920.
+\]
+Assume \(M\ge64\) and retain \(t\ge4\). Either \(z(U)\ge1\) or
+\(t\ge8\) would give \(32M\le1920\), which is impossible. Hence
+\(z(U)=0\) and \(t=4\), so \(M\le120\). Thus \(k=6\) and \(\dim W=4\).
+At length \(31\), appending a zero position excludes this last case.
+Thus in the same weight interval at length \(31\), for dimension at
+least six, the words of weight below sixteen span a subspace of
+codimension at most one.
+
+Return to \(U\le C\) and take \(W=H(U)\). If \(k=5\), \(r=1\) and
+\(z(U)\ge1\), then \eqref{rank-light} with \(b'=8\) gives
+\(32(m_U(f)+z(U))\le80\) for every \(f\). As the multiplicities are
+integers, each is at most one. Thus \(P_U=32\), so the second moment
+\(32^2\) is accounted for by the zero word alone. All other weights
+would be sixteen, contradicting \(r=1\).
+
+Finally the \(496\) unordered pairs of distinct positions in \(C\)
+have distinct sums. The sum of their characters is \((F^2-32)/2\).
+Its mean square is
+\[
+    \frac{496^2+1023\cdot16^2}{1024}=496.
+\]
+By orthogonality this is the sum of squares of the pair multiplicities,
+whose sum is also \(496\). Each multiplicity is zero or one. In
+particular \(C\) cannot have two zero columns, as pairing each with
+a third position would repeat a sum. Use \eqref{rank-generate} with
+\(V=C\), \(W=U\), \(s=10-k\), \(b=8\). If \(k\ge8\), or if
+\(k=7\) and \(z(C)=1\), then \(z(U)\ge z(C)\) makes the left side at
+least \(96>81\). This proves all exclusions in Theorem~\ref{rank-thm}.
+
+\subsection{Witnesses inside each fixed code}
+
+An occurrence of \((k,r)\) implies the occurrence of \((u+v,u)\)
+for \(0\le u\le r\) and \(0\le v\le k-r\). Choose \(u\) independent
+weight-twelve words from the generators of \(H(U)\). Extend their
+span by a \(v\)-space in a complement of \(H(U)\) in \(U\).
+The resulting subspace meets \(H(U)\) in exactly the chosen span,
+so the rank is \(u\). The restriction argument works over any field for any subset of a
+subspace of a finite-dimensional vector space.
+
+By Theorem~\ref{base-thm-four} it suffices to work in \(C_{e,c}\)
+with \(c=1-z\). The first five rows give \((5,0)\) and the full code
+gives \((10,10)\). Table~\ref{rank-masks} lists the additional witnesses.
+A mask specifies one row, the sum of rows selected by its ten bits.
+The low five bits act on \(x\), the high five on \(x^e+c\), in the
+basis of Section~\ref{base-four}.
+\begin{table}[htbp]
+\centering
+\caption{Subcode generators for the rank spectrum.}\label{rank-masks}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+\(e\)&\(c\)&\(k\)&\(r\)&Row masks in decimal\\
+\midrule
+3 & 1 & 5 & 1 & 994, 993, 804, 968, 80 \\
+3 & 1 & 5 & 2 & 994, 900, 993, 488, 624 \\
+3 & 1 & 6 & 4 & 838, 330, 656, 546, 961, 642 \\
+3 & 1 & 7 & 6 & 897, 645, 263, 408, 680, 200, 392 \\
+\midrule
+5 & 1 & 5 & 1 & 994, 993, 292, 648, 1008 \\
+5 & 1 & 5 & 2 & 994, 560, 993, 964, 8 \\
+5 & 1 & 6 & 4 & 323, 837, 457, 80, 833, 416 \\
+5 & 1 & 7 & 6 & 898, 260, 905, 401, 673, 195, 897 \\
+\midrule
+3 & 0 & 5 & 2 & 41, 823, 993, 930, 804 \\
+3 & 0 & 5 & 3 & 229, 584, 208, 993, 994 \\
+3 & 0 & 6 & 5 & 410, 985, 261, 79, 841, 69 \\
+\midrule
+5 & 0 & 5 & 2 & 993, 336, 994, 324, 72 \\
+5 & 0 & 5 & 3 & 993, 836, 890, 994, 968 \\
+5 & 0 & 6 & 5 & 564, 317, 380, 388, 892, 682 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each line, form the row sums indexed by the \(k\) bits of
+\(0\le i<2^k\), with the first mask selected by the low bit.
+Only \(i=0\) gives zero. Every index giving weight twelve is below
+\(2^r\). At \(k=5\) each index from \(1\) to \(2^r-1\) gives a word
+of weight twelve. These direct checks take at most \(128\) words per
+line. At \(k=6,7\) the exclusions already proved give the matching
+lower bound for each listed rank.
+
+In full support \((7,6)\) gives \((6,5)\), and \((6,4)\) gives
+\((5,3)\). In both rows \((6,5)\) gives \((5,4)\), and \((5,2)\)
+gives \((4,1)\). Restriction fills the table of the theorem. Witnesses for different
+pairs need not lie in a single chain of subcodes. The number of pairs is \(29\) for \(z=0\)
+and \(26\) for \(z=1\). Failure of generation at dimension \(7-z\)
+proves sharpness. By Section~\ref{base-short}, adjoining a zero
+position to any allowed length-\(31\) code produces a code in the
+second row and preserves the ranks in all subcodes. In particular,
+the two six-row examples for \(c=0\) both give the weight enumerator
+\[
+       1+21X^{12}+25X^{16}+17X^{20}
+\]
+after deleting the zero position. This finishes the proof of
+Theorem~\ref{rank-thm}.
+
+\section{Proof files and reproducibility}\label{proof-files}
+
+The seven sections above correspond to separate formal developments.
+Fixed versions of all seven proof projects are available in the software records~\cite{base-All,base-Short,base-Layers,lean-geometry32,lean-missed32,lean-rebuild32,lean-rank32}.
+Each challenge file gives the definitions and the target statements
+with placeholder proofs. The solution imports no challenge file. A
+separate comparison checks its declarations against the target types.
+The table lists the seven main entry points. Each project's
+\texttt{comparator.json} identifies the targets. The challenge files
+give the precise statements and hypotheses.
+
+\begin{center}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Section & Project & Solution module & Targets & Tests\\
+\midrule
+\ref{base-four} & \texttt{all32}       & \texttt{Complete32}       &20&14\\
+\ref{base-short} & \texttt{short31}    & \texttt{ShortSolution}    &28&20\\
+\ref{base-layers} & \texttt{layers32}  & \texttt{LayersSolution}   &30&30\\
+\ref{geom-graph} & \texttt{geometry32} & \texttt{GeometrySolution} &23&23\\
+\ref{geom-missed} & \texttt{missed32}  & \texttt{MissedSolution}   &15&15\\
+\ref{geom-recovery} & \texttt{rebuild32}& \texttt{RecoverySolution}&23&23\\
+\ref{rank-table} & \texttt{rank32}     & \texttt{RanksSolution}    &13&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column counts altered statements used for negative tests.
+The number of targets includes intermediate results and separate
+directions of implications. Source files shared by several projects
+are deliberately included in each so that one can check a section
+without building a different project first.
+
+The first two projects supplied the 48 statements in
+\href{https://github.com/LeanPool/lean-pool/pull/1529}{Lean Pool \#1529}.
+The other five supplied 104 more in
+\href{https://github.com/LeanPool/lean-pool/pull/1728}{\#1728}.
+The \href{https://github.com/LeanPool/lean-pool/tree/f6391229b97ffcdee3e0cbbb76f4b9b6837d8e76/LeanPool/ShortBinaryCodes}{\texttt{ShortBinaryCodes} snapshot}
+contains these 152 statements and nine others. Eight concern moment
+bounds and a family of codes (\href{https://github.com/LeanPool/lean-pool/pull/1584}{\#1584}). The ninth, added in
+\href{https://github.com/LeanPool/lean-pool/pull/1738}{\#1738}, corresponds to
+\texttt{collision} in the separate check below.
+Palomar entries refer to individual projects. The
+\href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/short-binary-codes-v1.0.0}{versioned software collection}
+includes these seven projects and the separate transversal check.
+
+\paragraph{Reproducing the seven projects in the table.}
+Check out the cited commit. Enter the corresponding directory under
+\texttt{results/}. Each project has its own source manifest, dependency
+lockfile and reproduction script. From that directory run
+\mbox{\texttt{sha256sum -c SHA256SUMS}} and
+\mbox{\texttt{bash reproduce.sh}} with Lean 4.35.0. Fetching the
+dependencies pinned in the Lake manifest can require network access.
+The script builds the solution, runs \texttt{leanchecker}, reports
+transitive axioms and tests altered statements. The permitted axioms
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Run Comparator separately using \texttt{comparator.json} and the
+workflow linked in each project's \texttt{README.md}. The workflow
+treats NanoDa as advisory. The local comparisons recorded in
+\texttt{VALIDATION.json} required acceptance by the Lean kernel,
+con-ron and NanoDa.
+
+\paragraph{Separate check for index~2.}
+The supplement \href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/dbfbb517be3f051eccdff2f452f9ed54a82f1bb0/results/edge32}{\emph{Four-point transversals of binary codes of length 32}}
+checks this example in \texttt{results/edge32}. Its three targets
+\texttt{collision}, \texttt{sharp} and \texttt{maximal\_of\_spectrum}
+in \texttt{ThreeWeight.Edge32Comparison} cover the equal counts, the
+sharp radius bound and maximality for the specified distribution.
+They overlap and are outside the table. The Palomar file
+\texttt{palomar.json} lists all three. The local \texttt{compare.sh full}
+check uses \texttt{comparator.json} with two additional kernels.
+See \texttt{README.md}, \texttt{Challenge.lean} and \texttt{Solution.lean}.
+
+\paragraph{Finite evidence.}
+The proofs reduce universal statements to finite checks only after
+establishing the necessary coverage results. For instance, counting
+complements in two models proves exhaustiveness only in conjunction
+with the classification of the parents. For Table~\ref{geom-systems}, \texttt{missed32} supplies the twenty
+code classes in $\mathcal C$. The \texttt{rebuild32} comparison
+\texttt{scalar\_test} applies only to systems arising from that
+family. Equal values of \(q\) in the ambiguous case still require
+an explicit isomorphism. The table alone gives no classification
+of arbitrary binary $[32,10,12]$ codes. For the
+rank table the masks prove attainment, while the projection and moment
+bounds exclude the missing ranks. The
+\mbox{\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/fa92670dc3da26343989ac849e58abba7549b277}{seven auxiliary programs}}
+reproduce selected counts. From a fresh checkout of this separate
+repository branch at commit \texttt{fa92670dc3da}, run
+\mbox{\texttt{sha256sum -c SHA256SUMS}} and then
+\mbox{\texttt{bash run.sh ../new-output}} with a new output directory.
+The script checks all seven output digests and relations between tables.
+Run \mbox{\texttt{python3 -IB controls.py}} to test how the checks
+respond to altered entries.
+No result of these auxiliary programs is assumed by the formal proofs.
+For a versioned copy of the programs see
+\href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-reproduction-v1.0.0}{S10 (v1.0.0)}. The separate
+\href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/code-methods-v1.0.0}{table check (v1.0.0, S15)} verifies that the
+twelve ordered five-row candidates are valid and distinct.
+Coverage comes from the classification proof.
+
+\paragraph{Author contributions and use of generative AI.}
+Xiao Yichen set the research goals, made the project decisions
+and read the manuscript in full.
+OpenAI Codex developed mathematical arguments and substantial parts
+of the Lean proofs. Its work included verification scripts, review and
+preparation of this manuscript. Earlier shared work included a parity
+suggestion from DeepSeek Flash and checks by MiMo. OpenAI Codex also
+prepared the seven auxiliary programs. See each project's
+\texttt{formalization.yaml}. AI reviews do not constitute human peer
+review.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.8pt plus .8pt minus .4pt}
+\setlength{\parsep}{0pt}
+\small
+\bibitem{base-Jaffe} D.~B. Jaffe.
+\href{https://doi.org/10.1016/S0012-365X(99)00135-1}{Optimal binary linear codes of length \(\le 30\)}.
+\emph{Discrete Math.} \textbf{223} (2000), 135--155. See the abstract.
+\bibitem{base-BJ} I. Bouyukliev and E. Jacobsson.
+\href{https://www.moi.math.bas.bg/oc2009/a4.pdf}{Minimum lengths for codes with given minimal primal and dual distance}.
+\emph{OC 2009}, Varna, pp.~20--25, especially p.~23.
+\bibitem{base-CK} V. Chubenko and S. Kurz.
+\href{https://arxiv.org/abs/2312.00885v3}{Divisible minimal codes}.
+arXiv:2312.00885v3, pp.~10 and 14.
+\bibitem{base-Brouwer} A.~E. Brouwer.
+\href{https://aeb.win.tue.nl/codes/tfci/tfci.pdf}{The \([32,10,12]\) TFCI code}.
+19 January 2012, pp.~2--3.
+\bibitem{base-KKS} M. Kiermaier, S. Kurz, P. Sol\'e, M. Stoll and A. Wassermann.
+\href{https://doi.org/10.1007/s10623-022-01118-z}{On strongly walk regular graphs, triple sum sets and their codes}.
+\emph{Des. Codes Cryptogr.} \textbf{91} (2023), 645--675.
+See also \href{https://arxiv.org/pdf/2012.06160v3}{arXiv:2012.06160v3},
+Table~3.1 and Appendix~A.
+\bibitem{base-All} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32}{\emph{Four equivalence classes of extremal binary three-weight codes of length 32}}.
+Lean proof and verification materials, version 5.5.0-rc.e336632189.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000088&version=1}{Palomar 000088, version 1}.
+\bibitem{base-RZ} J. Rifà and V. Zinoviev.
+\href{https://doi.org/10.1007/s10623-026-01860-8}{Cyclic completely regular codes \(C_{1,5}\)}.
+\emph{Des. Codes Cryptogr.} \textbf{94} (2026), article~105, Theorem~2.5.
+\bibitem{base-BC} T.~P. Berger and P. Charpin.
+\href{https://doi.org/10.1109/18.556607}{The permutation group of affine-invariant extended cyclic codes}.
+\emph{IEEE Trans. Inform. Theory} \textbf{42} (1996), 2194--2209,
+Proposition~5.
+\bibitem{base-Charpin} P. Charpin.
+\href{https://doi.org/10.1109/18.333859}{Weight distributions of cosets of two-error-correcting binary BCH codes, extended or not}.
+\emph{IEEE Trans. Inform. Theory} \textbf{40} (1994), 1425--1442,
+Section~III.C and Table~V.
+\bibitem{base-Short} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31}{\emph{Optimal binary linear codes of length 31, their extensions and duals}}.
+Lean proof and verification materials, version 5.5.0-rc.20fe3b123f.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000089&version=1}{Palomar 000089, version 1}.
+\bibitem{base-DS}
+D.~E. Downie and N.~J.~A. Sloane,
+\href{https://doi.org/10.1109/TIT.1985.1057033}{The covering radius of cyclic codes of length up to 31},
+\emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), 446--447.
+\bibitem{base-MW} J. MacWilliams.
+\href{https://doi.org/10.1002/j.1538-7305.1963.tb04003.x}{A theorem on the distribution of weights in a systematic code}.
+\emph{Bell Syst. Tech. J.} \textbf{42} (1963), 79--94.
+\bibitem{base-AM} E.~F. Assmus, Jr., and H.~F. Mattson, Jr.
+\href{https://doi.org/10.1016/S0021-9800(69)80115-8}{New 5-designs}.
+\emph{J. Combin. Theory} \textbf{6} (1969), 122--151.
+\bibitem{base-DL} C. Ding and C. Li.
+\href{https://arxiv.org/abs/1607.04813v1}{Infinite families of 2-designs and 3-designs from linear codes}.
+arXiv:1607.04813v1, Theorems~13 and~15.
+\bibitem{base-HS} M. Harada and S. Suda.
+\href{https://ajc.maths.uq.edu.au/pdf/66/ajc_v66_p010.pdf}{On binary codes related to mutually quasi-unbiased weighing matrices}.
+\emph{Australas. J. Combin.} \textbf{66} (2016), 10--22.
+See Section~1, conditions~(1) and (2), Proposition~6 (p.~15),
+Table~3 (p.~16) and the computations on p.~18.
+\bibitem{base-Layers} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/091ed00cb3a73479eff9cb6dc79dedcc3e699905/results/layers32}{\emph{Extendible binary codes of length 32, their covering layers and their parents}}.
+Lean proof and verification materials, version 5.6.0-rc.47639db4eb.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000153&version=1}{Palomar 000153, version 1}.
+\bibitem{base-FK} F. Freibert and J.-L. Kim.
+\href{https://arxiv.org/abs/1203.1527v4}{Optimal subcodes of self-dual codes and their optimum distance profiles}.
+arXiv:1203.1527v4, Section~5.4.
+\bibitem{base-YQ} Y. Yang and W. Qiu.
+\href{https://doi.org/10.4236/am.2023.1410040}{Construction and weight distributions of binary linear codes based on deep holes}.
+\emph{Applied Mathematics} \textbf{14} (2023), 684--695, Example~4.
+\bibitem{geom-Harada}
+M.~Harada,
+\href{https://ajc.maths.uq.edu.au/download/17/ocr-ajc-v17-p133.pdf}{New extremal ternary self-dual codes},
+\emph{Australas. J. Combin.} \textbf{17} (1998), 133--145.
+\bibitem{base-XTD}
+C. Xiang, C. Tang and C. Ding.
+\href{https://doi.org/10.1109/TIT.2022.3145519}{Shortened linear codes from APN and PN functions}.
+\emph{IEEE Trans. Inform. Theory} \textbf{68} (2022), 3780--3795.
+\bibitem{geom-BD}
+S.~Bouyuklieva and M.~Dzhumalieva-Stoeva,
+\href{https://doi.org/10.3390/math13152491}{Optimal linear codes and their hulls},
+\emph{Mathematics} \textbf{13} (2025), article 2491.
+\bibitem{rank-W}
+V.~K. Wei.
+\href{https://doi.org/10.1109/18.133259}{Generalized Hamming weights for linear codes}.
+\emph{IEEE Trans. Inform. Theory} \textbf{37} (1991), 1412--1418.
+\bibitem{rank-GV}
+G. van der Geer and M. van der Vlugt.
+\href{https://doi.org/10.1006/jnth.1996.0086}{Quadratic forms, generalized Hamming weights of codes and curves with many points}.
+\emph{J. Number Theory} \textbf{59} (1996), 20--36.
+\bibitem{rank-Pl}
+V. Pless.
+\href{https://doi.org/10.1016/S0019-9958(63)90189-X}{Power moment identities on weight distributions in error correcting codes}.
+\emph{Inform. Control} \textbf{6} (1963), 147--152.
+\bibitem{lean-geometry32} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/71a6fc80472392de89286a99d0f87ee7c3a3ab7a/results/geometry32}{\emph{Intersections, antipodes and graph symmetries of binary codes of length 32}}.
+Lean proof and verification materials, version 5.5.0-rc.3c10d478ce.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000090&version=1}{Palomar 000090, version 1}.
+\bibitem{lean-missed32} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/a698599030e59dee7168becbcb9f56ae8c2a66da/results/missed32}{\emph{A missing position in the minimum supports of binary codes of length 32}}.
+Lean proof and verification materials, version 5.5.0-rc.4f74b596a3.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000091&version=1}{Palomar 000091, version 1}.
+\bibitem{lean-rebuild32} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/db890ac47b84a4d1ed8899e8f895e06d86dad8e1/results/rebuild32}{\emph{Reconstructing binary codes of length 32 from their minimum supports}}.
+Lean proof and verification materials, version 5.5.0-rc.b4e378d6ae.
+\bibitem{lean-rank32} Ranbaixin.
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/25b8b64c79877e19a6fe0eb375bc4f3728d39cf3/results/rank32}{\emph{Ranks of weight-twelve spans in subcodes of binary codes of lengths 31 and 32}}.
+Lean proof and verification materials, version 5.5.0-rc.8543ca80f1.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000154&version=1}{Palomar 000154, version 1}.
+\end{thebibliography}
+\end{document}

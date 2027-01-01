@@ -1,0 +1,1572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143140}
+\definecolor{teal}{HTML}{006B63}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Exact state counts for factor equality with mixed periods},
+  pdfauthor={Xiao Yichen},pdfsubject={Automata and combinatorics on words}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% PDF text extraction for the Latin Modern math extension font.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceex}{23AA}
+\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Factor equality with mixed periods}
+\fancyhead[R]{\small\sffamily\color{teal}Periodic markers}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\types}[1]{\mathrm{#1}}
+\newcommand{\pair}[2]{(\mathrm{#1},\mathrm{#2})}
+\newcommand{\clip}[1]{\overline U_{#1}}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{AUTOMATIC SEQUENCES}\hfill \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}Exact state counts for factor equality\\[3pt]
+with mixed periods\par}
+\smallskip
+\noindent{\large\sffamily\color{ink}Xiao Yichen}\hfill
+{\small\sffamily\color{ink}1 January 2027}\par
+\begin{abstract}
+We determine the minimum number of states needed to compare equal-length
+factors of the sequence marking the multiples of $mk^s$, where $k,m\ge2$
+are coprime. The two starts and the length are read in parallel in base
+$k$, most significant digit first. For fixed $k,m$ the answer is a
+quartic in $s$ from $s=1$ for $k\ge3$ and from $s=4$ in base two.
+The binary corrections at $s=2,3$ are $4,2$. We give a finite procedure
+for the remaining cases and an expansion with error at most $100(m+s)^2$
+uniformly in all three parameters. The proof counts suffix tables on
+either side of the scale $k^s$. A finite integer computation on graphs
+with at most 41 vertices certifies the polynomial part. A separate
+counting argument gives uniform two-sided bounds, also covering the
+pure powers $m=1$, and determines the size of the one-track generator.
+\end{abstract}
+
+\section{The count}
+
+Let $h_p(i)=[p\mid i]$ for $i\ge0$, where brackets denote indicators.
+A word on $\{0,\ldots,k-1\}^3$ gives three integers $a,b,n$ in base
+$k$ with the most significant digit first. All leading zeros are
+allowed, and the empty word gives $(0,0,0)$. We accept precisely when
+\[
+ h_p(a+j)=h_p(b+j)\qquad(0\le j<n).
+\]
+Write $C_k(p)$ for the least number of states in a deterministic
+recognizer. We allow missing transitions, which reject.
+
+This comparison problem occurs in the study of the state complexity
+of predicates on automatic sequences. Moradi, Rampersad and Shallit
+\cite[Section~6, Open Problem~3]{MRS} ask a general worst-case
+question. Here the sequence is fixed by its period and a single marked
+residue. Its generator tests divisibility on one track, a problem
+studied by Alexeev~\cite{Alexeev}. The count below concerns the
+three-track predicate.
+
+Throughout the main result put
+\[
+ k,m\in\ZZ_{\ge2},\quad \gcd(k,m)=1,\quad s\in\ZZ_{\ge0},\quad H=k^s,\quad p=mH.
+\]
+All remainders are least nonnegative. We use the six integers
+$A,B,S,E,F,D$ defined in Section~\ref{sec:weights} and put $L=S+E+F$.
+They depend only on $k,m$.
+
+\begin{theorem}\label{thm:exact}
+Total and partial recognizers have the same minimum. For $H\ge3$,
+\[
+ C_k(mk^s)=P_{k,m}(s)+4[k=2,\ s=2]+2[k=2,\ s=3].
+\]
+In base two the polynomial is given by
+\begin{equation}\label{eq:binary}
+\begin{aligned}
+6P_{k,m}(s)={}&2s^4+(8m+12)s^3+(36m-71+6A+12B)s^2\\
+ &+(10m-21+12A-18B+12L)s\\
+ &+6(m^2-5m+11-A+3B+2S-2F+D).
+\end{aligned}
+\end{equation}
+For $k\ge3$ it is given by
+\begin{equation}\label{eq:other}
+\begin{aligned}
+6P_{k,m}(s)={}&2s^4+(8m+18)s^3+(42m-17+6A+12B)s^2\\
+ &+(40m-99+12A+6B+12L)s\\
+ &+6(m^2-5m+6-A+2S+D).
+\end{aligned}
+\end{equation}
+The six integers can be computed in expected $O(m^2)$ arithmetic
+operations with $O(m)$ words of workspace using hashing. For $H=1,2$
+the exact procedure in Section~\ref{sec:small} uses at most $p+24p^2$
+candidate prefixes of positive length.
+\end{theorem}
+
+For instance, at $(k,m)=(2,3)$ we get
+$6P_{2,3}(s)=2s^4+36s^3+55s^2+3s+42$.
+The counts at $s=1,2,3,4$ are $32,102,282,625$.
+The polynomial alone gives $23,98,280,625$. At $(k,m)=(3,2)$
+the polynomial satisfies $6P_{3,2}(s)=2s^4+34s^3+67s^2-19s$.
+It gives the correct value $14$ at $s=1$, whereas $C_3(2)=4$.
+
+\begin{theorem}\label{thm:uniform}
+Let $h=\#\{j\ge1:k^j<m\}$, $\ep=[k\ge3]$ and $\alpha=(1-1/k)m$.
+Define
+\[
+ G=\tfrac13s^4+(\tfrac43m+2+\ep)s^3+
+       ((6+\ep)m+7h)s^2+14\alpha hs .
+\]
+Then $\abs{C_k(mk^s)-G}\le100(m+s)^2$ for all the stated parameters,
+including $H=1,2$.
+\end{theorem}
+
+We first give formulas for the six integers. Sections~\ref{sec:res}
+through~\ref{sec:ordinary} identify the classes of prefixes seen by
+long suffixes. Section~\ref{sec:graph} counts the possible responses to
+shorter suffixes within each class and proves the quartic formulas.
+The proof uses a finite certificate whose recurrences, dimensions and
+numerical checks are given there. We finish with the two small scales,
+the uniform bound and a counterexample outside the coprime range.
+Appendix~\ref{sec:radix-marker} proves the uniform order of growth
+without the finite graph calculation. It allows $m=1$ as well.
+The quartic formulas in Theorem~\ref{thm:exact} require $m\ge2$.
+
+\section{Six integers independent of the exponent}\label{sec:weights}
+
+Let $\mathcal R=\{k^j: j\ge1,\ k^j<m\}$. For $1\le N\le m-2$ and
+$R\in\mathcal R$ compute
+\[
+ M_R=R(N+1)\bmod m,\quad f_R=\fl{m/R},\quad
+ j_R=1+\fl{M_R/R},\quad t_R=\min(j_R,f_R).
+\]
+A cut at $c$ indicates that the tables for $n=c-1$ and $n=c$ differ.
+For integer sets put $c_N(V)=1+\#(V\cap[2,N])$. Define
+\begin{align*}
+ S_N&=c_N\Big(\bigcup_{R\in\mathcal R}\{t_R-1,t_R,t_R+1\}\Big),\\
+ E_N&=c_N\Big(\bigcup_{R\in\mathcal R}\{j_R,t_R+1\}\Big),\\
+ F_N&=c_N\Big(\bigcup_{R\in\mathcal R}\{t_R,t_R+1\}\Big).
+\end{align*}
+Set $S_0=E_0=F_0=0$. The first five integers are
+\begin{equation}\label{eq:cuts}
+ A=S_{m-2},\qquad B=F_{m-2}=E_{m-2},\qquad
+ (S,E,F)=\sum_{N=1}^{m-3}(S_N,E_N,F_N).
+\end{equation}
+The equality defining $B$ follows from $M_R=m-R$ and $j_R=t_R=f_R$
+at $N=m-2\ge1$. Empty sums are zero.
+
+For the sixth integer use all triples
+\begin{equation}\label{eq:ordinary}
+ n\ge1,\qquad 1\le a,b\le m-n-2,\qquad d=(b-a)\bmod m .
+\end{equation}
+Call these triples ordinary. For $R\in\mathcal R\cup\{1\}$ and
+$i\in\{a,b\}$ put
+\begin{equation}\label{eq:bounds}
+\begin{aligned}
+ T_i&=R+(-R(i+1)\bmod m), & U_i&=T_i-Rn, & J_i&=\max(0,T_i-m),\\
+ w&=\min(R,m-Rn,U_a,U_b), & \clip i&=\min(U_i,R+w).
+\end{aligned}
+\end{equation}
+Take the largest $R$ for which $w>0$. At $R=1$ this inequality
+always holds. Then $D$ counts the distinct records
+\begin{equation}\label{eq:record}
+       (d,R,w,J_a,J_b,\clip a,\clip b).
+\end{equation}
+The direct definition involves a cubic range of triples.
+Section~\ref{sec:ordinary} gives a quadratic enumeration by gaps.
+
+
+\section{Residuals and the scale of the period}\label{sec:res}
+
+A suffix of width $r$ acts independently on three tracks. At scale
+$Q=k^r$ the query becomes
+\[
+       (Qa+x,Qb+y,Qn+z),\qquad 0\le x,y,z<Q .
+\]
+Every choice of the three digits in this extended range is realized.
+Call the Boolean function on this cube the table at $Q$. Write
+\[
+       \Delta=b-a,\qquad d=\Delta\bmod m .
+\]
+The starts align when $p\mid Q\Delta+y-x$. In this case the factors
+agree. Otherwise the two sets of marker offsets are disjoint, so both
+factors must avoid markers. More explicitly, let
+$\delta_a=(-Qa-x)\bmod p$ and $\delta_b=(-Qb-y)\bmod p$. Acceptance
+is equivalent to
+\begin{equation}\label{eq:accept}
+   \delta_a=\delta_b
+   \quad\text{or}\quad
+   Qn+z\le\min(\delta_a,\delta_b).
+\end{equation}
+The weak inequality uses the half-open convention for factors.
+
+Two prefixes have the same residual language exactly when all their
+tables agree. Every triple occurs as a prefix by padding. There are
+only finitely many residuals, since one may reduce $a,b$ modulo $p$
+and replace $n$ by $\min(n,p)$. The right congruence theorem therefore
+identifies the number of distinct table sequences with the minimum
+size of a complete recognizer. At any scale $Q\ge p$ the starts can be
+aligned by a choice of $x,y$. Thus every prefix has an accepting
+extension and every partial recognizer must define a path for it.
+This proves the assertion on partial machines.
+
+\paragraph{Information at large scales.}
+At $Q\ge p$, set $z=0$. A prefix with $n=0$ (a zero-length prefix) accepts every $x,y$,
+whereas positive length accepts exactly the aligned pairs. For positive
+length, alignment at one such scale gives $Q\Delta\bmod p$ and hence
+$d$, since $Q/H$ is a power of $k$ and a unit modulo $m$. The residue
+$d$ determines alignment for every $Q\ge H$. For zero length take
+$z=1$ and restrict $x,y$ to $0,\ldots,p-1$. The two single-letter
+marker tests must agree. For $p\ge3$ one row contains one acceptance
+and the others each contain $p-1$. The unique short row identifies
+$-Qa\bmod p$, and the analogous column identifies $-Qb\bmod p$.
+We recover $a,b$ separately modulo $m$. These residues suffice for all
+zero-length tables at $Q\ge H$.
+
+\paragraph{Information below the scale $H$.}
+At $Q=H/k^\ell$ put $M=mk^\ell$, so $p=QM$. Since $\abs{x-y}<Q$,
+\begin{equation}\label{eq:full}
+      p\mid Q\Delta+y-x
+      \quad\Longleftrightarrow\quad x=y\ \text{and}\ M\mid\Delta.
+\end{equation}
+This uses the full difference. For $k=2,m=3,s=2$ the prefixes
+$(0,3,12)$ and $(0,6,12)$ both have $d=0$. At $Q=2$ and $x=y=z=0$
+only the latter accepts. In particular the saturated prefixes $n\ge p$
+give $m+s$ classes. Each $d\ne0$ gives one, and for $d=0$ the last
+successful divisibility level $\ell\in[0,s]$ is realized by
+$\Delta=mk^\ell$. These classes will already be included in the
+positive-length count.
+
+\begin{lemma}\label{lem:zero}
+For $p\ge3$ the number of zero-length classes is
+\[
+ Z=\begin{cases}
+ (m+2s-3)^2& k=2,\ H\ge3,\\
+ (m+2s-2)^2& k\ge3,\ H\ge3,\\
+ m^2& H\le2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+At $Q<H$ a factor of length $z<Q$ starting at $Qa+x$ can hit
+only the positions $Qa$ and $Q(a+1)$ among multiples of $Q$.
+The first can occur for $Q\ge2$ and the second for $Q\ge3$.
+Use $(x,y,z)=(0,1,1)$ to detect $M\mid a$, and $(Q-1,1,2)$
+to detect $M\mid a+1$ in the respective ranges. The second track
+misses both candidate markers in each test. Swapping tracks gives
+the other two tests.
+
+For one track the chains of divisibility start in the distinct
+residues $0,-1\bmod m$. Each further visible level adds one possible
+last level, attained by taking $a$ or $a+1$ equal to $mk^\ell$.
+In base two the numbers of additional levels are $\max(0,s-1)$
+and $\max(0,s-2)$. For larger bases both equal $\max(0,s-1)$.
+The tracks are independent, giving the stated squares.
+\end{proof}
+
+\section{Long suffixes and endpoint types}\label{sec:high}
+
+Assume $H\ge3$. For this section and the next, reduce the starts
+individually modulo $m$. We count distinct sequences of tables for
+$Q\ge H$ among positive-length prefixes. For $Q=H$ the alignment
+condition is $d=0$ and $x=y$. If $n\ge m$ or one track $i$ satisfies
+$i+n>m$, only alignment can succeed. In the crossing case the marker
+$Qm$ lies strictly inside every such window at every $Q\ge H$,
+since $p\mid Qm$. In the remaining cases $1\le n<m$, and single-track
+avoidance at $H$ is described by the following table. On the second
+track replace $x$ by $y$.
+\[
+\begin{array}{c|l|l}
+ \text{Type}&\text{Condition on }i&\text{Avoidance}\\ \hline
+ \types S&i=0,\ n<m-1& x>0\\
+ \types E&i+n=m & x=z=0\\
+ \types F&i>0,\ i+n=m-1& x+z\le H\\
+ \types{SF}&i=0,\ n=m-1&x>0,\ x+z\le H\\
+ \types T&1\le i,\ i+n\le m-2&\text{unrestricted}
+\end{array}
+\]
+Indeed only the start marker at zero and the next marker at $Hm$
+can matter. A pair $\pair EE$ gives only alignment, also at larger
+scales, since avoiding $Qm$ on both tracks requires $x=y=z=0$ and
+the starts have the same residue. For all other listed pairs,
+set $z=0$. Each interval is nonempty and every track except $\types E$
+has at least two choices, so a misaligned acceptance exists at $H$.
+At fixed $d$ the table at $H$ identifies the ordered pair in that
+case. Section~\ref{sec:graph} verifies this identification at $H=3$
+and at a representative for all $H\ge4$. We call such a pair active.
+
+Take $Q=HR<p$. For $Rn\ge m$ only alignment is possible. Otherwise,
+on track $i$ the first marker at offset at least $Q$ from $Qi$ is
+at offset $HT_i$, with $T_i$ from~\eqref{eq:bounds}. Its predecessor
+has offset $H(T_i-m)<Q$. The window has length at least $Q$.
+Thus avoidance is equivalent to
+\begin{equation}\label{eq:avoid}
+     x>H(T_i-m),\qquad x+z\le H(T_i-Rn).
+\end{equation}
+For fixed $z$ the permissible $(x,y)$ before considering alignment
+form a product of two integer intervals. Since $Q<p$, alignment
+occupies at most one cell in any row or column. We repeatedly use
+this partial matching to find a misaligned success.
+
+\subsection{Changes as the length increases}
+
+In each of the next three rows take $1\le N\le m-3$ and
+$1\le n\le N$. The formulas parametrize all pairs with exactly one
+of the indicated special tracks, in the specified orientation.
+\[
+\begin{array}{c|ccc}
+ \text{Pair}&a&b&d\pmod m\\ \hline
+ \pair ST&0&m-N-2&m-N-2\\
+ \pair ET&m-n&N+1-n&N+1\\
+ \pair FT&m-1-n&N+1-n&N+2
+\end{array}
+\]
+For $m\ge3$ we also allow $N=m-2$. In that row order the pairs
+become $\pair SS,\pair EF,\pair FF$. In each family $d$ fixes $N$.
+
+\begin{lemma}\label{lem:cuts}
+For fixed $N$ the numbers of distinct table sequences at $Q\ge H$
+in the three rows are $S_N,E_N,F_N$, respectively.
+\end{lemma}
+\begin{proof}
+Fix $R\in\mathcal R$, $Q=HR$ and abbreviate
+$(M_R,f_R,j_R,t_R)$ by $(M,f,j,t)$. We have $0<M<m$,
+$j\le f+1$ and $R\nmid m$. If $R\mid M$, write
+$R(N+1)=M+cm$. Coprimality gives $R\mid c$, and $0\le c<R$,
+so $c=0$. Hence $M=R(N+1)$ in this case.
+
+\paragraph{First row.}
+The two values of $T_i$ in~\eqref{eq:avoid} are $m,R+M$.
+The lower restrictions are fixed as $n$ varies. Put
+$g=\min(m,R+M)$, so $\fl{g/R}=t$. The tighter upper allowance
+in units of $H$ is $g-Rn$. If $R\mid g$, then $g=R(N+2)$.
+Both upper tests are automatic throughout the range, and all proposed
+cuts exceed $N$.
+
+Otherwise write $g=Rt+\delta$ with $1\le\delta<R$. Through $n=t-2$
+both upper tests are automatic. At $t-1$ the smaller allowance is
+$R+\delta$, at $t$ it is $\delta$, and at $t+1$ avoidance ceases.
+The changes within $[2,N]$ are all visible after deleting alignment.
+For the first one take the tighter digit $Q-1$ and $z=Q-1$,
+using $2Q-2>H(R+\delta)$. For the second take that digit and $z=0$,
+using $Q-1>H\delta$. In either earlier table the opposite track
+has at least two choices, since its lower threshold is at most
+$H(R-1)$ and its upper condition is automatic for this $z$.
+At $n=t,z=0$ each interval still has at least two digits. Indeed,
+its upper allowance is at least $H$ and exceeds its lower threshold
+by $H(m-Rt)\ge H$ before intersecting the digit range.
+Thus the last loss is visible too. This proves the cuts $t-1,t,t+1$.
+
+\paragraph{Second track of the last two rows.}
+Its unshifted endpoint is $Q(N+1)$, at distance $HM$ from
+the preceding marker. Since $y<Q\le Qn$, the shifted start is
+strictly before that endpoint, and the shifted endpoint is at
+or beyond it. Considering the markers on either side gives exactly
+\begin{equation}\label{eq:second}
+           y>H(Rn-M),\qquad y+z\le H(m-M).
+\end{equation}
+The lower condition is inactive for $n<j$ in the domain. Equality
+$Rn=M$ could only occur at $N+1$. At $n=j$ in the domain its
+threshold lies between $H$ and $H(R-1)$, and beyond $j$ no digit
+survives. At $z=0$, for $n\le\min(f,j)$ the interval has at least
+two digits, since the two bounds differ by $H(m-Rn)\ge H$ and
+the upper one is at least $H$.
+
+\paragraph{Second row.}
+Through $n=f$ the endpoint $Qm$ forces $x=z=0$, which indeed
+misses both adjacent markers. If $j\le f$, the first restriction
+in~\eqref{eq:second} removes $y=0$ at $n=j$. This was misaligned
+because $d=N+1\ne0$ and $R$ is a unit modulo $m$. At $t+1$ all
+avoidance stops, with a misaligned success at $t$ by the two choices
+of $y$. For $j=f+1$ the two changes coincide. The cuts are $j,t+1$.
+
+\paragraph{Third row.}
+Here the first endpoint is $Q(m-1)$. The corresponding restrictions
+are
+\[
+       x>H(R(n+1)-m),\qquad x+z\le Q.
+\]
+The lower condition first restricts $x$ at $n=f$ and leaves at
+least two choices at $z=0$ then. Combining with~\eqref{eq:second},
+one or both lower conditions first restrict at $t$, and no avoidance
+is possible at $t+1$. At $t$ a newly excluded zero digit distinguishes
+the previous table by varying the opposite digit to avoid alignment.
+Both tracks still have at least two choices at $t,z=0$. This gives
+$t,t+1$.
+
+In all three rows only cuts in $[2,N]$ count. At each fixed $R$
+the accepted set decreases weakly as $n$ increases, since alignment
+is fixed. Hence a change at any scale cannot be reversed. The union
+of the cut sets gives exactly the number of changes in the sequence
+of tables, proving the lemma.
+\end{proof}
+
+Apart from $\pair TT$, all uncounted active pairs are fixed by $d$
+and their types. Pairs $\pair{SF}{SF}$ and $\pair E{SF}$ force $n=m-1$.
+For $\pair SE$ and $\pair SF$, distinct $n\in[1,m-2]$ give distinct $d$.
+
+Swapping the tracks preserves counts. Including both orientations
+when different gives the following multiplicities.
+\begin{equation}\label{eq:mult}
+\begin{array}{c|cccccc}
+\text{Group}&\pair ST&\pair ET&\pair FT&\pair SS&\pair FF&\pair EF\\
+\text{Multiplicity}&2S&2E&2F&A&B&2B\\ \hline
+\text{Group}&\pair SE&\pair SF&\pair E{SF}&\pair{SF}{SF}&\pair TT\\
+\text{Multiplicity}&2(m-2)&2(m-2)&2&1&D
+\end{array}
+\end{equation}
+The last entry is proved next. When $m=2$ the only active pairs
+are $\pair{SF}{SF}$ and the two orientations of $\pair E{SF}$.
+
+
+\section{Ordinary pairs and a quadratic enumeration}\label{sec:ordinary}
+
+For an ordinary triple~\eqref{eq:ordinary} call $R$ successful if the
+table at $HR$ has a misaligned acceptance. The parameters in this
+section are those of~\eqref{eq:bounds}.
+
+\begin{lemma}\label{lem:ordinary}
+For ordinary triples, equality of all tables at $Q\ge H$ is equivalent
+to equality of the records~\eqref{eq:record}.
+\end{lemma}
+\begin{proof}
+Coprimality gives $T_i\ne m$ and $U_i\ne0$, since
+$T_i\equiv-Ri$ and $U_i\equiv-R(i+n)\pmod m$. By~\eqref{eq:avoid},
+success requires $w>0$. Conversely if $w>0$, then for $z=0$
+both intervals have at least two digits. When $J_i=0$ the lower
+digit is zero. Otherwise it is $HJ_i+1$, where $J_i\le R-1$ and
+$U_i=J_i+m-Rn\ge J_i+1$. In both cases $H\ge3$ gives the two
+choices, so a match can be avoided.
+
+Success persists at smaller powers $P\mid R$. In fact $T_i>Rn$
+says that the closed interval
+\begin{equation}\label{eq:central}
+                 [R(i+1),R(i+n)]
+\end{equation}
+contains no multiple of $m$. Such a multiple at $P$ would give one
+at $R$ by multiplication by $R/P$. Also $Pn\le Rn<m$. Hence the
+largest successful $R$ exists and can be identified from the tables,
+using $d$ recovered at $Q\ge p$.
+
+\paragraph{Recovering the record.}
+Fix $d$ and a successful $R$. The largest $z$ with a misaligned
+acceptance is between $Hw-2$ and $Hw$. The upper bound follows
+from $z<Q$, $Qn+z<p$ and~\eqref{eq:avoid}. At $z=Hw-2$ each
+interval still has two choices. If $J_i=0$ the upper digit is at
+least two. Otherwise $U_i=J_i+m-Rn\ge J_i+w$ gives the first two
+digits $HJ_i+1,HJ_i+2$, which are in range. Since $H\ge3$, the
+intervals $[Hw-2,Hw]$ for successive integers $w$ are disjoint.
+
+At $z=0$ deleting the alignment matching leaves both projections
+of the avoidance rectangle intact. The lower endpoints recover
+$J_a,J_b$, and the upper endpoints reveal each $U_i<R$. The other
+values are at least $R$. To distinguish two proposed clipped values
+for one of them, let $v$ be the smaller, with $R\le v<R+w$. On
+that track take digit $Q-1$ and put
+\[
+          z=H(v-R)+2\le Hw-1.
+\]
+The sum is $Hv+1$, so only the larger value permits it. At the
+larger value the opposite interval is nonempty. Indeed its upper
+bound is at least one if its lower digit is zero, and at least the
+lower digit $HJ_i+1$ otherwise. If only a single digit survives, it
+is $1\bmod H$. This cannot match $Q-1\equiv-1\bmod H$, because
+alignment requires the digits to agree modulo $H$ and $H\ge3$.
+With more digits we can avoid the match directly. These tests
+recover every entry of the record.
+
+\paragraph{Reconstructing the tables.}
+At this $R$ every avoidance has $z\le Hw$. A digit plus $z$ is then
+less than $H(R+w)$, so clipping either upper bound at $R+w$ loses
+nothing. Also $J_i=0$ means $T_i<m$, and its lower condition is
+automatic. This proves sufficiency at $R$.
+
+For a smaller power $P\mid R$ dilate the windows at $HP$ by
+$c=R/P$. On track $i$ the dilated window is
+\[
+       [HRi+cx,\ HR(i+n)+c(x+z)),
+       \qquad 0\le x,z<HP,
+\]
+with marker lattice $cp\ZZ\subseteq p\ZZ$. The central interval
+in~\eqref{eq:central}, multiplied by $H$, contains no marker.
+Only the left and right ends remain to be checked.
+
+If both $J_i=0$, there is no marker in either left part, since the
+marker preceding $HT_i$ relative to $HRi$ has negative offset.
+If some $J_i>0$, it gives $T_i=m+J_i$, hence $i\bmod m$ and both
+starting residues using $d$. This determines the left tests because
+$HRm=Rp$ is divisible by $cp$. Similarly an upper value strictly
+below $R+w$ gives the actual $U_i$, hence $i+n\bmod m$ and both
+endpoint residues, sufficient for the right tests. If both clipped
+values equal $R+w$, then $w=R$. Otherwise $w=m-Rn$ by the
+definition of $w$, forcing $U_i=T_i-m+w<R+w$. Thus in the case
+of two clipped values each $U_i\ge2R$, and the right extensions,
+of size less than $2HR$, meet no marker. This completes the
+reconstruction at $P$. All scales above the largest successful one
+have only alignment, which $d$ specifies.
+\end{proof}
+
+\begin{proposition}\label{prop:gaps}
+The number $D$ is at most $24m^2$. The six integers can be computed
+within the arithmetic and storage bounds of Theorem~\ref{thm:exact}.
+\end{proposition}
+\begin{proof}
+Fix $d,R$. Form consecutive open gaps $(\lambda,\rho)$ of the set
+\[
+       m\ZZ\ \cup\ (m\ZZ-Rd)\qquad\text{in }[0,Rm].
+\]
+There are at most $2R$ gaps. Lift the second start to $a+d$ and
+write $v=a+n$. This lift leaves all tables at scales $Q\ge H$
+unchanged. For a successful pair, translate the second central
+interval~\eqref{eq:central} by $-Rd$. Both central intervals now
+give the same segment in one common gap,
+\[
+                 \lambda<R(a+1)\le Rv<\rho .
+\]
+Put $i=\fl{\lambda/R}$ and $j=\fl{\rho/R}$. Then $i\le a$ and
+$v\le j$. Replace
+\[
+          a'=\min(a,i+1),\qquad v'=\max(v,j-2)
+\]
+and take starts $a',a'+d$ and length $v'-a'$.
+
+At $HP$ for $P\mid R$, dilate by $c=R/P$ as in the lemma.
+The two lattices in the common coordinates are $cp\ZZ$ and
+$cp\ZZ-HRd$. Any new left part lies strictly between $H\lambda$
+and $HR(a+1)$, since it starts at or above $HR(i+1)$ whenever
+the start changes. Any new right part starts at or above $HRv$
+and ends below $HR(j-2)+2HR\le H\rho$. Both additions are therefore
+marker-free. A translation by $-HRd$ on the second track keeps
+its digit $y$ separate from $x$. Alignment is unchanged throughout.
+At larger scales the windows only grow, so no new misaligned
+acceptance can arise. If $R$ was the largest successful power,
+all the tables at and above $H$ are preserved. In particular the
+table at $H$ still identifies an ordinary pair after reduction
+of the starts.
+
+Thus it suffices to try
+\[
+            a'\in\{i,i+1\},\qquad v'\in\{j-2,j-1,j\}
+\]
+in each gap. Retain ordinary triples successful at $R$ and
+unsuccessful at $kR$, using the test $w>0$ and treating $kR\ge m$
+as unsuccessful. Count the distinct five remaining entries of the
+record in this fixed $(d,R)$ group. The preceding argument proves
+that every record occurs, and Lemma~\ref{lem:ordinary} excludes
+overcounting. The sum of powers $R<m$ including $1$ is at most $2m$.
+The number of candidates is at most $12m\sum_R R\le24m^2$.
+
+A hash set of at most $12R$ entries suffices for each group, and
+may be discarded before the next group. The gaps are generated
+by splitting each interval of length $m$ at the shift
+$(-Rd)\bmod m$ if nonzero. The cut sets in~\eqref{eq:cuts} require
+at most $O(m(1+h))$ operations with the same hashing convention.
+This gives the claimed expected arithmetic cost under constant
+expected time per insertion. The bit cost of evaluating a polynomial
+at a large $s$ is separate.
+\end{proof}
+
+
+\section{Counting the lower tables}\label{sec:graph}
+
+The tables for $Q\ge H$ have now been classified up to the finite
+distinction of the types at $H$. We next count the sequences of
+tables below $H$ that can accompany each class. The direction in
+which we expose residues is a counting device. The recognizer itself
+still reads from the most significant end.
+
+\subsection{States and labels}
+
+For $0\le\ell\le s$ let $M=mk^\ell$ and $Q=H/k^\ell$.
+Use remainders $a_0,b_0,n_0$ modulo $M$ and put
+$u_i=(i_0+n_0)\bmod M$ for $i=a,b$. A graph state has two
+common bits $f=[n\ge M]$ and $e=[a_0=b_0]$, and three entries
+on each track $i=a,b$,
+\[
+ Z_i=[i_0=0],\qquad C_i=\fl{(i_0+n_0)/M},\qquad
+ W_i=[u_i=0]+2[u_i=M-1].
+\]
+Write $g=(f,e,(Z_a,C_a,W_a),(Z_b,C_b,W_b))$ for the resulting tuple.
+At a parameter $q$ the label $\mathcal L_q(g)$ is a Boolean table
+on $0\le x,y,z<q$. Accept when $e=1,\ x=y$ or when both tracks
+pass the following test, using $x$ on the first and $y$ on the second.
+\[
+\begin{array}{l|l}
+ \text{First applicable condition}&\text{Pass condition on track }i\\ \hline
+ f=1\ \text{or}\ (Z_i=1,\ x=0)&\text{false}\\
+ C_i=1&W_i=1,\ x=z=0\\
+ W_i=2&x+z\le q\\
+ \text{otherwise}&\text{true}
+\end{array}
+\]
+At $q=Q$ this gives exactly the table of the prefix. Indeed $f=1$
+forces a marker, as does a window starting at one. Otherwise $n=n_0$,
+and comparing $Q(i_0+n_0)+x+z$ with $QM$ gives the last three
+lines. The bit $e$ implements~\eqref{eq:full}.
+
+At level zero fix $d$. Choose $a_0,u_a$ freely modulo $m$ and put
+$b_0=(a_0+d)\bmod m$ and $u_b=(u_a+d)\bmod m$. Then
+$C_i=[u_i<i_0]$, $n_0=(u_a-a_0)\bmod m$ and $e=[d=0]$.
+Allow both $f$ unless $a_0=u_a$, when positivity requires $f=1$.
+Group these initial states by their labels at $H$. There is one
+group giving only alignment, and every other group is a singleton
+as checked below. For these singletons the track triples are
+\[
+\begin{array}{c|ccccc}
+ \text{Type}&\types S&\types E&\types F&\types{SF}&\types T\\ \hline
+ (Z_i,C_i,W_i)&(1,0,0)&(0,1,1)&(0,0,2)&(1,0,2)&(0,0,0)
+\end{array}
+\]
+
+\subsection{Why every continuation can be realized}
+
+For the step $M\mapsto kM$, choose digits $d_a,d_b,r\in[0,k-1]$
+for $a,b,n$ and a next bit $f'\in\{0,1\}$. Retain only choices with
+\[
+ f=[r\ne0\ \text{or}\ f'=1],\qquad e'=e[d_a=d_b].
+\]
+Here $e'$ is determined by the displayed equality. On each track
+divide $d_i+r+C_i=kC_i'+v_i$ with $0\le v_i<k$, and set
+\begin{equation}\label{eq:step}
+ Z_i'=Z_i[d_i=0],\qquad
+ W_i'=[W_i=1][v_i=0]+2[W_i=2][v_i=k-1].
+\end{equation}
+The endpoint residue at the next level is $u_i+Mv_i$, giving the
+mask update. The equality bit can persist only when the new digits
+agree. The length bit records whether any remaining length digit or
+higher quotient is nonzero.
+
+\begin{lemma}\label{lem:paths}
+Within a class specified by the tables for $Q\ge H$, every path
+of $s$ steps from its initial group is realized by a positive-length
+prefix in the class.
+\end{lemma}
+\begin{proof}
+For an active pair take an initial residue witness giving the desired
+higher tables. Its initial state is unique for its fixed $d$ and
+types. For a group giving only alignment, choose a witness for the
+starting state of the path. All such witnesses have the same larger
+tables at that $d$ by Section~\ref{sec:high}. Use digit witnesses of
+successive steps, adding $M d_a,M d_b,Mr$ to the corresponding
+residues at that step. At the final level add $mk^s$ to the length
+if the last bit $f$ is one. The backward rule for the length bits
+realizes them all, and the initial rule ensures $n>0$.
+
+The higher start digits preserve the residues modulo $m$. If the
+initial length bit was zero, all higher length digits and flags are
+zero and the chosen length is unchanged. If it was one, all tables
+at and above $H$ already have only alignment. Thus taking any path
+preserves the specified class. Conversely, the digits of an actual
+prefix give a path by the same equations.
+\end{proof}
+
+\subsection{Three finite reductions}
+
+\paragraph{Initial residues.}
+The set of initial graph states at fixed $m,d$ depends only on
+\begin{equation}\label{eq:shape}
+                 (\min(d,4),\min(m-d,4)).
+\end{equation}
+Indeed the free residues $a_0,u_a$ lie on the line $0,\ldots,m-1$.
+Mark its endpoints and, for $d>0$, the two points $m-d-1,m-d$.
+These marks detect the two endpoint masks and starting zeros,
+including after rotation by $d$. They also determine where each
+residue wraps under rotation. In each open gap the only information
+still needed is equality and order of the two residues, so two
+available points suffice. For $d>0$ the gap sizes away from adjacent
+marks are $\max(0,m-d-2)$ and $\max(0,d-2)$, and for $d=0$
+the single size is $m-2$. The truncated pair in~\eqref{eq:shape}
+records coincidences of marks and these sizes capped at two.
+There are three possibilities with $d=0$ and sixteen with $d>0$.
+All occur for $2\le m\le8$. This reduction concerns residue
+configurations alone, so the representatives need no coprimality
+test with $k$.
+
+\paragraph{Table equality.}
+The partition of graph states by labels at $q$ is constant for
+$q\ge4$. For $z=0$ only zero tests and equality of the two digits
+are needed. For $z>0$ partition the digits into
+\[
+               \{0\},\quad [1,q-z],\quad[q-z+1,q-1].
+\]
+The table depends only on the occupied classes and equality of
+the digits. For every $q\ge4$ two distinct middle digits occur at
+$z=1$, two distinct high digits at $z=3$, and all pairs of different
+classes or equal digits within one class at $z=2$. This realizes the
+same list of tests for every such $q$. Parameters $1,2,3$ are
+used literally.
+
+\paragraph{Digit choices.}
+The set of possible successor states of any graph state is constant
+for all bases $k\ge9$. Put $j=k-r$. On the digit line the relevant
+points are
+\[
+                      0,\ k-1,\ j-2,\ j-1,\ j .
+\]
+Indeed the next carry is $[d_i\ge j-C_i]$. The new digit $v_i$
+equals zero if the total is $0$ or $k$, and equals $k-1$ if the
+total is $k-1$ or $2k-1$. Together with $d_i=0$ these tests use
+only the displayed points, including coincidences and points outside
+the range. The two open gaps away from consecutive points have sizes
+$\max(0,j-3)$ and $\max(0,r-2)$. Two digits per gap suffice for
+testing equality of $d_a,d_b$. All this information and the test
+$r=0$ depend only on $(\min(j,5),\min(r,4))$. Every $k\ge9$ gives
+the same nine pairs
+\[
+          (i,4)\ (1\le i\le4),\qquad
+          (5,v)\ (0\le v\le3),\qquad (5,4),
+\]
+by fixing $j=i$, $r=v$ or $j=5$, respectively.
+
+\subsection{The finite integer certificate}
+
+The following computation is part of the proof. We give the
+construction in detail to permit a separate implementation.
+Represent a label by its binary values in lexicographic order on
+$(x,y,z)$. For each $2\le m\le8$ and $0\le d<m$ enumerate the
+initial states and group them by label at $q=3,4$. In each case
+identify the alignment label using $a_0=u_a=0,f=1$. The resulting
+partitions at $3$ and $4$ agree. Outside the alignment group every
+block has size one. Across the 19 residue configurations there
+are 11 distinct alignment groups and 19 distinct active singletons,
+where repeated sets of states are counted once. This verifies the
+identification at $H$ used in Section~\ref{sec:high}. In particular
+an endpoint constraint that is redundant for a fixed $z$ creates
+no ambiguity of types at fixed $d$.
+
+For any nonempty subset $V$ of states, take all successors of
+elements of $V$ under the digit rules. Partition this union by
+$\mathcal L_q$, and let $\mathcal D_q(V)$ be the collection of
+its nonempty blocks. Each block corresponds to exactly one outgoing
+label. By induction, after reading a word of labels the resulting
+subset consists of all possible last states. Lemma~\ref{lem:paths}
+shows that distinct such words give exactly the different lower
+table sequences within a given class.
+
+For each $k=2,\ldots,9$ start with the 30 subsets above and close
+under $\mathcal D_4$. Index the result in any order. Define the
+integer matrix $T$ and column $\beta$ by
+\[
+ T_{VW}=[W\in\mathcal D_4(V)],\qquad
+ \beta_V=\sum_{W\in\mathcal D_{\min(k,4)}(V)}
+                                  \#\mathcal D_1(W).
+\]
+The sum directly counts the final two labels, even if the intermediate
+block for the penultimate label lies outside the closure. For $s\ge2$
+the number of continuations from $V$ is $(T^{s-2}\beta)_V$, since
+all parameters before $k,1$ are at least four. For $s=1$ the
+count is $\#\mathcal D_1(V)$.
+
+The integer checks are
+\[
+\begin{array}{c|cc|l}
+ k &\#\text{ subsets}&\#\{(V,W):T_{VW}=1\}&
+ \|T^j(T-I)^5\beta\|_1\ \ (j=0,1,\ldots)\\ \hline
+ 2&41&264&37,\ 6,\ 0\\
+ 3\text{ through }9&38&256&0
+\end{array}
+\]
+For example, multiply a vector by $T$ by summing its entries over
+the blocks in $\mathcal D_4(V)$ for each row. Start at $\beta$ and
+replace the vector $u$ by $Tu-u$ five times, then by $Tu$ until
+the displayed zero. These are fifth differences of the vectors of
+counts. A zero vector remains zero under $T$, so the counts agree
+with polynomials of degree at most four from $s=4$ in base two
+and $s=2$ otherwise. Thus five successive evaluations suffice on
+each tail. Earlier values are checked separately.
+
+The indices of the alignment groups depend on $m,d$ as follows.
+\[
+\begin{array}{c|l}
+ B_0&d=0\\
+ B_1&m=2,\ d=1\\
+ B_2&m>2,\ d=1\text{ or }m-1\\
+ B_3&2\le d\le m-2 .
+\end{array}
+\]
+The next table gives coefficients of \textbf{six times} the
+continuation count polynomial in descending order from $s^4$ to
+the constant. Multiplication starting with $\beta$ gives these rows
+by checking $s=4,\ldots,8$ in base two and $s=2,\ldots,6$ otherwise.
+All subsets of a given name have the indicated row. The two
+orientations of a pair have identical counts.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|c|c}
+ \text{Group}& k=2 &k\ge3\\ \hline
+ B_0&(2,16,-53,71,6)&(2,22,-5,-25,18)\\
+ B_1&\text{excluded}&(0,12,6,0,-6)\\
+ B_2&(0,10,0,-10,12)&(0,10,12,-4,-6)\\
+ B_3&(0,8,12,-26,18)&(0,8,18,-8,-6)\\ \hline
+ \pair TT&(0,0,0,0,6)&(0,0,0,0,6)\\
+ \pair ET&(0,0,0,6,0)&(0,0,0,6,0)\\
+ \pair FT&(0,0,0,6,-6)&(0,0,0,6,0)\\
+ \pair ST&(0,0,0,6,6)&(0,0,0,6,6)\\
+ \pair SS&(0,0,6,12,-6)&(0,0,6,12,-6)\\
+ \pair FF&(0,0,6,-12,6)&(0,0,6,0,0)\\
+ \pair EF&(0,0,3,-3,6)&(0,0,3,3,0)\\
+ \pair ES&(0,0,6,6,0)&(0,0,6,6,0)\\
+ \pair FS&(0,0,6,0,-6)&(0,0,6,6,0)\\
+ \pair E{SF}&(0,0,9,-3,0)&(0,0,9,3,0)\\
+ \pair{SF}{SF}&(0,0,24,-48,12)&(0,0,24,0,-12)
+\end{array}
+\end{equation}
+
+\paragraph{Corrections and summation.}
+For $k\ge3$ the direct count $\#\mathcal D_1(V)$ agrees with
+the displayed polynomial at $s=1$. In binary $m$ is odd, hence
+$m\ge3$ and $B_1$ does not occur. For $s=2,3$ the next table gives the actual continuation counts
+minus their polynomial predictions. All unlisted differences vanish.
+\[
+ \begin{array}{c|rrrr}
+   &B_0&B_2&\pair E{SF}&\pair{SF}{SF}\\ \hline
+   s=2&-5&1&1&5\\
+   s=3&0&1&0&0
+ \end{array}
+\]
+The rows use $\beta$ and $T\beta$, respectively. The multiplicities
+in column order are $1,2,2,1$, since there are two residues $1,m-1$
+and two orientations of $\pair E{SF}$. This gives $-5+2+2+5=4$
+and $2$ at the respective exponents.
+
+For $m\ge3$ the alignment contribution is $B_0+2B_2+(m-3)B_3$,
+using each symbol for its count. For $m=2$ it is $B_0+B_1$, giving
+the same formal expression since $B_1=2B_2-B_3$ in the nonbinary
+column. Add the active rows with multiplicities~\eqref{eq:mult}.
+This multiplication is justified by Lemma~\ref{lem:paths} for each
+higher table sequence separately. Finally add $Z$ from
+Lemma~\ref{lem:zero}. In the coefficient convention of~\eqref{eq:rows}
+its row is $(0,0,24,24u,6u^2)$ with $u=m-3$ in binary and $u=m-2$
+otherwise. Collecting powers gives~\eqref{eq:binary}
+and~\eqref{eq:other} with the stated corrections. This proves the
+$H\ge3$ part of Theorem~\ref{thm:exact}.
+
+
+\section{The two small scales}\label{sec:small}
+
+Suppose $H\le2$, so $p\le2m$. If $p=2$ then $m=2,s=0$ and $k$
+is odd. Positive length requires the same parity of the starts,
+and the tables are determined by the parity of $\Delta$. For zero
+length the table accepts whenever $z=0$ or the extended starts
+have the same parity. Both parities occur in each category, and the
+categories are distinguishable at $Q\ge2$. Thus $C_k(2)=4$.
+
+Now let $p\ge3$. There are $m^2$ zero-length classes. To count
+the others enumerate the following candidates, using the full
+residue $d_p=\Delta\bmod p$ for this enumeration. Include
+$(0,d_p,p)$ for each $0\le d_p<p$. For every power $Q=k^r<p$
+including 1, and every $d_p$, form the gaps $(\lambda,\rho)$ of
+\[
+          p\ZZ\ \cup\ (p\ZZ-Qd_p)\qquad\text{in }[0,Qp].
+\]
+Put $i=\fl{(\lambda+1)/Q}$ and $j=\fl{\rho/Q}$. For
+$a\in\{i,i+1\}$ and $v\in\{j-2,j-1,j\}$ with $v>a$, include
+\[
+                         (a,a+d_p,v-a).
+\]
+
+\paragraph{Sufficiency.}
+Reduce the first start modulo $p$, lift the second to $a+d_p$
+and put $v=a+n$. Choose the largest scale with simultaneous
+avoidance, allowing aligned successes for this choice. If none
+exists, the saturated candidate suffices. Otherwise $Q<p$.
+In common coordinates both windows contain the nonempty half-open
+segment $[Q(a+1)-1,Qv)$. Thus some gap satisfies
+\[
+           \lambda<Q(a+1)-1<Qv\le\rho.
+\]
+Indeed the left end is below $Qp$, a lattice point. This explains
+the extra unit in the formula for $i$ and gives $i\le a$, $v\le j$.
+
+Replace $a$ by $\min(a,i+1)$ and $v$ by $\max(v,j-2)$.
+At every power $P\mid Q$ dilate by $Q/P$ as in
+Proposition~\ref{prop:gaps}. The dilated marker lattices are contained
+in the two lattices used for the gap. If the start changed, the
+added left part starts at or above $Q(i+1)>\lambda$ and ends no
+later than $Q(a+1)-1$, with that end excluded. If the endpoint
+changed, the added right part starts at or above $Qv$ and ends
+strictly below $Qj\le\rho$. Neither addition encounters a marker.
+At all larger scales the windows only grow and no new avoidance
+appears. This proves sufficiency. At most $2Q$ gaps give six choices
+each for a fixed $(d_p,Q)$. Summing bounds the number of candidates
+by $p+12p\sum_{Q<p}Q\le p+24p^2$, where the sum is over powers.
+
+\paragraph{Removing duplicates.}
+Count distinct records consisting of $d_p\bmod m$, the actual
+answer at $Q=1$ and all tables at $1<Q<p$. The first entry suffices
+at $Q\ge p$ and determines alignment at $Q>1$ because then $Q\ge H$.
+For $H=2$ the full difference can still affect the answer at $Q=1$.
+
+For a compact table at $1<Q<p$, keep the misaligned acceptances
+at each $z$. If $Qn\ge p$ these are empty. Otherwise on track $i$
+put $t_i=Q+(-Q(i+1)\bmod p)$. Before removing alignment the digit
+interval is
+\[
+            [\max(0,t_i-p+1),\,\min(Q-1,t_i-Qn-z)] .
+\]
+The same adjacent-marker argument as in~\eqref{eq:avoid} proves
+this formula. Remove the known matching from the product of
+the intervals. Store the smallest bounding rectangle of the remaining
+cells, or an empty symbol. Removing the matching from this rectangle
+recovers exactly those cells, since the rectangle is contained
+in the original product. A projected digit can disappear only when
+the opposite interval is a singleton and its unique cell matches.
+For increasing $z$ the products shrink, so the first empty result
+terminates the list. This completes Theorem~\ref{thm:exact}.
+The bound on the number of candidates here concerns the size of
+the enumeration. Constructing their tables has an additional cost.
+
+\section{An absolute bound for the error}\label{sec:error}
+
+We now prove Theorem~\ref{thm:uniform}. Recall that $h=\#\mathcal R$
+and $\alpha=(1-1/k)m$. For adjacent powers $R$ and $P=R/k$,
+$f_P\ge k f_R$. At $N=m-2$, each center $f_R\ge4$ gives all three
+cuts $f_R-1,f_R,f_R+1$ for $A$ and the last two for $B$. The
+radius-one neighborhoods of these centers lie in $[2,m-2]$ and
+are disjoint. At most two powers have $f_R<4$. Accounting for the
+initial 1 in each count gives
+\begin{equation}\label{eq:ab}
+             \abs{A-3h}\le5,\qquad \abs{B-2h}\le3 .
+\end{equation}
+For $m=2$ these inequalities follow directly from the empty counts.
+
+\begin{lemma}\label{lem:sums}
+The sums over shorter ranges satisfy
+\[
+ \abs{S-3\alpha h}\le16m,\qquad
+ \abs{E-2\alpha h}\le11m,\qquad
+ \abs{F-2\alpha h}\le11m .
+\]
+\end{lemma}
+\begin{proof}
+Take $m\ge3$, the smaller case being immediate. Write $X=S,E,F$
+in turn and $\tau=3,2,2$, respectively. At each $R$ count only
+cuts new relative to all earlier powers. Extend the definitions of
+$M_P,j_P,t_P,f_P$ to $P=1$, whose proposed cuts all exceed $N$
+for $1\le N\le m-3$. For fixed $N$ the identity
+\begin{equation}\label{eq:wrap}
+  \frac{M_P}{P}-\frac{M_R}{R}
+     =\frac mR\fl{\frac{kM_P}{m}},\qquad P=R/k
+\end{equation}
+shows that $j_R,t_R$ are nonincreasing with $R$.
+
+Consider a scale with $f_R\ge4$. For the estimate of its new cuts,
+set aside $N$ with $j_R\le2$, $j_R=f_R+1$ or $N=f_R$. There are
+at most $3R+1$ such values, since $N\mapsto M_R$ permutes a complete
+residue system and the two excluded residue ranges have total
+size at most $3R$. For every remaining $N$ one has $j_R=t_R$.
+If $kM_P<m$, equation~\eqref{eq:wrap} gives $j_P=j_R$ and
+$t_P=t_R$, so there is no new cut. If $kM_P\ge m$, then
+$j_P-j_R\ge f_R$ and $t_P-t_R\ge f_R-1\ge3$, because
+$t_P\ge j_P-1$. Every present cut is strictly below all earlier
+cuts. Moreover $R(N+1)\ge m$, so $N\ge f_R$ and after the
+exclusion $N\ge f_R+1$. Since $3\le t_R=j_R\le f_R$, all $\tau$
+cuts are in $[2,N]$. Excluding a value for a given estimate never
+removes its earlier cuts from the union used at later scales.
+
+On a full residue system the condition $kM_P\ge m$ holds
+$m-\lceil m/k\rceil$ times. Restricting to $1\le N\le m-3$
+gives a count within four of $\alpha$. Thus at this scale the new
+cut count differs from $\tau\alpha$ by at most $\tau(3R+5)$.
+The powers with $f_R\ge4$ sum to at most $m/2$ and number at most
+$m/4$. The two possible remaining scales cost at most $\tau m$
+each, and the initial ones in $c_N$ cost at most $m$ altogether.
+Consequently
+\[
+ \abs{X-\tau\alpha h}
+  \le \bigl(1+\tfrac{19}{4}\tau\bigr)m,
+\]
+which gives the three bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+For $H\ge3$ subtract $G$ from the formulas of Theorem~\ref{thm:exact}.
+The quartic and cubic terms cancel. By~\eqref{eq:ab} the absolute
+quadratic coefficient is at most $5+2\cdot3+71/6<23$.
+The bound $\abs{L-7\alpha h}\le38m$ gives a linear coefficient
+of absolute value at most
+\[
+             20m/3+99/6+2A+3B+76m\le106m ,
+\]
+using $A\le1+3m$, $B\le1+2m$. The constant term including any
+correction has absolute value at most $35m^2+18m+19\le49m^2$.
+Here we used $D\le24m^2$, $S\le m(1+3m)$ and $F\le m(1+2m)$.
+It follows that
+\[
+ \abs{C_k(mk^s)-G}\le23s^2+106ms+49m^2\le53(m+s)^2.
+\]
+For $H\le2$, Section~\ref{sec:small} gives
+$0\le C_k(mk^s)\le m^2+p+24p^2\le98m^2$, including $p=2$.
+For $s=0$ we have $G=0$. For $H=2$ we have $k=2,s=1,m\ge3$,
+and $h\le m$ gives $0\le G\le15m^2$. Both quantities are nonnegative,
+so these bounds prove the asserted uniform estimate.
+\end{proof}
+
+\section{Scope and verification}
+
+\paragraph{Failure without coprimality.}
+Let $k=6,m=3,s=1$, so $p=18$. All scales $Q\ge36$ are multiples
+of $18$. They distinguish the two length categories but reveal no
+further information within either one. The other scales are $1,6$.
+For each $0\le a,b<18$ and $0\le n\le18$, form
+\[
+ V(x,y)=
+ \begin{cases}
+ 6&\delta_a=\delta_b,\\
+ \min(6,\max(0,1+\min(\delta_a,\delta_b)-6n))&\delta_a\ne\delta_b
+ \end{cases}
+ \qquad(0\le x,y<6)
+\]
+with the offsets of~\eqref{eq:accept} at $Q=6$. This entry is the
+number of accepted $z$ in an initial segment, so the matrix is a
+lossless label. Group by length category and $V$, collecting the
+distinct answers at $Q=1$ in each group. The small enumeration gives
+\[
+\begin{array}{c|cc|c}
+ &\text{one answer}&\text{both answers}&\text{classes}\\ \hline
+ n=0&9&0&9\\
+ n>0&3&8&19
+\end{array}
+\]
+and hence $C_6(18)=28$. Substitution of $A=B=1$, $S=E=F=D=0$
+into~\eqref{eq:other} gives $34$. This is a numerical obstruction to
+dropping the coprimality hypothesis. For comparison, at $k=6,m=2,s=1$ the same recovery of $d$ fails,
+yet direct counting and formal substitution both give $14$. The
+pure powers $m=1$ also fall outside the theorem.
+
+\begingroup\small
+\paragraph{Reading the counts.}
+Equations~\eqref{eq:binary} and~\eqref{eq:other} give six times the
+polynomial value. Divide by six before adding the binary corrections
+of four and two states at exponents two and three, respectively.
+The extrapolations 34 and 14 above already include this division.
+Use Section~\ref{sec:small} for the two small scales.
+
+\paragraph{Replaying the certificate.}
+In \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0}, enter \texttt{components/mixed}.
+Keep Python assertions enabled.
+Compare the output of \mbox{\texttt{python3 -IB verify.py}} with
+\texttt{certificate.json}. The script checks initial partitions,
+subset graphs for bases two through nine, fifth differences, prescribed
+coefficient rows and corrections by group. The proof also requires
+Lemma~\ref{lem:paths}, the three finite reductions and the weighted
+sum of corrections in Section~\ref{sec:graph}. For one admissible instance
+run \mbox{\texttt{python3 -IB mixed\_exact.py k m s}} with integer arguments.
+
+\paragraph{Separate checks.}
+Compare the output of \mbox{\texttt{python3 -IB cross.py}} with
+\texttt{cross.json}. It checks 72 complete automata with $613\,468$ states before
+minimization in total, 160 large-scale cases with $267\,176$ residue
+triples using artificial width multipliers 3 and 4, and 277 ordinary-record
+cases. Run \mbox{\texttt{python3 -IB controls.py}} for the two noncoprime examples.
+A separate manuscript check compared 29 coefficient vectors with the
+certificate and tested 490 formal substitutions in the polynomial formulas.
+This check, omitted from the archive, did not parse the additive corrections
+in Theorem~\ref{thm:exact} or check the graph edge counts.
+Theorem~\ref{thm:uniform} rests on Section~\ref{sec:error}.
+
+\paragraph{Version note.}
+An earlier draft used the difference of the starts reduced modulo $m$
+in a divisibility test. Equation~\eqref{eq:full} uses the full difference
+for the low-scale test. At $Q\ge H$ one may reduce modulo $m$.
+
+\paragraph{Related work and limits.}
+We incorporate the uniform estimates of our earlier draft
+\emph{Factor equality for mixed periods in arbitrary input bases}
+in Appendix~\ref{sec:radix-marker}. The digit recurrence builds on \emph{Exact state counts for factor equality in a periodic
+sequence}, which treats pure powers. Separate \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/factor-comparisons-v1.0.0}{Lean results} concern
+pure powers (\texttt{PALOMAR-2026-12-25-000150}~v1 for bounds and
+\texttt{PALOMAR-2026-12-24-000177}~v1 for exact counts) and residuals at
+boundary lengths (\texttt{MarkerWindows}). There is no end-to-end Lean
+verification here of the mixed-period count. Arbitrary periods in composite
+bases and the general worst case in~\cite{MRS} lie outside its scope.
+No priority claim is made.
+
+\paragraph{Contributions and use of AI.}
+Xiao Yichen set the research goals, made the project decisions and read the full manuscript.
+OpenAI Codex developed the arguments, wrote and combined both drafts,
+performed the computations and repeated the checks. Earlier work in the
+wider project also used DeepSeek and MiMo.
+\endgroup
+
+\clearpage
+\appendix
+\section{Uniform order, including pure powers}\label{sec:radix-marker}
+
+We use the same three-track input convention, including the empty word.
+Here $m$ may equal one. The one-track generator reads a base-$k$ input
+for $i$ and outputs $h_p(i)$. In this appendix the notation for counts
+and tests is local. In particular $d=b-a$ is the full difference
+until we explicitly restrict the scales.
+
+\begin{theorem}\label{thm:radix-marker}
+Suppose $p=mk^s$, where $m\ge1$, $s\ge0$ and $\gcd(m,k)=1$.
+The minimum generator size is $m+s$. Total and partial deterministic
+recognizers have the same minimum size, and
+\begin{align}
+ C_k(mk^s)&=\Theta(m^2+ms^3+s^4),\label{eq:radix-order}\\
+ C_k(mk^s)&=\frac43ms^3+\frac13s^4+
+                  O(m^2+ms^2+s^3).\label{eq:radix-expansion}
+\end{align}
+All implied constants are absolute. In particular,
+\[
+ \lim_{s\to\infty}\ \sup_{k\ge2}
+ \left|\frac{C_k(k^s)}{s^4}-\frac13\right|=0.
+\]
+\end{theorem}
+
+For composite $k$, the factorization in the theorem is a restriction
+on $p$. In \eqref{eq:radix-expansion} the error can dominate the
+displayed terms if $m$ is large compared with $s^3$.
+We prove the theorem by counting residuals.
+
+\paragraph{Scales and alignment.}
+A suffix of width $r$ makes the query
+\[
+       (Qa+x,Qb+y,Qn+z),\qquad Q=k^r,\quad 0\le x,y,z<Q .
+\]
+Each such choice of suffix values is possible. All initial triples
+are attainable by padding. Put $d=b-a$. If $p\mid Qd+y-x$, the
+starts are \emph{aligned} and the answer is yes. Otherwise their
+marker offsets are disjoint, so equality holds exactly when both
+factors contain no marker. At any scale $Q\ge p$ one can choose $x,y$
+to align the starts. Thus every prefix has an accepting extension.
+Even a partial recognizer that rejects missing runs must reach a
+state on every prefix. We may therefore count ordinary residuals,
+the functions assigning to each suffix the answer after a given
+prefix.
+
+Assume first that $p\ge2$ and set $H=k^s$. At $Q\ge p$ alignment
+is the only way to accept a query with $n>0$. Its pattern as $x,y$
+vary determines $d\bmod m$, since $Q/H$ is coprime to $m$.
+It separates every positive length from every zero length by
+choosing a misalignment and $z=0$. At all scales $Q\ge H$, the
+same residue determines the alignment test.
+
+For scales up to and including $H$, put
+\[
+          L_j=mk^j,\qquad Q_j=k^{s-j},\qquad 0\le j\le s.
+\]
+Since $p=Q_jL_j$, alignment at $Q_j$ means $x=y$ and $L_j\mid d$.
+The full alignment pattern has $m+s$ possibilities. There are
+$m-1$ nonzero residues modulo $m$. For the zero residue there
+are $s+1$ choices for the last $j$ at which $L_j\mid d$, all
+realized by $d=L_j$. These are exactly the residuals attained at
+lengths $n\ge p$, which we call saturated. For a single starting
+position the analogous marker test is $p\mid Qa+x$. At $Q\ge p$
+the test recovers $a\bmod m$, and at $Q_j$ it asks whether $x=0$
+and $L_j\mid a$. The same count gives the minimum generator size
+$m+s$.
+
+\paragraph{Zero length.}
+Let $Z$ be the number of residuals with $n=0$. For $p\ge3$,
+suffixes with $Q\ge p$ and $z=1$ recover $a,b\bmod m$ separately.
+If two first residues differ, choose $x$ to hit a marker for just
+one of them and $y$ to avoid the two possible markers on the other
+track. This uses $p\ge3$, even when $m=2$. The roles can be reversed.
+The two residues suffice for all scales $Q\ge H$.
+
+At $2\le Q_j<H$ the largest inspected offset from $Q_j a$ is
+$2Q_j-3$. Marker distances are multiples of $Q_j$, so only distances
+zero and $Q_j$ matter. The latter can occur in a test exactly when
+$Q_j\ge3$. To test the first distance take $x=0,y=z=1$.
+For the second take $x=Q_j-1,y=1,z=2$. The other track misses every
+marker in both tests. Reversing the tracks gives the corresponding
+information for $b$. These are the tests $L_j\mid a$ and
+$L_j\mid a+1$ at their respective levels. At $Q_j=1$ the original
+length is zero and the answer is always yes.
+
+Write $u_+=\max(u,0)$. For $p\ge3$ this gives $Z=B^2$, where
+\[
+ B=\begin{cases}
+ m+2(s-1)_+ & k\ge3,\\
+ m+(s-1)_++(s-2)_+ & k=2,\ m>1,\\
+ 2 & k=2,\ m=1,\ s=2,\\
+ 2s-3 & k=2,\ m=1,\ s\ge3 .
+ \end{cases}
+\]
+Indeed, for $m>1$ the two nested chains of divisibility tests
+affect the distinct residues $0,-1\bmod m$. Each test adds one
+possible final level. For $m=1$ and $k\ge3$, positive levels of the
+two chains are mutually exclusive, and the residue $1\bmod k$
+realizes neither. For $m=1,k=2$, even and odd starts give $s-1$
+and $s-2$ choices when $s\ge3$. For $s=2$ only parity is seen.
+Every final level is attainable by taking $a$ or $a+1$ to be
+the corresponding $L_j$. The tracks can be chosen independently.
+
+For $p=2$ the sequence alternates. At positive lengths only alignment
+matters. At zero length a suffix with $z=0$ always accepts, and
+one with $z>0$ tests alignment. Thus $Z=2$ and $C_k(2)=4$ for odd
+$k$, while $Z=1$ and $C_2(2)=3$ for the binary case. For $p=1$ both
+machines have one state. Below we take $p\ge3$.
+
+\paragraph{The three divisibility tests.}
+Suppose $n>0$. Write $w_j(a)=L_j-(a\bmod L_j)$, the distance
+to the next strictly later multiple of $L_j$. At scale $Q=Q_j$,
+the first factor contains no marker exactly when
+\begin{equation}\label{eq:radix-window}
+     x\ge[L_j\mid a],\qquad
+     x+z\le Q(w_j(a)-n).
+\end{equation}
+The left endpoint is included and the right endpoint is excluded.
+The other track uses $b,y$. When $L_j=1$ only alignment is possible.
+
+Let $t$ be the first level with $L_t\ge2$ and
+$w_t(a),w_t(b)\ge n$, or set $t=s+1$ if there is none.
+The distances are nondecreasing since the lattices are nested.
+Before $t$ only alignment is possible. For $j\ge t$ the three tests
+on a track starting at $u$ are
+\[
+ S:\ L_j\mid u,\qquad E:\ L_j\mid u+n,\qquad
+ F:\ L_j\mid u+n+1 .
+\]
+The tests $E,F$ detect gaps $w_j(u)-n=0,1$ respectively. Indeed
+$w_j(u)\ge n$, and the following multiple is at least $L_j\ge2$
+steps farther. For a gap at least two the second inequality in
+\eqref{eq:radix-window} is automatic.
+
+A true test cannot return after it becomes false. When $t\le s$,
+the possible sets at level $t$ of true tests are
+$\varnothing,\{S\},\{E\},\{F\},\{S,E\},\{S,F\}$.
+If $t<s$, at most one remains at $t+1$, since $n+1\le L_t+1<L_{t+1}$.
+With $r=s-t\ge0$, a track therefore has at most $6+7r$
+histories. For each initial set we either have no surviving test or
+choose one of its members and its last level among the next $r$ levels.
+
+\paragraph{Four families of distinguishable prefixes.}
+Set $\varepsilon=[k\ge3]$. For each $1\le t<s$ choose
+\[
+ c\in\{1,\ldots,m-1\}\ \cup\
+       \{mk^g:0\le g<t-1+\varepsilon\},\qquad N=L_{t-1}+c .
+\]
+Then $L_{t-1}<N<L_t$, including the case $N=2L_{t-1}$ for
+$k\ge3$. Choose $f=0$ or $1$ and
+\[
+      t\le A<s,\qquad t\le B'<s-f(1-\varepsilon).
+\]
+Use the triple
+\[
+       a=L_A,\qquad b=L_{B'}-N,\qquad n=N-f,
+\]
+and also its reflection with the starts exchanged. Thus $a$ starts
+on a marker at level $t$. On the other track a marker occurs at the
+endpoint for $f=0$ and one unit later for $f=1$, in units of $Q_t$.
+
+We recover every parameter from the residual. For $j<t$ the
+extended factors have length at least $p$ since $n\ge L_{t-1}$.
+Neither $(x,y,z)=(1,0,0)$ nor $(0,1,0)$ can align them.
+At $j=t$, $w_t(a)=L_t$ and $w_t(b)=N$. Exactly the first of these
+two tests accepts in the displayed orientation. The opposite test
+retains the initial marker on the first track, and its starts are
+misaligned. The first level with a success and the successful test
+identify $t$ and the orientation. Undo the reflection if necessary.
+
+At levels $t\le j<s$, alignment is impossible since $d\equiv-N
+\bmod L_t$. We have $w_j(a)\ge L_t>n$, while $b$ never starts on
+a marker and $w_j(b)\ge N$, with equality exactly up to $B'$.
+Consequently $(0,0,0)$ rejects exactly up to $A$. The test
+$(1,1,0)$ at $t$ accepts precisely for $f=1$. If $f=0$, the same
+test rejects exactly up to $B'$. If $f=1$, use
+$(1,Q_j-1,2)$ at the levels with $Q_j\ge3$.
+The first track has a gap at least two, and the second track has
+$y+z=Q_j+1$. Thus rejection occurs exactly up to $B'$.
+In base two this last test stops at $s-2$, which accounts for
+the restriction on $B'$.
+
+At a scale $Q\ge p$ we recover $d\equiv-c\bmod m$. A nonzero
+residue determines $c$ directly. Otherwise $c=mk^g$ and
+\[
+           d/m=k^{B'}-k^A-k^{t-1}-k^g .
+\]
+For $g<t-1$ the quotient after removing $k^g$ is $-1\bmod k$.
+For $g=t-1$ it is $-2\bmod k$, nonzero because $k>2$ in this case.
+No primality of $k$ is needed. Hence the last $j<t$ accepting
+$(0,0,0)$ is $g$.
+
+The resulting residuals are distinct and differ from all saturated
+ones by the misaligned success at $t$. They give
+\begin{equation}\label{eq:radix-many}
+ C_k(p)\ \ge\ Z+m+s+
+ 2\sum_{t=1}^{s-1}(m+t-2+\varepsilon)(s-t)
+                    \bigl(2(s-t)-1+\varepsilon\bigr).
+\end{equation}
+With $T=(s-1)s(2s-1)/6$ the last term, including its multiplier two,
+is
+\[
+ \begin{cases}
+ \displaystyle\frac{s(s-1)}3\bigl((m-1)(4s-5)+(s-2)^2\bigr)
+      & k=2,\\[4pt]
+ \displaystyle 4(m-1)T+\frac{s^4-s^2}3 & k\ge3 .
+ \end{cases}
+\]
+These identities follow by summing the first three powers of $s-t$.
+They show that the lower bound has the leading terms in
+\eqref{eq:radix-expansion}. For a uniform lower bound at all
+parameter values retain both orientations with $f=0$ and omit $g=t-1$.
+They give $2((m-1)T+U)$, where $U=(s-1)^2s(s-2)/12$.
+For $s\ge2$, $Z\ge(m+s-1)^2$, $T\ge s^3/8$, and
+\[
+       32(s+U)-s^3-s^4=\frac53 s(s+1)(s-4)^2.
+\]
+Since $Z+m+s\ge m^2+2s$, we obtain
+$C_k(p)\ge m^2+(ms^3+s^4)/16$. This inequality also follows
+directly for $s=0,1$ and for $p=1,2$.
+
+\paragraph{Counting the leading terms from above.}
+First count prefixes with $n>0$ for which no suffix at a scale
+$Q>H$ allows both factors to avoid markers. Only alignment matters
+at such scales. All positive lengths are in this group when $m=1$.
+An empty terminal interval gives at most $m+s$ choices.
+For fixed $0\le t\le s$ put $r=s-t$. If either track has no
+surviving test beyond $t$, the number of pairs of histories is
+at most $2\cdot6(6+7r)-6^2=36+84r$. Multiply by at most $m+s$
+alignment patterns.
+
+Otherwise each track has a surviving test, say $X,Y$, and last
+levels $A,B'\in\{t+1,\ldots,s\}$. Write
+$e_S=0,e_E=n,e_F=n+1$. Then
+\begin{equation}\label{eq:radix-congruence}
+                d\equiv e_X-e_Y\pmod{L_{t+1}}.
+\end{equation}
+A nonzero residue in \eqref{eq:radix-congruence} fixes the entire
+alignment pattern. It gives all lower divisibility tests and makes
+all higher ones false. The tests at level $t$ are fixed by $X,Y$
+and which of
+$n\le L_t-2$, $n=L_t-1$, $n=L_t$ holds. Indeed, another test
+on a given track is true there exactly when its offset agrees
+with the surviving offset modulo $L_t$.
+
+If $X=Y$, then $d$ is divisible by $L_{\min(A,B')}$.
+When $A\ne B'$ the last level dividing $d$ is exactly the smaller
+one. When $A=B'$ it ranges from $A$ through $s$. Summing over
+the two last levels gives at most $2r^2$ possibilities including
+alignment, since $r(r-1)+r(r+1)/2\le2r^2$. Thus the three choices
+of test and three initial cases cost at most $18r^2$.
+
+If the tests are $E,F$ in either order, \eqref{eq:radix-congruence}
+fixes a residue $\pm1$. This determines all alignment tests, giving
+at most $6r^2$ choices. If one test is $S$ and the other is $E$ or
+$F$, the two boundary cases $n=L_t-1,L_t$ cost at most $8r^2$.
+Here the nonzero difference of offsets has absolute value at most
+$L_t+1<L_{t+1}$, so it also determines all alignments.
+
+The remaining case has one $S$, one $E$ or $F$, and $n\le L_t-2$.
+There are four ordered choices and $r^2$ pairs of last levels.
+The offset difference is nonzero modulo $L_t$. Thus the alignment
+history has at most $m-1+t$ choices, comprising $m-1$ nonzero
+residues modulo $m$ and the $t$ possible final levels below $t$
+when $m\mid d$. This contributes at most $4(m-1+t)r^2$.
+For each $t$ the total bound is therefore
+\begin{equation}\label{eq:radix-fixed}
+ (36+84r)(m+s)+32r^2+4(m-1+t)r^2 .
+\end{equation}
+The last term summed from $t=1$ to $s$ gives
+$4(m-1)T+(s^4-s^2)/3$. Including $t=0$ and all other terms
+adds $O(m(s+1)^2+(s+1)^3)$.
+
+\paragraph{Pure powers.}
+When $m=1$ the level $t=0$ is excluded. For $s\ge1$ we have
+$Z\le(2s-1)^2$. Adding $1+s$ for the empty interval and summing
+\eqref{eq:radix-fixed} over $1\le t\le s$ gives
+\[
+ C_k(k^s)\le\frac{s^4+158s^3+71s^2-11s+6}{3}.
+\]
+Together with \eqref{eq:radix-many} and the direct count at $p=2$,
+this yields, uniformly in $k$,
+\begin{equation}\label{eq:radix-pure}
+  \frac{s^4-5s^3}{3}\ \le\ C_k(k^s)\
+                 \le\ \frac{s^4}{3}+77s^3 .
+\end{equation}
+In particular the leading constant is $1/3$ also when the size
+parameter is the minimum generator size $s+1$.
+
+\paragraph{Larger scales for mixed periods.}
+It remains to count positive lengths that admit a suffix at some
+scale $Q>H$ with both factors free of markers. We call such a scale
+feasible. It suffices to try $z=0$. Write $Q=HR$, where $R$ is a
+positive power of $k$ greater than one. Necessarily $Rn<m$.
+In particular $m\ge3$ and $n<m/2$.
+We must have $t=0$. Otherwise a track, say the first, has
+$1\le w_0(a)<n$, and the marker at $Q(a+w_0(a))$ lies inside its
+factor for every suffix at that scale.
+
+All answers at scales greater than $H$ depend on the starting
+positions only modulo $m$. For these scales choose
+$0\le a,d<m$ and $b=a+d$, and write $v=a+n$. Since $w_0(a)\ge n$,
+we have $1\le v\le m$. Choose the largest feasible scale $Q=HR$.
+In coordinates with the second track shifted by $-Qd$, both
+windows contain the integer interval
+$[Q(a+1)-1,Qv)$. Consequently consecutive points $\lambda,\rho$
+of the union of lattices
+\[
+          p\mathbb Z\ \cup\ (p\mathbb Z-Qd)
+\]
+satisfy $\lambda<Q(a+1)-1<Qv\le\rho$.
+There are at most $2R$ such gaps in $[0,Qm]=[0,Rp]$,
+since each lattice has $R$ points in a half-open interval of
+length $Rp$ and the first lattice supplies both boundary points.
+
+For fixed $d,Q$ and gap we need only six pairs of coordinates.
+Put
+\[
+ i=\left\lfloor\frac{\lambda+1}{Q}\right\rfloor,\qquad
+ j=\left\lfloor\frac{\rho}{Q}\right\rfloor,\qquad
+ a'=\min(a,i+1),\qquad v'=\max(v,j-2).
+\]
+Then $i\le a$ and $v\le j$, so $a'$ takes at most two values and
+$v'$ at most three. Use $(a',a'+d,v'-a')$ for the larger scales.
+
+To verify this replacement at $H<P\le Q$, multiply the windows
+by $c=Q/P$, an integer. Their respective marker lattices
+$cp\mathbb Z$ and $cp\mathbb Z-Qd$ are contained in the displayed
+union. The left endpoints are $Qa+cx$ and $Qa+cy$, and the right
+endpoints are $Qv+c(x+z)$ and $Qv+c(y+z)$, now with $x,y,z<P$.
+Any added interval on the left starts at or beyond
+$Q(i+1)>\lambda$ and ends no later than $Q(a+1)-1$.
+An added interval on the right starts at or beyond $Qv$ and
+ends no later than $Q(j-2)+2Q-2<\rho$. No new marker is included.
+At scales larger than $Q$, the new windows contain the old ones
+and simultaneous avoidance was impossible already.
+Alignment is unchanged throughout.
+
+At level zero each track has at most one true test, since $n+1<m$.
+If neither has one, every suffix at the smaller scales $Q_j$ gives
+equality. The count is at most
+\[
+          12m\sum_{\substack{R=k^r<m\\r\ge1}} R\le24m^2 .
+\]
+If either track has a true test, fix the initial tests and alignment
+history. These specify $d\bmod m$ and either $a$ or $v$ uniquely.
+Indeed $S$ fixes $a$ or $a+d$ modulo $m$. An endpoint test fixes one
+of $v,v+1,v+d,v+d+1$ modulo $m$. The specified coordinate determines
+the gap by $Q(a+1)-1\in(\lambda,\rho)$ or $Qv\in(\lambda,\rho]$.
+It also fixes one of $a',v'$. There are at most three remaining
+choices per scale. Put $h=\#\{r\ge1:k^r<m\}\le\log_2 m$.
+
+If exactly one track has a true test, there are
+$O(h(m+s)(s+1))$ descriptions. This is $O(m^2+ms^2+s^3)$.
+For $h\le s+1$ this follows directly, and otherwise
+$m+s\le2m$ and $h(s+1)\le h^2=O(m)$.
+
+Suppose both tracks have a true test. If their types agree, the
+two final levels and alignment together have $O((s+1)^2)$
+possibilities by the same equal-type count used above, starting
+at level zero. If their types are $E,F$ in either order, the
+difference is $\pm1\bmod m$, so again there are $O((s+1)^2)$
+possibilities. The extra factor $h$ in these cases gives
+$O(m(s+1)^2)$. Finally if one track has type $S$ and the other
+$E$ or $F$, the residue $d\bmod m$ determines $n\bmod m$ and thus
+$n$ itself. One start is zero modulo $m$, so the entire behaviour
+above $H$ is already fixed. The count is
+$O((m+s)(s+1)^2)$ with no factor $h$.
+
+These estimates, the zero-length count and \eqref{eq:radix-fixed}
+give the upper side of \eqref{eq:radix-expansion}.
+Together with \eqref{eq:radix-many} they prove both assertions of
+Theorem~\ref{thm:radix-marker}. The argument uses only nested
+multiples of $k^j$ and coprimality of the remaining factor with $k$.
+
+\subsection{An explicit uniform estimate}
+Here are constants for the order estimate in Theorem~\ref{thm:radix-marker}.
+With $D=ms^3+s^4$, one has
+\[
+  m^2+D/16\ \le\ C_k(mk^s)\ \le\ 512(m^2+D).
+\]
+The lower bound follows from the four prefix families above, and the
+periods one and two follow directly from their exact counts. Suppose
+that $p\ge3$. For zero length use $Z\le(m+2s)^2\le4(m^2+D)$.
+
+Consider positive lengths with no feasible scale above $H$. The
+alignment pattern and the two track histories give at most
+\[
+ (m+s)\left(1+\sum_{r=0}^s (6+7r)^2\right)
+ \le 37m^2+206D
+\]
+descriptions. At $s=0$ the expression on the left is $37m$.
+At $s\ge1$, use $\sum_{r=0}^s r\le s^2$ and
+$\sum_{r=0}^s r^2\le s^3$ and bound $1+36(s+1)$ by $73s^3$.
+
+For the remaining positive lengths with no true test at level
+zero the gap argument gives $24m^2$. If some test is true there,
+each track has at most $1+3(s+1)$ possibilities, counting either no
+test or one type and its last level. Use the three choices of
+clipped coordinates for fixed alignment, test histories and scale.
+The resulting estimate is
+\[
+  3h(m+s)(3s+4)^2,\qquad h=\#\{r\ge1:k^r<m\}.
+\]
+If $h\le s$ this is at most $147D$, including the zero case. If
+$s<h$, then $3s+4\le4h$, $m+s\le2m$, and $h^3\le4\cdot2^h\le4m$.
+For the last inequality involving the cube, check $1\le h\le4$
+and then use $(1+1/h)^3\le(5/4)^3<2$.
+This gives at most $384m^2$ in the latter case. Adding these upper
+bounds gives at most $449m^2+357D\le512(m^2+D)$.
+
+\subsection{Checks on the uniform estimate}\begingroup\small
+\paragraph{Finite checks.}
+The script \texttt{full.py} minimizes the automaton on all
+$p^2(p+1)$ states with
+both starts reduced modulo $p$ and the length truncated at $p$.
+The $95$ parameter triples span bases 2 through 12 and account for
+$655\,610$ states before minimization. For example,
+\[
+ C_3(9)=28,\qquad C_4(16)=35,\qquad
+ C_6(36)=35,\qquad C_4(64)=138 .
+\]
+The script \texttt{sharp.py} tests parameter-recovery probes on $23\,068$ prefixes
+in both orientations and for both endpoint types. The proof does not rely
+on these finite checks.
+
+\paragraph{Reading the probes.}
+The sample in \texttt{sharp.py} comes from \texttt{broad()}.
+Swapping the starts gives the second orientation. In the four prefix
+families, the endpoint track has a marker at the excluded right endpoint
+(type E, flag 0) or one scale unit beyond it (type F, flag 1).
+The sample contains 11,670 cases of type E and 11,398 of type F.
+The routine \texttt{compare} in \texttt{probes.py} represents nonempty
+marker lists by their first offset and count, with a separate value for
+the empty list. When the parameter \texttt{c} is smaller than the
+cofactor, the script uses its known value to select an offset and also
+checks the next offset cyclically. This tests the predicted responses
+without independently decoding an unknown parameter.
+
+\paragraph{Reproduction.}
+The three scripts \texttt{full.py}, \texttt{probes.py} and \texttt{sharp.py}
+use the Python standard library. Keep them together. Run each script
+with \texttt{python3 -IBS} and compare its standard output with the
+corresponding JSON file. The two sampling routines use fixed seeds.
+The minimization grids in \texttt{full.py} and \texttt{cross.py}
+share 45~parameter triples. Their union has 122~triples.
+
+\begin{thebibliography}{9}
+\bibitem{Alexeev}
+B.~Alexeev, \emph{Minimal DFA for testing divisibility},
+\href{https://doi.org/10.1016/j.jcss.2004.02.001}{Journal of Computer
+and System Sciences \textbf{69} (2004), 235--243}.
+
+\bibitem{MRS}
+D.~Moradi, N.~Rampersad and J.~Shallit,
+\emph{Complexity of Linear Subsequences of $k$-Automatic Sequences},
+\href{https://arxiv.org/abs/2512.10017v5}{arXiv:2512.10017v5} (2026),
+Section~6.
+\end{thebibliography}\endgroup
+
+\end{document}

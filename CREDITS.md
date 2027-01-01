@@ -1,9 +1,7 @@
-# Curation, implementation and rights
+# Research roles and verification
 
-Ran Baixin (GitHub account **Ranbaixin**) directs the project, sets its goals, coordinates resources and decisions, and manages distribution. The credit in the collection citation is for these responsibilities. It makes no assertion of personal derivation, human proof checking or authorship of the mathematical sources.
+The byline of these papers is Xiao Yichen. The researcher selected research goals, organized the work, allocated resources, made project decisions, selected results and read the papers with supporting reference material. These roles do not assert that the researcher independently derived or recomputed the results.
 
-OpenAI Codex performed mathematical exploration and proof development, wrote Lean code, ran computations and verification, reviewed results in separate sessions, and prepared the documentation, indexes and release tooling. Earlier work across the project also involved DeepSeek Flash and Xiaomi MiMo in mathematical exploration or checks. Their involvement varies by component. The tools receive no author credit. A model's judgment supplies no premise to the Lean kernel.
+The papers are AI-authored. OpenAI Codex developed mathematical arguments, wrote the papers, implemented computations and carried out checks. Codex also worked on the associated Lean formalizations. Earlier work involved DeepSeek and MiMo. The contribution statements in each paper specify the extent of that involvement. The tools are not coauthors.
 
-The included software retains its MIT notices. Consult each component's LICENSE, README and formalization.yaml for the original credits and bibliographical references. See the AI disclosures in the individual projects for context. Any nested citation or archive metadata describes a source snapshot, with its original version labels and limitations. Use the collection citation and the selected source revision for this distribution.
-
-Lean, Mathlib and other external tools and libraries keep their own licenses. They are fetched separately. The MIT notice does not relicense cited papers or other external works. A machine check, public registry entry or repository merge does not certify priority or constitute journal peer review.
+Lean checks concern the stated targets. Written arguments and finite calculations are identified separately. Independent checks within the project do not constitute journal peer review.

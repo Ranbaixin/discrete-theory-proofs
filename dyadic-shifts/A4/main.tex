@@ -1,0 +1,829 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+\fi
+\definecolor{ink}{HTML}{143140}
+\definecolor{teal}{HTML}{006B63}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={State complexity of dyadic shifts of the d-bonacci word},
+  pdfauthor={Xiao Yichen},pdfsubject={Automata and combinatorics on words}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Dyadic shifts of the $d$-bonacci word}
+\fancyhead[R]{\small\sffamily\color{teal}State complexity}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\none}{\bot}
+\newcommand{\turn}{\tau}
+\newcommand{\ep}{\varepsilon}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{AUTOMATIC SEQUENCES}\hfill \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}State complexity of dyadic shifts\\[3pt]
+of the d-bonacci word\par}
+\smallskip
+\noindent{\large\sffamily\color{ink}Xiao Yichen}\hfill
+{\small\sffamily\color{ink}1 January 2027}\par
+\begin{abstract}
+We count the states of a smallest automaton reading $d$-bonacci
+numerals from the most significant end and returning the letter
+$2^k$ places ahead, for $0\le k<d$. The answer is a finite sum of
+binomial coefficients. It holds both with rejection of illegal words
+and with correctness required only on positive canonical numerals.
+At $d=k+1$ the minimum is $3\cdot 2^k-2$. For $d\ge 2k-2$ it is
+$(k+2)d-(k+1)+k^2(k^2-1)/12$. We obtain these counts by encoding
+the effect of short substitution blocks through gaps between set bits
+of an integer. Each transition uses $O(k+1)$ operations on integers of
+$O(\log(d+1))$ bits. We also determine the maximum length of a shortest word
+reaching a state and the shortest common suffix that reveals the
+number of trailing ones.
+\end{abstract}
+
+\section{Positional shifts}
+
+Let $d\ge2$ be an integer. The substitution on $\{0,\ldots,d-1\}$ given by
+\[
+ \sigma(x)=
+ \begin{cases}
+  0\,(x+1),& x<d-1,\\
+  0,& x=d-1
+ \end{cases}
+\]
+has a fixed point $r=r_0r_1\cdots$ beginning with zero.
+Juxtaposition denotes concatenation, so $x+1$ in the first line
+is one letter. The words $\sigma^i(0)$ are nested prefixes of $r$.
+Set $U_i=\abs{\sigma^i(0)}$. A binary word $w=b_{\ell-1}\cdots b_0$
+is legal if it avoids $1^d$. Its value is
+$\val(w)=\sum_{i<\ell} b_i U_i$, with $\val(\ep)=0$ for the empty word.
+
+We use a deterministic machine with an initial state, partial transitions
+on $0,1$ and an output at every state. It reads from left to right.
+A missing transition makes the response undefined. We count live states,
+excluding the rejecting sink one could add to complete the machine.
+Unreachable states can be discarded. For a nonnegative shift $s$, consider
+two specifications.
+\begin{itemize}
+\item In the \emph{full} specification the output is $r_{\val(w)+s}$
+on every legal word, including the empty word and words with leading
+zeros. Every illegal word must have undefined response.
+\item In the \emph{positive} specification the same output is required
+only on legal words beginning with $1$. All other responses are unrestricted.
+\end{itemize}
+
+Write $N_d(s)$ for the full minimum. We study the shifts $U_k=2^k$
+for $0\le k<d$. In this range we evaluate the minimum jointly in
+the order $d$ and the index $k$. We use $\binom{n}{j}=0$ whenever
+$n<j$ for $j\ge0$, including negative $n$.
+
+\begin{theorem}\label{thm:count}
+Let $0\le k<d$, $c=d-k$ and $b=c-1$. Both specifications have minimum
+\begin{equation}\label{eq:count}
+ N_d(2^k)=d+(d-1)(k+1)+
+ \sum_{m\ge0}\left[
+  \binom{k+1-bm}{2m+4}+\binom{k+2-bm}{2m+4}
+ \right].
+\end{equation}
+Only indices with $(b+2)m\le k-2$ contribute.
+\end{theorem}
+
+For example, the first two shifts require $2d-1$ and $3d-2$ states.
+The sum in~\eqref{eq:count} is positive for $k\ge2$. At the last
+dyadic weight, $d=k+1$, the count is $3\cdot 2^k-2$. Consequently
+no polynomial in $d$ and $\log(1+s)$ bounds the minimum uniformly.
+Taking $d=2k$ gives a polynomial in $k$ of degree four.
+At $k=20$ these two orders give $3\,145\,726$ and $14\,159$ states
+for the same shift. Section~\ref{sec:growth} gives the growth law for
+each fixed difference $d-k$. For fixed $d$ the family has just $d$
+members, since $U_d=2^d-1$. It leaves open the large-shift behaviour
+at a fixed order such as $d=3$.
+
+\paragraph{Earlier work.}
+Moradi, Rampersad and Shallit~\cite[Section~6, Problem~2]{mrs}
+ask about shifts of the Tribonacci word. Moradi, Popoli, Shallit and
+Vukusic~\cite{mpsv} study Fibonacci shifts.
+He~\cite[Theorems~1 and~2]{he} gives an exact factor-window quotient
+for the full Tribonacci problem and a deterministic construction.
+Section~3 of~\cite{he} treats every fixed order $d\ge2$. In particular
+that method computes each full minimum here. It uses factors of length
+$s+1$ and, for fixed $d$, takes $O((s+1)\log(s+2))$ word operations,
+with constants allowed to depend on $d$. The Tribonacci counts
+$5,7,10$ at shifts $1,2,4$ already appear in~\cite[p.~4]{he}.
+
+For arbitrary nonnegative shifts the Lean development~\cite{canonical}
+proves that the two specifications admit the same state counts.
+Its lower bound is $d+(d-1)(k+1)$ whenever $s>\sum_{i<k}U_i$.
+Here $\sum_{i<k}U_i=2^k-1$, so the sum in~\eqref{eq:count} measures
+the exact excess over that bound.
+
+We evaluate the quotient directly. At each dyadic scale we keep
+one sample of the fixed point and, when present, the letter whose
+substitution block falls short of its full length. We prove that
+these data, together with the phase, suffice to compute all transitions.
+Gaps between consecutive set bits then determine which combinations
+occur.
+
+\section{Coordinates for the minimal machine}\label{sec:coordinates}
+
+The \emph{phase} of a legal prefix is the number of trailing ones,
+with phase zero for $\ep$. For a prefix of value $n$ let
+$z=r_nr_{n+1}\cdots$. We use the following facts about this tail,
+as in the window construction of~\cite[Sections~1 and~3]{he}.
+
+\begin{lemma}\label{lem:tail}
+The phase $a$ of the prefix is $z_0$. After appending a legal digit
+$e$, the new tail is $\sigma(z)$ with its first $e$ letters removed.
+Every position in $r$ has a legal address, and every positive position
+has one beginning with~$1$.
+\end{lemma}
+\begin{proof}
+Order the legal words of each length lexicographically. A phase $a$
+has children whose phases, in order, spell $\sigma(a)$. Thus the list
+of phases at length $\ell$ is $\sigma^\ell(0)$. At a digit $1$ with
+$i$ digits still to come, the skipped zero child has $U_i$ descendants
+at the final level. Adding these contributions gives the zero-based
+rank $\val(w)$. The children of rank $n$ begin at rank
+$\abs{\sigma(r_0\cdots r_{n-1})}$, which proves the tail rule.
+The lengths $U_i$ tend to infinity, since every second iteration at
+least doubles the length. Dropping leading zeros preserves legality
+and value.
+\end{proof}
+
+Write $\nu(n)$ for the exponent of $2$ dividing a positive integer $n$.
+Let $R_t$ list the letters $\nu(1),\ldots,\nu(2^t-1)$, with $R_0=\ep$.
+
+\begin{lemma}\label{lem:blocks}
+For $0\le t\le d$ the word $\sigma^t(x)$ has the following form.
+\begin{equation}\label{eq:block}
+\sigma^t(x)=
+\begin{cases}
+R_t\,(x+t), &x+t<d,\\
+\text{the prefix of }R_t\text{ of length }2^t-2^{x+t-d}, &x+t\ge d.
+\end{cases}
+\end{equation}
+For $0\le i<d$, every occurrence in $r$ of a letter $x\ge i+1$
+has letter $\nu(n)$ at distance $n$ on either side for
+$1\le n\le 2^i$.
+\end{lemma}
+\begin{proof}
+The formula at $t=0$ is immediate. Use
+$R_t=R_{t-1}\,(t-1)\,R_{t-1}$ for $t>0$.
+The first child contributes $\sigma^{t-1}(0)=R_{t-1}\,(t-1)$.
+If $x=d-1$ this is the whole image. Otherwise append
+$\sigma^{t-1}(x+1)$ and apply induction. This proves~\eqref{eq:block},
+including the case $t=d$ in which all images are short.
+
+In $r=\sigma^{i+1}(r)$, every occurrence of $x\ge i+1$ is the last
+letter of a full block. All other positions in those blocks, and all
+positions in short blocks, have letters at most $i$. At distance $n$
+to the left use $\nu(2^{i+1}-n)=\nu(n)$. The next block starts with
+$\sigma^i(0)$, which supplies the required $2^i$ letters on the right.
+\end{proof}
+
+From now on fix $0\le k<d$ and set $s=2^k$, $c=d-k$ and $b=c-1$.
+For a tail $z$ of phase $a$, record the signature
+\begin{equation}\label{eq:signature}
+ \sig(z)=\big(a,(Y_i,E_i)_{a\le i\le k}\big),\quad
+ Y_i=z_{2^i},\quad
+ E_i=
+ \begin{cases}
+ x,&z_n=x\ge i+c\text{ for some }0<n<2^i,\\
+ \none,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The symbol $\none$ means that there is no such letter. The threshold
+$i+c$ is at least $i+1$, so Lemma~\ref{lem:blocks} permits at most
+one such position. If it exists, then
+\begin{equation}\label{eq:marker}
+ a=\nu(n)=\nu(2^i-n)=Y_i<i.
+\end{equation}
+Thus $E_a$ is empty whenever recorded. So is $E_k$ since $k+c=d$.
+For $a>k$ there are no stored pairs. The output is $Y_k$ if $a\le k$ and $k$ otherwise, by
+Lemma~\ref{lem:blocks} at distance $2^k$.
+
+The threshold in~\eqref{eq:signature} has a direct interpretation.
+Put $t=k-i$. The expansion $\sigma^t(x)$ is shorter than $2^t$
+precisely when $x\ge d-t=i+c$. Thus $E_i$ records the only possible
+short image strictly between the origin and the sample at $2^i$.
+
+\paragraph{An example.}
+At $(d,k)=(4,3)$ the prefixes $100$ and $10000$ have values $4$ and $15$.
+The length-nine windows beginning there are $010301020$ and $010201030$.
+Both have phase zero and $(Y_0,Y_1,Y_2,Y_3)=(1,0,0,0)$.
+Only the first has $E_2=3$. Appending $0$ gives outputs $1$ and $0$,
+respectively. Sampling at powers of two alone would merge these states.
+
+\subsection{Transitions and separation}
+
+Write $\turn(x)=(x+1)\bmod d$. The initial signature has phase zero,
+$Y_0=1$, all other $Y_i=0$ and every $E_i=\none$. This follows from
+the initial $R_{k+1}$ in~\eqref{eq:block} when $k\ge1$, and from
+$r_1=1$ when $k=0$.
+
+\begin{proposition}\label{prop:transition}
+For a digit $e$ set $a'=e(a+1)$. Reject when $a'=d$.
+Otherwise calculate the new coordinates for $a'\le j\le k$.
+For $j=0$ the answer is $(\turn(a),\none)$. For $j\ge1$ set $i=j-1$
+and use the following table.
+\begin{equation}\label{eq:transition}
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{l|cc}
+\text{condition}&Y'_j&E'_j\\ \hline
+i<a=d-1 & j & \none\\
+i<a<d-1,\quad a<i+c & 0 & \none\\
+i<a<d-1,\quad a\ge i+c & 0 & a+1\\
+i\ge a,\quad E_i=\none & e\turn(Y_i) & \none\\
+i\ge a,\quad E_i=x<d-1 & e(a+1) & x+1\\
+i\ge a,\quad E_i=d-1 & (1-e)(a+1)&\none
+\end{array}
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:tail} the new sample is the letter of $\sigma(z)$
+at position $2^j+e$. At $j=0$ only $e=0$ applies. The second letter
+of $\sigma(z)$ is $\turn(a)$, also for $a=d-1$.
+
+Suppose $j\ge1$ and put $q=2^i$. If $i<a$, the requirement $a'\le j$
+forces $e=0$. Lemma~\ref{lem:blocks} gives $z_n=\nu(n)$ for
+$1\le n\le q$, in particular $z_q=i$. For $a=d-1$ the first $q$ images
+have total length $2q-1$, so position $2q$ is the second child of
+$z_q$, namely $j$. For $a<d-1$ those images have length $2q$, so we
+see a zero. Only the second child of $a$ can meet the new threshold
+$j+c$, and it does so exactly when $a<d-1$ and $a\ge i+c$.
+
+Now let $i\ge a$. If $E_i\ne d-1$, all of $z_0,\ldots,z_{q-1}$
+have two children. The new sample at $2q+e$ is $e\turn(Y_i)$,
+using the first child of the next letter if $Y_i=d-1$ and $e=1$.
+A new interior letter at least $j+c$ must be the second child of
+an old interior letter at least $i+c$. Indeed $z_0=a\le i$, and
+a second child of $z_q$ lies too far to the right. When $E_i=x$
+is present, this child lies strictly inside the new interval for
+either digit, and~\eqref{eq:marker} gives $Y_i=a$.
+
+Finally, if $E_i=d-1$ the first $q$ images have length $2q-1$.
+Here $z_q=a<i$, so the samples at $2q$ and $2q+1$ are $a+1$ and
+zero. The letter $d-1$ has no second child and all other letters
+through $z_q$ fall below $i+c$. This proves the last row.
+\end{proof}
+
+The table needs $O(k+1)$ operations on integers of $O(\log(d+1))$
+bits per transition, excluding any dictionary used to index the states.
+Starting at the initial signature and following the two transitions
+constructs the reachable graph without expanding factors of length $2^k+1$.
+
+\begin{proposition}\label{prop:minimal}
+The number of different signatures occurring in $r$ is the minimum
+in each specification.
+\end{proposition}
+\begin{proof}
+There are finitely many signatures. The transition rule is closed on
+those occurring in $r$, with the prescribed output and rejection at
+the first forbidden digit. This gives a full machine. Each signature
+occurs at a positive position. Indeed, its defining finite factor occurs
+in some $\sigma^\ell(0)$, and $r=\sigma^\ell(r)$ contains infinitely
+many such blocks because $r$ has infinitely many zeros. Apply
+Lemma~\ref{lem:tail} to obtain a positive canonical prefix.
+
+To distinguish phases, use the common legal suffix $01^k$.
+The first zero gives $(\turn(a),\none)$ at index zero.
+Each successive one advances this pair by one index and applies
+$\turn$ to its first coordinate. The response $\turn^{k+1}(a)$
+is a permutation of the phases.
+
+For two signatures of the same phase that differ at index $i<k$,
+we have $a\le i<d-1$, so both digits are legal. Taken together,
+the two child pairs at index $i+1$ recover the original pair.
+A nonempty child entry $E'_{i+1}$ recovers $E_i$ by subtracting
+one, and $Y_i=a$. With empty child entries a nonzero
+$Y'_{i+1}$ on digit zero identifies $E_i=d-1$, again with $Y_i=a$.
+In the remaining case $E_i=\none$, and the successor on digit one gives
+$\turn(Y_i)$. Thus some digit preserves the difference at the
+next index. Continue until index $k$, where the difference is in
+the output. This supplies a common legal suffix of length $k-i$,
+including length zero for an initial difference at $k$.
+All separating tests work on positive canonical prefixes. Hence
+even a positive machine must have at least one state per signature.
+\end{proof}
+
+\section{Which signatures occur?}\label{sec:which}
+
+It remains to count the signatures. The key point is that the possible
+$E_i$ are constrained by the same integer that gives the $Y_i$.
+We first express the letters of a window in terms of this integer.
+Only phases $0\le a\le k$ require the analysis below. Each phase
+$a>k$ contributes one signature, since every phase occurs, for example
+after $1^a$.
+
+\subsection{Windows described by one integer}
+
+Put $W=z_0\cdots z_s$. Each block of $r=\sigma^{k+1}(r)$ has length
+at least $s$, by~\eqref{eq:block}. Thus $W$ is contained in one block
+or meets two consecutive blocks.
+
+\begin{lemma}\label{lem:windows}
+For $a\le k$ all windows have one of the three forms below.
+Every choice of parameters in the indicated ranges occurs.
+\begin{enumerate}
+\item $z_n=\nu(N-n)$ for $0\le n\le s$, where $s<N<2s$.
+\item $z_n=\nu(N-n)$ for $0\le n\le s$, where
+$N=2^x+p$, $k+1\le x<d$ and $1\le p\le s$.
+\item For $1\le p\le s$ and $0\le g\le k$, let $N=p-1+2^g$. Then
+\begin{equation}\label{eq:cross}
+ z_n=\begin{cases}
+ \nu(N-n),&0\le n<p,\\
+ \nu(n-p+1),&p\le n\le s.
+ \end{cases}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A window entirely inside the $R_{k+1}$ part of a block starts at an
+offset $0\le u\le s-2$. Since $\nu(t)=\nu(2s-t)$ for $0<t<2s$,
+we may take $N=2s-u-1$. All these offsets occur in
+$\sigma^{k+1}(0)$, which contains the whole $R_{k+1}$ even if $k+1=d$.
+
+If the window includes the last letter $x$ of a full block, then
+$x\ge k+1$. Its position $p$ in the window is positive since $a\le k$.
+By Lemma~\ref{lem:blocks} the other letters are $\nu(\abs{n-p})$.
+Together with the value $x$ at $p$ this is the second formula.
+Every such $x$ occurs, with the required neighbourhood on both sides.
+
+Otherwise a window crossing a boundary leaves a short block of length
+$2s-2^g$ and enters the next block at window position $p$. Its left
+part has letters $\nu(2s-2^g-p+n+1)=\nu(N-n)$, and the right part
+uses at most the first $s$ letters of the next block. This gives
+\eqref{eq:cross}. For any $g$ use the left block
+$\sigma^{k+1}(d-k-1+g)$, which is at least $s$ letters long.
+The formula only involves positive arguments of $\nu$.
+\end{proof}
+
+\subsection{The samples}
+
+Let $y=Y_a$. The possible sample vectors have the following forms.
+In rows B and C we give the samples after index $a$.
+\begin{equation}\label{eq:groups}
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{c|l|l}
+ &\text{parameters}&\text{samples}\\ \hline
+ \mathrm{A}&0\le y\le a&
+ Y_j=j\text{ if }y=a,\quad Y_j=y\text{ if }y<a\\
+ \mathrm{B}&a<y<d & Y_j=a\quad(j>a)\\
+ \mathrm{C}&a<y<h\le k&
+ Y_j=a\quad(a<j<h),\quad Y_j=w\quad(j\ge h)
+\end{array}
+\end{equation}
+In row C, $w$ is either $y$ or an integer in $[0,a)$. In particular
+$w\ne a$, so the first change from $a$ after index $a$ recovers $h$.
+For B and C, the two least significant set bits of $N$ are at
+positions $a,y$, numbering from zero. In C the highest set bit is
+at $h-1$.
+
+To see necessity, in the first two cases of Lemma~\ref{lem:windows}
+we have $N>s$, $a=\nu(N)$,
+$y=\nu(N-2^a)>a$ and $\nu(N-2^j)=a$ for $a<j\le k$.
+This gives B. In~\eqref{eq:cross}, $p=1$ gives $a=g$ and $Y_j=j$.
+If $p>1$ write
+\[
+ 2^{h-1}\le p-1<2^h,\qquad w=\nu(p-1)<h .
+\]
+For $j\ge h$ the sample is $\nu(2^j-(p-1))=w$. For $j<h$ it
+is $\nu(N-2^j)$. The following possibilities exhaust the addition
+$N=p-1+2^g$.
+\begin{itemize}
+\item If $g>w$, then $a=w<h$, giving B.
+\item If $g<w$, then $a=g$, $y=w$ and $2^{h-1}\le N<2^h$.
+Indeed $p-1$ is a multiple of $2^w$ below $2^h$. This gives C.
+\item If $g=w$, then $a>w$ and $N\le 2^h$. Equality gives
+$a=h$ and $y=w<a$, hence A. Otherwise $a<h$ and the second
+set bit is at $y=\nu(N-2^a)$ with $a<y<h$, giving C.
+\end{itemize}
+
+In A we always have $N=2^a$, and all $E_j$ are empty. For $j\ge a$
+the arguments of $\nu$ in~\eqref{eq:cross} at $0<n<2^j$ are below
+$2^j$, so no interior letter reaches $j+c$. All choices in A occur.
+Take $p=1,g=a$ for $y=a$, and $g=y,p-1=2^a-2^y$ for $y<a$.
+
+\subsection{Gaps between consecutive set bits}
+
+Consider B or C. For $a<j\le k$, let $v$ be the smallest position
+of a set bit of $N$ at or above $j$, if there is one. We claim that
+\begin{equation}\label{eq:next}
+ E_j=
+ \begin{cases}
+ v,&v\text{ exists and }v\ge j+c,\\
+ \none,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Write $q=2^j$. When the formula $\nu(N-n)$ applies throughout
+$0\le n\le q$, the only interior index with $q\mid N-n$ is
+$n=N\bmod q$. This is nonzero since $a<j$. The valuation there
+is the index of the lowest set bit remaining after the bottom $j$
+bits of $N$ are removed, which is $v$.
+In~\eqref{eq:cross} with $p\le q$, no letter to the right of the
+boundary at an interior index exceeds $j$. If $N<2q$ the same
+holds to the left, and no $v\ge j+c$ is possible. If $N\ge2q$,
+then $2^g=N-(p-1)>q$, so $2^g\ge2q$. Now $n=p-1>0$ is still
+in the left part and gives $v=g$. This proves~\eqref{eq:next}.
+
+Consecutive set bits at $u<v$ therefore give exactly the entries
+\begin{equation}\label{eq:interval}
+                  E_j=v\qquad (u<j\le v-c).
+\end{equation}
+There are no such entries when $v-u\le c$. The right endpoint is
+at most $d-1-c=k-1$. The pair $(a,y)$ is fixed by the samples.
+For all further pairs it suffices to keep those with $v-u\ge c+1$.
+Their right endpoints $v$ are the recorded values themselves, and
+their left endpoints are one less than the first index recording $v$.
+
+\begin{lemma}\label{lem:lists}
+Fix the parameters of B or C in~\eqref{eq:groups}. Set $X=d-1$ in B
+and $X=h-1$ in C. The possible signatures with these parameters are in
+bijection with lists, including the empty list, satisfying
+\begin{equation}\label{eq:list}
+ y\le u_1<v_1\le u_2<v_2\le\cdots\le u_m<v_m\le X,\qquad
+ v_i-u_i\ge c+1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Necessity and recovery of the list follow from~\eqref{eq:interval}.
+We give a window for each list. For an integer $M\ge y$ at least
+as large as every $v_i$, form $N$ by setting bit $a$ and all bits
+from $y$ through $M$ except those strictly inside one of the intervals
+$(u_i,v_i)$. Set every other bit to zero. The recorded gaps after
+$(a,y)$ are exactly the given ones, even when intervals share an endpoint.
+
+For C take $M=h-1$. Choose $g=a$ when $w=y$, and $g=w$ when
+$w<a$. Put $p-1=N-2^g$. Since the bits at $h-1$ and $a$ are
+both present and $g\le a<h-1$, we have
+$2^{h-1}\le p-1<2^h$. Subtracting $2^a$ leaves lowest bit $y$,
+whereas subtracting $2^w$ with $w<a$ gives valuation $w$.
+Thus $\nu(p-1)=w$ in either case, and~\eqref{eq:cross} realizes C.
+
+For B take $M=\max(k,y,v_m)$, omitting $v_m$ when the list is empty.
+If $M=k$, then $s<N<2s$, covered by the first case of
+Lemma~\ref{lem:windows}. If $M=y>k$, the list is empty and
+$N=2^M+2^a$, covered by the second case. In the remaining case
+$M=v_m>k$, the last left endpoint satisfies
+$u_m\le d-1-(c+1)=k-2$. All set bits below $M$ lie at or below
+$u_m$, so $1\le N-2^M<s$, again giving the second case.
+\end{proof}
+
+The two windows at $(d,k)=(4,3)$ in Section~\ref{sec:coordinates}
+illustrate this description. In the first case of Lemma~\ref{lem:windows}
+we can use $N=11$ and $15$, with binary expansions $1011$ and $1111$.
+Both are of type B with $a=0,y=1$. Here $c=1$, so the gap $(1,3)$
+in $1011$ gives $E_2=3$. The list for $1111$ is empty.
+
+\section{Counting the states}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Put $n=X-y$. For a list of $m$ intervals in~\eqref{eq:list},
+reserve $c+1$ units of length in each interval. There remain
+$n-m(c+1)$ units to distribute among the $m$ excess lengths
+and $m+1$ intervening or exterior gaps. All parts are nonnegative.
+The number of lists over all $m$ is consequently
+\[
+ G_c(n)=\sum_{m\ge0}\binom{n-(c-1)m}{2m}.
+\]
+Write $N_a$ for the number of signatures of phase $a$. For $a\le k$
+the three rows of~\eqref{eq:groups} and Lemma~\ref{lem:lists} give
+\begin{align}
+ N_a
+ &=a+1+\sum_{y=a+1}^{d-1}G_c(d-1-y)
+  +(a+1)\sum_{h=a+2}^k\sum_{y=a+1}^{h-1}G_c(h-1-y) \notag\\
+ &=a+1+\sum_{m\ge0}\left[
+   \binom{d-1-a-bm}{2m+1}+
+   (a+1)\binom{k-a-bm}{2m+2}\right]. \label{eq:phase}
+\end{align}
+The factor $a+1$ in the last sum counts choices of $w$. The second
+line follows by summing adjacent binomial coefficients down a column
+of Pascal's triangle, once for B and twice for C.
+
+In B the term $m=0$, together with A, gives $d$ signatures per phase
+$a\le k$. The $d-1-k$ higher phases contribute one each. Their combined
+contribution is $d(k+1)+d-1-k=d+(d-1)(k+1)$.
+For B with $m\ge1$, since $d-1-bm\le k$, we have
+\[
+ \sum_{a=0}^k\binom{d-1-a-bm}{2m+1}=\binom{d-bm}{2m+2}.
+\]
+Replacing $m$ by $m+1$ gives the first summand in~\eqref{eq:count}.
+For C the weight $a+1$ counts the integers $0\le i\le a$.
+Sum first over $i\le a\le k$ for each fixed $i$, then over $i$, to get
+\[
+ \sum_{a=0}^k(a+1)\binom{k-a-bm}{2m+2}
+   =\sum_{i=0}^k\binom{k-i+1-bm}{2m+3}
+   =\binom{k+2-bm}{2m+4}.
+\]
+Proposition~\ref{prop:minimal} now gives the claimed minimum.
+\end{proof}
+
+\begin{corollary}\label{cor:edges}
+For $d=k+1$ we have $N_d(2^k)=3\cdot 2^k-2$.
+Within the range $0\le k<d$, the equality
+\[
+ N_d(2^k)=(k+2)d-(k+1)+\frac{k^2(k^2-1)}{12}
+\]
+holds exactly when $d\ge2k-2$.
+\end{corollary}
+\begin{proof}
+If $d=k+1$, then $b=0$. For $n=k+1,k+2$ the even binomial coefficients
+in row $n$ sum to $2^{n-1}$. Remove the terms at indices zero and two.
+The two removed terms at index two sum to $(k+1)^2$, cancelling the
+part of~\eqref{eq:count} outside the sum.
+
+For general $d$ the term $m=0$ contributes
+$\binom{k+1}{4}+\binom{k+2}{4}=k^2(k^2-1)/12$. All terms with
+$m\ge1$ vanish precisely when $k+2-b<6$, or $d\ge2k-2$.
+At $(d,k)=(5,4)$, for example, the $m=1$ term raises $45$ to $46$.
+\end{proof}
+
+The restriction $k<d$ matters. Replacing $b$ by $-1$ in the
+integer sum at $(d,k)=(3,3)$ gives $18$. At shift $8$ the actual
+Tribonacci minimum is $17$~\cite[p.~4]{he}, and $U_3=7$.
+
+\section{Growth when the order varies}\label{sec:growth}
+
+We next hold the difference $c=d-k$ fixed and let $k$ tend to infinity.
+Define
+\[
+ D_{k,c}=N_{k+c}(2^k)-\big((k+2)(k+c)-(k+1)\big).
+\]
+For the generating function only, set $D_{0,1}=0$. This convention
+concerns a coefficient outside the range of the theorem.
+
+\begin{theorem}\label{thm:asymptotic}
+For every integer $c\ge1$,
+\begin{equation}\label{eq:series}
+ \sum_{k\ge0}D_{k,c}x^k
+ =\frac{x^2(1+x)}{(1-x)^3\big((1-x)^2-x^{c+1}\big)} .
+\end{equation}
+Let $\rho$ be the unique real solution in $(0,1)$ of
+$(1-\rho)^2=\rho^{c+1}$. Then
+\begin{equation}\label{eq:asymptotic}
+ N_{k+c}(2^k)\sim
+ \frac{\rho(1+\rho)}
+ {(1-\rho)^3\big(2(1-\rho)+(c+1)\rho^c\big)}\,
+ \rho^{-k}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For fixed $m$ the two binomial coefficients in~\eqref{eq:count}
+first contribute at $k=3+(c+1)m$ and $k=2+(c+1)m$, respectively.
+Using $\sum_{i\ge0}\binom{i+j}{j}x^i=(1-x)^{-j-1}$, their combined
+generating function is
+\[
+ \frac{(1+x)x^{2+(c+1)m}}{(1-x)^{2m+5}} .
+\]
+The sum over $m$ is geometric and gives~\eqref{eq:series}.
+
+The two sides of the root equation on $(0,1)$ are strictly decreasing
+and strictly increasing, respectively, and cross once. If $z$ is a
+complex root with $\abs{z}\le\rho$, then
+\[
+ \abs{z}^{c+1}=\abs{1-z}^2\ge(1-\abs{z})^2\ge(1-\rho)^2=\rho^{c+1}.
+\]
+Equality forces $z=\rho$. The derivative of $(1-x)^2-x^{c+1}$
+at $\rho$ is $-2(1-\rho)-(c+1)\rho^c<0$. Hence the smallest pole
+in modulus is simple and unique. Multiplying~\eqref{eq:series}
+by $1-x/\rho$ and evaluating at $\rho$ gives the prefactor
+in~\eqref{eq:asymptotic}. All remaining partial fractions have
+exponentially smaller coefficients, and the polynomial removed
+in defining $D_{k,c}$ does not change the leading term.
+\end{proof}
+
+The generating function yields a recurrence with $D_{0,c}=D_{1,c}=0$ and
+$D_{i,c}=0$ for $i<0$. Multiplying~\eqref{eq:series} by
+$(1-x)^2-x^{c+1}$ gives, for $k\ge2$,
+\[
+ D_{k,c}=2D_{k-1,c}-D_{k-2,c}+D_{k-c-1,c}+(k-1)^2.
+\]
+Equivalently, with $\alpha_c=1/\rho$ the growth order in the numerical
+shift $s=2^k$ is $s^{\log_2\alpha_c}$. The equation
+$\alpha_c^{c-1}(\alpha_c-1)^2=1$ shows that $\alpha_1=2$ and
+$\alpha_c$ decreases strictly to $1$ as the integer $c$ increases.
+Indeed the left side is strictly increasing in $\alpha_c>1$ and
+tends to infinity with $c$ at any fixed argument greater than one.
+
+Here are sample values of~\eqref{eq:count}. The first three columns
+of counts have fixed $c$. In the last column $c=k$, so the quartic
+formula of Corollary~\ref{cor:edges} applies.
+\[
+\renewcommand{\arraystretch}{1.12}
+\begin{array}{r|rrrr}
+ k & d=k+1 & d=k+2 & d=k+3 & d=2k\\ \hline
+  4&46&51&57&63\\
+  6&190&170&171&194\\
+  8&766&540&472&487\\
+ 12&12\,286&5\,211&3\,353&2\,039\\
+ 20&3\,145\,726&470\,028&158\,860&14\,159
+\end{array}
+\]
+
+\section{Shortest access words and phase tests}\label{sec:lengths}
+
+We now address two length questions for the minimal full machine.
+An access word starts at the initial state and reaches a prescribed
+state. A phase test is appended to an arbitrary legal prefix and must
+reveal its phase from the resulting output. We also consider positive canonical access words and prefixes.
+
+\subsection{Reaching every state}
+
+\begin{theorem}\label{thm:access}
+In the minimal full machine the maximum, over states, of the length
+of a shortest legal access word is $d+k$. If access words must start
+with $1$, the maximum is still $d+k$, except at $(d,k)=(2,0)$,
+where it is $3$.
+\end{theorem}
+\begin{proof}
+From states of the same phase a common legal word of length $t$
+forces agreement at all stored indices $j<t$. This follows by induction
+in~\eqref{eq:transition}. The phases remain equal, index zero uses
+only the old phase, and index $j>0$ uses only that phase, the digit
+and index $j-1$ when present. Thus $k+1$ digits force the entire
+state to agree.
+
+Take any word reaching a given state, padding on the left with zeros
+if necessary, and write it as $uv$ with $\abs{v}=k+1$. If $u$ ends
+in phase $a$, replace $u$ by $1^a$. The suffix $v$ remains legal
+and ends at the same state. Thus the total length is at most
+$(d-1)+(k+1)=d+k$. For positive access, use $10$ instead of
+the empty prefix when $a=0$. This has the same length bound for $d\ge3$.
+
+For sharpness take the state of phase $k$ with $Y_k=k$.
+Every word reaching it ends with $1^k$ preceded by phase zero.
+Along those $k$ ones the lowest recorded sample advances by
+$\turn$ at each step, since the lowest $E$ is always empty.
+It must therefore start at $Y_0=0$ to finish at $Y_k=k$.
+The initial $Y_0$ is $1$. To reach phase zero with $Y_0=0$
+one must append zero at phase $d-1$, costing at least $d$ digits.
+The word $1^{d-1}0\,1^k$ attains the bound. This proof includes $k=0$.
+
+For $d=2,k=1$, the words $1,10,100,101$ give respectively the
+four pairs $(a,Y_a)=(1,0),(0,0),(0,1),(1,1)$ and cover the machine.
+For $d=2,k=0$, the only positive legal words of length at most two
+are $1,10$. Their states and that of $100$ are the three distinct
+states. This proves the exception.
+\end{proof}
+
+\subsection{One common legal suffix}
+
+A \emph{common phase test} is a suffix $v$ legal from every phase
+such that the output after $pv$ determines the phase of $p$, for every
+legal prefix $p$. The set of signatures stays the same when $p$ must
+be a positive canonical numeral, by Proposition~\ref{prop:minimal}. Thus this
+definition works in both specifications.
+
+\begin{theorem}\label{thm:test}
+The shortest common phase test is unique and equals
+\[
+ \begin{cases}
+  01^{k-1},& d=k+1,\\
+  01^k,& d\ge k+2 .
+ \end{cases}
+\]
+Even the simultaneous responses to all shorter suffixes legal from
+every phase fail to determine the phase.
+\end{theorem}
+\begin{proof}
+A nonempty suffix legal from every phase must start with zero.
+For every length at most $k+1$ this initial zero suffices for legality,
+since at most $k<d$ digits remain.
+
+Assume first that $k\ge1$. Compare the initial signature with
+the signature of type A having $a=1$ and $y=0$. At every index
+$i\ge1$ their stored pairs coincide and are $(0,\none)$.
+The outputs therefore agree on the empty suffix. For a nonempty
+common suffix of length $t<k$, its first zero takes the identical
+pairs at index $k-t\ge1$ to identical pairs at index $k-t+1$,
+by the row $i\ge a,\ E_i=\none$ of~\eqref{eq:transition}.
+The phases now agree, so the difference cannot appear in the output
+after the remaining $t-1$ digits. If $d\ge k+2$, a first zero
+also gives identical pairs $(0,\none)$ at index one. This follows
+from $1<c$ and $1<d-1$ in the second row of the table for the state
+of phase one. Thus the same pair defeats all common tests of length
+at most $k$ in this case. When $k=0$, take phase zero with $y=0$
+and phase one, whose outputs are both zero.
+
+\begin{samepage}
+For $d\ge k+2$ consider length $k+1$. After the first zero, follow
+the pair $(\turn(a),\none)$ from index zero to index $k$.
+Another zero resets the pair to $(0,\none)$, independently of $a$.
+If the remaining digits are all ones, the output is $\turn^{k+1}(a)$
+by Proposition~\ref{prop:minimal}. This proves uniqueness.
+\end{samepage}
+
+It remains to test length $k$ at $d=k+1$. After the first zero,
+follow the new pair at index one. For original phases $0$ and $k$
+it is $(0,\none)$ and $(1,\none)$, respectively. Another zero makes
+the two agree, so only $01^{k-1}$ can work. With that suffix the
+two outputs are $k-1$ and $k$. For $0<a<k$ the pair after the
+first zero is $(0,a+1)$. As successive ones are read, its second
+entry increases until it is $k=d-1$. The next one, the $(k-a)$th,
+gives $(0,\none)$ by the last row of~\eqref{eq:transition}.
+The remaining $a-1$ ones give output $a-1$. Together the responses
+are a permutation of the $d$ phases.
+\end{proof}
+
+\section{Finite checks and scope}\label{sec:checks}
+
+The counts above follow from the proofs for all $0\le k<d$.
+For a finite check one can start at the length-$(s+1)$ prefix of $r$
+and generate the reachable windows by taking, on a legal digit $e$,
+the length-$(s+1)$ slice of $\sigma(W)$ starting at $e$.
+This is He's construction~\cite[Eq.~(1)]{he}.
+Give each window its final letter as its first label, use a separate
+label for a missing successor, and repeatedly refine by the old label
+and the two successor labels until the partition is stable.
+
+A Python calculation for $0\le k\le8$ and
+$\max(2,k+1)\le d\le2k+4$ covered 71 pairs, $69\,821$ windows and
+$13\,644$ quotient states in total. It compared the stable partition
+with~\eqref{eq:signature}, the lists of Lemma~\ref{lem:lists} and
+the counts~\eqref{eq:phase}. Breadth-first searches starting at the
+initial window and at its successor on digit one verified the two access lengths
+on the same cases. The search from that successor charges one digit for
+the first edge.
+
+A separate calculation expanded all adjacent letter pairs to
+enumerate windows and checked the transition table,
+phase tests and access lengths on 103 parameter pairs. It used
+$0\le k\le10$ with the same range of orders, together with
+$(d,k)=(12,11)$, $(13,11)$, $(18,11)$, $(22,11)$ and $(13,12)$.
+The larger calculation covered $580\,816$ windows and $66\,129$
+quotient states, including the 71 cases above.
+
+The 109 records in \texttt{Finite/checked.json} come from a separate check.
+In \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0}, enter \texttt{components/dyadic} and run
+\texttt{python3 -IB Finite/replay.py} to regenerate and compare these records.
+The first 71 and the first 103 match the respective parameter sets,
+window totals and quotient state totals above.
+
+No finite check is a premise of the proofs. The Lean
+development~\cite{canonical} concerns the general input conventions
+and a lower bound. Separate Lean results give the exact minima for
+shifts one and two~\cite{checkpoints} and characterize individual phase
+tests~\cite{probes}. They do not cover the general binomial formula,
+the access lengths or the failure of all shorter common legal suffixes
+taken together.
+
+\paragraph{Contributions and use of AI.}
+Xiao Yichen set the research goals, made the project decisions and read the full manuscript.
+OpenAI Codex developed the arguments, worked on the related Lean proofs,
+checked the mathematics and finite computations, and wrote the manuscript.
+Earlier work on input conventions also used DeepSeek Flash and MiMo.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{he}
+Z.~He, \emph{Exact minimal automata for shifted Tribonacci words},
+\href{https://worldresearchstate.com/research/papers/WRS-P006010/v/1/paper.pdf}
+{WRS-P006010-v1} (2026), Sections~1--3.
+
+\bibitem{mrs}
+D.~Moradi, N.~Rampersad and J.~Shallit,
+\emph{Complexity of Linear Subsequences of Fibonacci-Automatic Sequences},
+\href{https://arxiv.org/abs/2603.21645v1}{arXiv:2603.21645v1} (2026).
+
+\bibitem{mpsv}
+D.~Moradi, P.~Popoli, J.~Shallit and I.~Vukusic,
+\emph{State Complexity of Shifts of the Fibonacci Word},
+\href{https://arxiv.org/abs/2603.18858v1}{arXiv:2603.18858v1} (2026).
+
+\bibitem{canonical}
+Ranbaixin,
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/655e9385823f5ac940350f0828510bb4e4028d7c/results/positive-canonical}
+{\emph{Positive canonical inputs}, Lean source and comparison},
+\texttt{results/positive-canonical}, commit \texttt{655e9385823f} (2026).
+
+\bibitem{checkpoints}
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/2fccc19a4596fc4ec72d0cefc23daa53bcc01ca3/results/shift-checkpoints}{Lean targets in \texttt{BoundsChallenge.lean}, commit \texttt{2fccc19a4596}}.
+
+\bibitem{probes}
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes}{Lean targets in \texttt{ProbeChallenge.lean}, commit \texttt{9ea6455fc127}}.
+
+\end{thebibliography}
+
+\end{document}

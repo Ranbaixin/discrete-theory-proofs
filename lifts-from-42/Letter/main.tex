@@ -1,0 +1,1096 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,lmodern,amsmath,amssymb,amsthm}
+\usepackage[textwidth=162mm,top=27mm,bottom=28mm,includehead,headheight=15pt,headsep=5mm,includefoot,footskip=8mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{19394A}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Weight 28 in binary codes of length 42 and lifts to length 48},
+  pdfauthor={Xiao Yichen}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Weight 28 in binary codes of length 42}
+\fancyhead[R]{\small\sffamily\color{ink}Coding theory}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\W}{\{20,24,28\}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\GL}{GL}
+\title{Weight 28 in binary codes of length 42 and lifts to length 48}
+\author{Xiao Yichen}
+\date{}
+\DeclareFontFamily{T1}{liftbytes}{}
+\DeclareFontShape{T1}{liftbytes}{m}{n}{<-> ec-lmtt10}{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+\noindent{\sffamily\small\color{sea}\textbf{CODING THEORY}\hfill PREPRINT}\par
+\noindent{\color{sea}\rule{\linewidth}{.65pt}}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink}Weight 28 in binary codes of length 42\\[4pt]
+and lifts to length 48\par}
+\ifx\@author\@empty\else
+\vspace{7pt}\noindent{\large\@author}\par
+\fi
+\vspace{8pt}%
+}
+\makeatother
+% Preserve mathematical symbols when extracting text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+\fi
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent{\small Revision of \href{https://aixiv.online/pdf/2612.10246v4}{aiXiv 2612.10246v4}\hfill 1 January 2027}\par\smallskip
+\begin{abstract}
+For binary linear codes of length 42 and minimum distance at least 20,
+we determine how often weight 28 can occur in the presence of a word
+of weight at least 32. If weight 28 occurs, there is at most one such heavy word.
+There are exactly 30 triples of heavy weight, positive frequency and
+dimension. In dimension six, without the heavy-word hypothesis,
+the attainable frequencies are $0,1,2,3,4,5,7$. For these six-dimensional
+codes a frequency of at least six forces full support and the weight enumerator
+$1+49z^{20}+7z^{24}+7z^{28}$. The exclusions use no classification.
+We also construct a lift to length 48 and dimension eight for
+each of the fifteen classes with nonzero weights in $\W$ at length
+42 and dimension six. The lifts have a unique affine plane containing
+six columns counted with multiplicity. A finite orbit calculation and
+explicit matrices certify at least 3150 inequivalent full-support lifts
+under coordinate permutations.
+\end{abstract}
+
+\section{The two frequency problems}
+
+Let $A_i$ count the words of Hamming weight $i$ in a binary linear
+code. In length 42 and minimum distance at least 20,
+one word of weight 28 can coexist with a word of weight 36.
+Two words of weight 28 force every weight down to at most 32. A different restriction appears in dimension six,
+where the presence of six words of weight 28 forces a seventh.
+
+We allow zero and repeated columns. A $[n,k]$ code is a
+$k$-dimensional subspace of $\F^n$. We refer to codes with no
+zero column as having \emph{full support}. Equivalence always means
+permutation of coordinates. The columns of a generator matrix form
+a multiset of labels in $\F^k$. Equivalence is precisely a linear change
+of labels since two bases of the same code differ by an invertible
+row operation. Write $w(x)$ for the weight of the word encoded by
+message $x$. Write $m(S)$ for the number of columns in a set $S$,
+counted with multiplicity.
+
+\begin{theorem}[Positive frequencies]\label{joint}
+Let $Q$ be a binary $[42,k]$ code of minimum distance at least 20
+and let $t=A_{28}>0$. If $Q$ contains a \emph{heavy} word, meaning
+one of weight at least 32, this word is unique. Let $h$ be its
+weight. The attainable triples $(h,t,k)$ are exactly the following,
+with all ranges inclusive.
+\begin{center}
+\normalfont
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{cccc}
+\toprule
+$h$ & $t$ & $k$ & Triples\\
+\midrule
+32&$1\le t\le4$&$t+1\le k\le6$&14\\
+33, 34&1&$2\le k\le5$&8\\
+35&1&$2\le k\le4$&3\\
+36&1&$2\le k\le6$&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 30 triples. Forgetting $h$ gives precisely the 14 pairs
+$(t,k)$ with $1\le t\le4$ and $t+1\le k\le6$.
+\end{theorem}
+
+\begin{theorem}[Rigidity]\label{distance}
+For binary $[42,6]$ codes of minimum distance at least 20 the attainable values of $A_{28}$ are
+$0,1,2,3,4,5,7$. If $A_{28}\ge6$, the code has full support and
+weight enumerator $1+49z^{20}+7z^{24}+7z^{28}$.
+\end{theorem}
+
+We give a direct proof of the restrictions and exhibit all the
+necessary matrices. In particular $t=4$ in Theorem~\ref{joint} occurs
+precisely in dimensions five and six. The upper dimension drops from
+five to four at $h=35$ and rises to six at $h=36$. The drop comes
+from counting the total weight on a parity kernel. Positivity of
+$t$ matters for uniqueness. Take two words of weight 32 with disjoint
+ten-element zero sets. Their sum has weight 20, so their span has
+distance 20 and two heavy words but no word of weight 28.
+
+\paragraph{Lifting the restricted family.}
+The set $\W$ arises by projecting a $[48,8]$ code with these nonzero
+weights along an affine plane of mass six. Here an affine plane is
+a translate of a two-dimensional subspace. Write it as
+$P=p^{-1}(y)$ for a linear surjection $p:\F^8\to\F^6$.
+Replace each column $v$ by $p(v)+y$, then discard the six zero
+columns. Every nonzero message in the quotient pulls back to a
+nonzero message before translation. Translation preserves the word
+or complements its 48 bits. Thus all nonzero message weights still
+belong to $\W$, proving also that the quotient has dimension six.
+We ask which codes occur as these quotients.
+
+\begin{theorem}[Lifts, computer-assisted]\label{lift}
+All fifteen equivalence classes of binary $[42,6]$ codes with
+nonzero weights in $\W$ occur as such quotients. For each class
+there are at least 210 inequivalent full-support lifts with exactly two
+unordered equal-column pairs, a unique plane of mass six, and
+permutation automorphism group of order four. Together they give
+at least 3150 inequivalent codes with weight enumerator
+$1+83z^{20}+83z^{24}+89z^{28}$.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The length-48 study~\cite{p01} treats the restricted quotient
+and counts three-flats of mass eight through a plane of mass six.
+That count equals the number of double labels in the quotient.
+We use its moment identities and give a cubic proof of the
+restriction needed below. The seven incidence values were established in~\cite{p01}.
+Lifts 14 and 12 here are matrices II and III there, respectively. We retain them to give
+one certificate per quotient class. The census is recoverable
+from older tables, discussed in Section~\ref{dual}. We realize every restricted quotient class by lifts with the stated
+geometry. The count of inequivalent lifts is a lower bound.
+The proof uses only the matrices printed here and finite calculations
+specified in Sections~\ref{witness} and~\ref{mass}.
+The formal multiplicity bound
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000092&version=1}{\texttt{FlatGap.doubles}}
+assumes full support for a binary $[42,6]$ code with nonzero weights
+in $\W$. Proposition~\ref{full} proves full support in this setting.
+
+\section{The joint spectrum with a heavy word}\label{jointsection}
+Throughout this section the length is 42, the minimum distance is
+at least 20 and the dimension is arbitrary.
+
+\begin{lemma}\label{large}
+If $Q$ has a word of weight at least 32, then $A_{28}\le4$.
+Equality is possible in dimension five.
+\end{lemma}
+\begin{proof}
+Fix such a word $u$ of weight $h$. In the $42-h$ positions off its
+support, let $Z_y$ be the zero set of a weight-28 word $y$. Then
+\[
+ 28+\wt(y+u)=84-h-2\card{Z_y},\qquad
+ 2\card{Z_y}\le36-h.
+\]
+For two distinct such words $y,z$, their sum cannot be $u$,
+since their weights would sum to at most $84-h\le52<56$.
+The weight of $y+z$ off the support of $u$ is therefore
+\[
+ \card{Z_y\mathbin{\triangle} Z_z}
+ =\tfrac12\big(\wt(y+z)+\wt(y+z+u)-h\big)\ge(40-h)/2 .
+\]
+It is at most $36-h$. Thus $(40-h)/2\le36-h$, giving $h\le32$.
+For two or more such words we must have $h=32$ and equality
+throughout, so their zero sets are disjoint pairs in ten positions.
+Every pair sum has weight 20 since its restriction has weight four
+and the two weights in its coset modulo $u$ sum to 40.
+
+Suppose five such words exist. Their five missing pairs partition
+the ten positions. The sum of the five words vanishes there, hence
+is zero or $u$. Indeed, if a word $y$ vanishes there and is neither zero nor $u$,
+then $y$ and $y+u$ are nonzero and their weights sum to $32<40$. Every sum of three of the
+five has weight 20 since it is a pair sum or its translate by $u$.
+The first four sum to the fifth word or its translate by $u$,
+of weight 28 or $32+2\cdot8-28=20$, respectively. Now sum the weights
+of all sixteen subset sums of those four words, with multiplicity.
+The total is $4\cdot28+10\cdot20+28$ or $4\cdot28+10\cdot20+20$.
+Both totals are four modulo eight. However, each coordinate is a
+linear functional on four subset bits, so it contributes zero or eight.
+
+For equality take columns $(1,v)$ with multiplicity $\wt(v)$ for
+$v\in\F^4$, and $(0,v)$ twice for $\wt(v)\ge3$. These give 32 and
+10 positions respectively. For messages $(e,x)$ the weights indexed
+by $\wt(x)=0,\ldots,4$ are $0,28,20,20,24$ if $e=0$ and
+$32,20,20,20,24$ if $e=1$. This follows by summing the indicated
+multiplicities on $\{v:x\cdot v=1\}$ and complementing the first
+32 positions when $e=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+\emph{Restriction and uniqueness.}
+Let $u$ have weight $h\ge32$ and let $r(x)$ denote the weight of $x$ on the
+$42-h$ zero positions of $u$. Then
+\[
+ \wt(x)+\wt(x+u)=h+2r(x).
+\]
+For $x=y$ of weight 28 the left side is at least 48, and the
+right side is at most $84-h$. Thus $h\le36$. For every
+$x\notin\langle u\rangle$, both terms on the left are at least 20.
+The restricted code has dimension $k-1$ and minimum distance at
+least $\lceil(40-h)/2\rceil$, since only $0$ and $u$ restrict to zero.
+
+A second heavy word $v$ would satisfy
+\[
+ 20\le\wt(v+u)=h+2r(v)-\wt(v)\le84-h-\wt(v)\le20.
+\]
+Thus $h=\wt(v)=32$
+and $r(v)=10$. Now $r(y)\ge8$ gives $r(y+v)\le2$, yet
+$y+v\notin\langle u\rangle$ since $\wt(v)=32$ and $\wt(v+u)=20$.
+This contradicts the restricted distance of at least four.
+
+\emph{Dimension bounds.}
+For $t\ge2$, Lemma~\ref{large} gives $h=32$, $t\le4$ and $t$
+disjoint missing pairs on ten positions. Since $2t\le8$, choose a
+position $i$ outside all pairs there. For each weight-28 word $y$,
+select a position $j_y$ in its missing pair. The functional
+$x\mapsto x_i+x_{j_y}$ takes value one on $y$ and zero on $u$ and on
+all other weight-28 words. Hence these $t+1$ words are independent,
+so $k\ge t+1$. For $t=1$, independence
+of $u,y$ suffices.
+
+At $h=32,33$ puncture the restricted code once. At $h=34,35$ keep it
+intact. The resulting lengths are $n=9,8,8,7$ respectively, with
+distance at least three and dimension $k-1$. Packing disjoint balls of radius
+one gives
+\[
+ (n+1)2^{k-1}\le2^n,\qquad
+ k\le\begin{cases}6& h=32,\\5&33\le h\le35.\end{cases}
+\]
+At $h=36$ the restriction has length six and distance at least two.
+Puncturing once preserves dimension, giving $k\le6$.
+
+
+\emph{The exceptional case $h=35$.}
+The bound $48\le35+2r(y)$ forces
+$r(y)=7$, so $b=y+u$ has weight 21. On the 21 zero positions
+of $b$, denoted by $D$, both $y$ and $u$ are all ones.
+Indeed, they agree there and the seven zero positions of $u$
+are all in the support of $b$. Put $s(x)=\wt_D(x)$. For
+$x\notin\langle u,y\rangle$ we have
+\[
+ 40\le\wt(x)+\wt(x+b)=21+2s(x).
+\]
+Thus $s(x)\ge10$. Applying the same inequality to $x+u$ gives
+$21-s(x)\ge10$, leaving only 10 and 11.
+
+Let $N=2^k$. The linear functional $s(x)\bmod 2$ takes value one
+on $u$, so its kernel $K$ has size $N/2$. The intersection of $K$
+with $\langle u,y\rangle$ is $\{0,b\}$, and both these words vanish
+on $D$. Every other member of $K$ has weight ten on $D$. Counting
+ones by columns on $K$ gives
+\[
+ \sum_{x\in K}s(x)=10\left(\frac N2-2\right)\equiv0\pmod{N/4},
+\]
+since each coordinate contributes zero or $N/4$. Hence $N/4$ divides
+20, so $k\le4$. This removes exactly the case left open by packing.
+
+\emph{Eight generator matrices.}
+Each entry below gives the rows of a binary matrix in hexadecimal.
+Bit $j$ from the right specifies coordinate $j$, starting at zero.
+For given $h,t$ take the first $k$ rows, starting with $u$ and the
+$t$ words of weight 28. The unused two high bits in each 11-digit
+block are zero.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrl}
+\toprule
+$h$ & $t$ & Generator rows in order\\
+\midrule
+32&1&\texttt{000ffffffff 17f66d9f3b3 027aaca35d4 04bccecc698 08df0f0f8e0 215ffff0000}\\
+32&2&\texttt{000ffffffff 27f7373b3b3 3b7b2ed75cb 027b51595d4 04bc666d998 08df878e1e0}\\
+32&3&\texttt{000ffffffff 17fe3f97693 2bfdd3ab5ab 3e7ecf68e73 04bceccc4d8 08df0f0f8e0}\\
+32&4&\texttt{000ffffffff 27f7b63f393 3b79add75ab 3dbe1be79c7 3fc7c9bec73 08df878e1e0}\\
+33&1&\texttt{001ffffffff 2fe79f987e3 04f9a3998ec 097e3c1e0f0 11bfc01ff00}\\
+34&1&\texttt{003ffffffff 2fdf1f9c3e3 04e3639cc6c 097c7c1f070 11bf801ff80}\\
+35&1&\texttt{007ffffffff 3f87ff1f01f 09f81f1f1e0 12ffe01fe00}\\
+36&1&\texttt{00fffffffff 3ff6cba5c6b 033655aada8 05c766331cc 09f8783c1f0 11ff803fe00}\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify a matrix, start with $L=\{0\}$. For each row $g$ in turn
+check that $L$ and $g+L$ are disjoint, then replace $L$ by their
+union. In each final list every nonzero word has weight at least 20,
+the first row is the only heavy word, and precisely rows $2$ through
+$t+1$ have weight 28. The same properties hold for every prefix of
+length at least $t+1$. Version~3 reports that the unpublished
+\texttt{check.py} transposed each of the 30 prefixes and computed all
+weights by a Walsh transform. The first four matrices alone realize every projected
+pair. This completes the proof.
+\end{proof}
+
+Theorem~\ref{joint} counts parameters. The matrices and their
+subcodes serve as existence witnesses. The five six-dimensional
+examples fall within the earlier classification~\cite{lrc}.
+For these five we use only the formula $n_x=(\wt(x)-20)/4$ for
+$x\ne0$, with $n_0=0$. In table order the resulting length-21
+multisets match records $27,25,11,1,4$ of \texttt{21\_6.rrr}~\cite{data}
+and have maximum multiplicities $3,3,3,3,4$, respectively.
+The bound of two in Section~\ref{dual} applies to the transform of
+a quotient with nonzero weights in $\W$. Transforming these five database
+entries back to length 42 and taking subcodes thus realizes all
+19 triples with $h=32$ or $36$ and all 14 projected pairs.
+Our proof uses only the displayed rows.
+
+
+\section{The unrestricted six-dimensional spectrum}\label{frequencysection}
+
+We first establish the restricted statement needed at the end of
+the argument. The point of the cubic polynomial below is that it
+also handles the four-weight comparison in Section~\ref{dual}.
+
+\subsection{A cubic obstruction}\label{cubicsection}
+\begin{lemma}\label{odd}
+For a binary code of dimension six with all weights divisible by
+four, let $S$ be the messages whose weights are divisible by eight,
+including zero. Then $|S|=8$ or $|S|\ge12$. Every linear hyperplane
+contains at least four points of $S$.
+\end{lemma}
+\begin{proof}
+These small-weight restrictions are consistent with the classical
+Reed--Muller bounds~\cite{kt}. We give a short proof for these
+parameters. Write the message in six binary variables and let $w$
+be the weight. A column with support $I$ contributes
+\[
+        \frac{1-\prod_{i\in I}(1-2x_i)}2
+\]
+to $w$ as an integer multilinear polynomial. Its degree-$j$ coefficients
+are multiples of $2^{j-1}$ for $j>0$. All coefficients of $w$ are
+multiples of four, by inclusion--exclusion from the values on binary
+vectors. Hence $1+w/4$ reduced modulo two is a polynomial of degree
+at most three representing the indicator of $S$.
+
+A nonzero Boolean polynomial of degree at most $d$ in $n\ge d$
+variables has weight at least $2^{n-d}$. Indeed, fix every variable
+outside a chosen monomial of maximum degree. Its coefficient survives
+every such assignment, so at least one completion gives one.
+If $d<n$ the weight is even by summing each monomial. These facts
+apply after affine restriction. Since $0\in S$, they give both the
+bound eight and the hyperplane bound four.
+
+Suppose $|S|=10$ and let $s$ be the dimension of its span.
+Each nonzero linear functional on this span extends to the ambient
+space and splits $S$ into two nonempty parts. Both sizes are even
+and at least four, so they are four and six. Every nontrivial
+character sum on $S$ therefore has magnitude two. Orthogonality
+gives $10\cdot2^s=100+4(2^s-1)$, hence $s=4$.
+Choose coordinates in which the span is $x_5=x_6=0$.
+The unique multilinear indicator is then
+$(1+x_5)(1+x_6)g(x_1,\ldots,x_4)$, so $g$ has degree at most one.
+An affine function on four bits has weight zero, eight or sixteen.
+\end{proof}
+
+
+Now allow any binary $[42,6]$ code $Q$ with nonzero weights in $\W$,
+including $r$ zero columns. Write $m_u$ for the multiplicity of
+the label $u\in V^*$, where $V=\F^6$. Let $\A,\B$ be the sets of
+weight-24 and weight-28 messages, with sizes $a,b$. The character sum
+\[
+  42-2w(x)=\sum_u m_u(-1)^{u(x)}
+           =2+40[x=0]-8[x\in\A]-16[x\in\B]
+\]
+and its square, summed over $V$, give the moment identities of~\cite{p01} by orthogonality
+\begin{equation}\label{mom}
+ a+2b=21-8r,\qquad \sum_u m_u(m_u-1)=2b-4r .
+\end{equation}
+Summing on $\ker u$ for $u\ne0$ gives
+\begin{equation}\label{hyp}
+ |\A\cap\ker u|+2|\B\cap\ker u|+4m_u=13-4r.
+\end{equation}
+
+\begin{proposition}\label{full}
+Every such $Q$ has full support. Each label occurs at most twice
+and exactly $b$ labels occur twice.
+\end{proposition}
+\begin{proof}
+Here $S=\{0\}\cup\A$. By Lemma~\ref{odd}, $a=7$ or $a\ge11$,
+and $|\A\cap\ker u|\ge3$. Thus~\eqref{mom} gives $r\le1$
+and~\eqref{hyp} gives $m_u\le2-r$ for $u\ne0$.
+If $r=1$, the collision sum is zero, so $b=2$ and $a=9$,
+a contradiction. Now $r=0$ and each double contributes exactly
+two to the collision sum.
+\end{proof}
+
+In particular, $a=21-2b$ forces $b\le5$ or $b=7$. This argument
+applies when \emph{all} nonzero weights lie in $\W$.
+
+\subsection{From a large frequency to divisibility}
+\begin{proof}[Proof of Theorem~\ref{distance}]
+The examples in Section~\ref{witness} realize all the stated
+values by direct evaluation of 63 messages per quotient.
+Attainment does not require completeness of the census.
+Assume $b=A_{28}\ge6$. On $V=\F^6$ set $\Delta(0)=0$ and
+$\Delta(x)=w(x)-20$ elsewhere. For a nonzero linear form $a$ put
+$H_a=\{x:a(x)=1\}$. With $r$ zero columns and $m_a$ copies of $a$,
+counting each column gives
+\[
+ \sum_V\Delta=84-32r,\qquad
+ \sum_{H_a}\Delta=16(2-r+m_a).
+\]
+Indeed a nonzero column gives 32 ones on $V$, and on $H_a$ it gives
+16 ones unless it is $a$, in which case it gives 32.
+
+Subtract $8[\B]$ from $\Delta$, where $\B$ is the weight-28 set
+and brackets denote indicators. The result is nonnegative. If any
+weight is odd, the odd words form a set $O=H_c$ for a nonzero form
+$c$. Subtract $[O]$ as well. The remainder is nonnegative with
+total mass $84-32r-8b-32$, necessarily four since $r\ge0$ and $b\ge6$. Every $H_a$ meets
+$O$ in a multiple of eight points, so the remainder sums to a
+multiple of eight on every $H_a$. Each slice sum must therefore be zero. The remainder vanishes at
+zero as well, and the $H_a$ cover all other points, contradicting
+the positive mass.
+
+All weights are therefore even. Now put $q(x)=w(x)/2\bmod 2$
+and $O=\{x:q(x)=1\}$. Polarization gives the binary inner product
+of the encoded words, a bilinear form $B$. We have
+$\Delta\ge8[\B]+2[O]$, whence $\card O\le18$ because the sets $\B$ and $O$ are disjoint.
+Suppose for a contradiction that $O\ne\varnothing$.
+For any $h\in O$ the difference $q(x+h)+q(x)$ is
+$1+B(x,h)$, so it equals one at least 32 times and $\card O\ge16$.
+For $a\in V^*$ write $W_a=\sum_x(-1)^{q(x)+a(x)}$. Summing the
+square according to the difference of the two inputs gives
+\[
+ W_a^2=64\sum_{h\in\operatorname{rad} B}(-1)^{q(h)+a(h)}.
+\]
+In particular $8\mid W_0$ and $28\le W_0\le32$, forcing
+$W_0=32$ and $\card O=16$. Since $q$ is linear on the radical,
+all nonzero $W_a$ have the same absolute value. For $a\ne0$,
+summing first over $O$ gives $W_a=-2|O|+4|O\cap H_a|$.
+Hence
+for $a\ne0$ we have $W_a\in\{-32,0,32\}$ and therefore
+$\card{O\cap H_a}=8+W_a/4\in\{0,8,16\}$.
+Now $\Delta-8[\B]-2[O]$ has nonnegative mass $52-32r-8b$, again necessarily four. All its slice sums
+are divisible by eight, giving the same contradiction.
+
+Thus every weight is divisible by four. Lemma~\ref{large} excludes
+all the remaining possibilities above 28. Proposition~\ref{full} and~\eqref{mom} give
+the enumerator.
+\end{proof}
+
+\paragraph{Sharpness also in dimension six.}
+Use the five-row example in Lemma~\ref{large}. For each column
+$t=(d,v)$ of multiplicity $m_t$ put
+\[
+Y=\{(ab+bc+ca,a+b+c,a,b,c): a,b,c\in\F\},\qquad
+z_t=-\tfrac14\sum_{y\in Y}(-1)^{t\cdot y}.
+\]
+Append a zero to $(m_t+z_t)/2$ copies of $t$ and a one to the rest.
+Here $z_0$ is not used. When $d=0$ and $v\ne0$, $z_t$ is zero except
+at $v=(1,1,1,1)$, where $z_t=-2$. When $d=1$, the quadratic in the
+exponent has polar radical generated by $(1,1,1)$. Its value on the
+generator is $1+\wt(v)\bmod 2$. Thus $z_t=0$ for even $\wt(v)$ and
+$z_t=\pm1$ for odd $\wt(v)$, by the squared-sum identity above.
+The specified copy counts are therefore integral and feasible.
+For a message $(x,1)$ character orthogonality gives
+$\sum_{t\ne0}z_t(-1)^{t\cdot x}=2-8[x\in Y]$.
+Hence the extra coset contains twenty-four words of weight 20 and
+eight of weight 24, preserving both $A_{28}=4$ and the weight-32 word.
+
+\paragraph{Relation to divisibility criteria.}
+The criterion of Dodunekov, Guritman and Simonis~\cite{dgs}, in
+the form given by Kurz~\cite[Proposition~2.4]{ku}, supplies two
+shortcuts. In a full-support $[42,6]$ quotient with nonzero weights
+in $\W$, the number of words of weight divisible by eight is
+$1+A_{24}=22-2b$.
+Part~(2), with $a=2$ and $k=6$ in that proposition, allows only
+$8,12,14$ below 16. Thus the exclusion of $b=6$ in that restricted
+case also follows from the criterion. In the even case of
+Theorem~\ref{distance}, parts~(1) and (3) with $a=1$ give
+$64-\card O\in\{48,64\}$ once $\card O\le18$. When $\card O=16$, take any
+nonzero linear form $u$. By part~(1), the number of words of weight divisible
+by four in the five-dimensional subcode on $\ker u$ is a multiple of four,
+so $4\mid\card{O\cap\ker u}$. Thus $4\mid\card{O\cap H_u}$,
+which suffices because the remainder subtracts $2[O]$. The elementary argument above keeps both steps
+independent of that criterion.
+
+\section{The dual transform and earlier classifications}\label{dual}
+Identify the ambient spaces by a choice of dual bases.
+A degree-one dual transform of projective multisets in the sense
+of Dodunekov and Simonis~\cite[Section~5]{ds} halves the length.
+For a full-support quotient $Q$ as in Proposition~\ref{full}, set
+\[
+ n_x=\frac{\wt_Q(x)-20}{4}\quad(x\ne0),\qquad n_0=0 .
+\]
+Use these as column multiplicities of $N$. There are $a+2b=21$
+positions. For any nonzero $u$ there are 32 messages with $u(x)=1$.
+Each column of $Q$ with label $v$ contributes on 16 of them when $v\ne u$ and
+32 when $v=u$. It follows that
+\[
+ \wt_N(u)=\frac{16(42+m_u)-32\cdot20}{4}=8+4m_u .
+\]
+Thus $N$ has dimension six, full support, all nonzero weights in
+$\{8,12,16\}$ and maximum column multiplicity at most two.
+
+Conversely take any such $N$. Set $m_0=0$ and
+$m_u=\wt_N(u)/4-2$ for $u\ne0$. The sum is
+$32\cdot21/4-2\cdot63=42$, and the same count gives
+$\wt_Q(x)=4(21+n_x)-64=20+4n_x$ for $x\ne0$.
+The two constructions invert one another. A basis change acts
+contragrediently on the other multiset. Hence we get a bijection on
+equivalence classes. In this description $t$ is the number of double
+labels in $N$ as well as in $Q$.
+
+\paragraph{Relation to existing tables.}
+Kurz~\cite[Section~5, Table~2]{lrc} reports 35 classes of binary
+$[42,6,20]$ codes from a LinCode enumeration. The table records
+locality and does not tabulate $A_{28}$. The fifteen classes of
+Theorem~\ref{lift} concern the additional restriction to $\W$.
+Theorems~\ref{joint} and~\ref{distance} require no classification of these 35 classes.
+
+The known minimum length $n_2(6,20)=42$~\cite[p.~13]{lrc} also implies full support,
+since deleting a zero column would preserve dimension and distance.
+Both endpoint frequencies have earlier witnesses. The last matrix
+in the proof of Theorem~33 on that page has $A_{28}=0$.
+The shortened code in~\cite{bk} has $A_{28}=7$. To check the latter,
+encode the six generating polynomials by $1,3,13,21,31,55$, with the
+constant term in the low bit. Shift all six seven-bit blocks cyclically
+in parallel to obtain seven rows. Each row has odd weight, so shortening
+the parity extension at its last position selects the 64 sums of an even number of rows.
+Their weight enumerator is $1+49z^{20}+7z^{24}+7z^{28}$.
+
+In the restricted family, $t=A_{28}=0$ makes $Q$ projective,
+meaning that its columns are nonzero and pairwise distinct. Bouyukliev~\cite[Appendix~2]{bou}
+counts two projective self-orthogonal $[42,6,20]$ codes. Our codes
+are self-orthogonal since they are doubly even. The two distinct
+examples below therefore exhaust that list. They have only two
+nonzero weights. Kurz~\cite[Table~1]{ku} counts 24 classes when weight
+32 is allowed. The transform sends a word of weight 32 to a triple
+label. In that family the same argument for
+full support and $m_u\le 2$ still works. Indeed the weight-32 messages
+add $3$ each on the left of the first identity in~\eqref{mom} and
+$6$ each on the right of the second. They add $3$ each when incident
+in~\eqref{hyp}. Write $C$ for the weight-32 messages and $c=|C|$.
+Now $S=\{0\}\cup\A\cup C$, so Lemma~\ref{odd} gives
+$a+c\ge7$ and $|(\A\cup C)\cap\ker u|\ge3$. Thus $r\le1$
+and $m_u\le2-r$ for $u\ne0$. If $r=1$ the collision identity
+gives $b+3c=2$, hence $c=0$ and the impossible $a=9$.
+
+The published count of 57 self-orthogonal binary $[21,6,8]$ codes
+is for \emph{full support}~\cite[pp.~77--78, Table~1]{bbgo}.
+This is precisely the support convention needed here since $n_0=0$.
+The transform has minimum distance eight because some nonzero label
+of $Q$ is absent. The database~\cite{data,bbk} has 57 such records.
+Of these, 26 are doubly even with nonzero weights in $\{8,12,16\}$.
+The maximum multiplicities
+$1,2,3,4$ occur $2,13,9,2$ times respectively. Allowing triple
+labels recovers the 24 classes.
+Keeping multiplicities at most two recovers the fifteen.
+The restriction on the weights matters even when $A_{28}=0$.
+For instance, applying $m_u=\wt_N(u)/4-2$ for $u\ne0$ to
+record 17 of~\cite{data} gives a full-support code with six double
+labels and enumerator $1+46z^{20}+15z^{24}+2z^{32}$.
+
+These data give a historical check. We now certify the restricted
+count directly, using the fifteen lifts to supply the candidate list.
+No entry in the earlier database is necessary for the proof.
+
+
+\section{The fifteen lifts and their geometry}\label{witness}
+
+We first give the certificates, then check that their quotients
+exhaust the restricted family. The latter step is logically
+separate from the lower bound on the number of lifts.
+
+\subsection{Matrices and their projections}
+Each line below, following its decimal index, is a sequence of
+48 hexadecimal bytes. A byte is a column of the generator matrix,
+with the first coordinate in the low bit. Spaces separate blocks
+of eight columns. The plane consists of the four decimal labels
+$1,65,129,193$. To recover $Q$, keep the low six bits, flip the
+lowest bit and delete the resulting six zeros. Lines 14 and 12
+give matrices II and III of~\cite{p01}, respectively.
+
+\begingroup\renewcommand{\ttdefault}{liftbytes}\scriptsize
+% BEGIN LIFTS
+\begin{verbatim}
+01 09080b8aca0d0c4c 0fcf4e8e12945796 189bdcdf5e1e20a2 2766a86bea2c2f6e b033f27437363bba fcfe01414181c1c1
+02 09080b4aca0d0c8c 8f4f0e8e125457d6 18dbdc5f9e1e20e2 6527e626eaecefae 72b47776fbba7d3c 3efe0101414181c1
+03 09080bca8a0dcc0c 0f4f4e0e109297d6 18db1a1c9f9e2062 25a4e766e82cef6e 70b234f7b87b3abd 7c3e01414181c1c1
+04 06080b0aca0d0ccc 8f4f8e0e1052d417 56589a1c1f1e2063 e2a7a6686b2a2fae f2b477b8fb3a7d3c fffe01418181c1c1
+05 0609080b4a8a0d4c cc8f0e8e10539254 16d81a5ddcde23e2 26a86beaed2cefee 3235747736f8bb7d 7c7e01418181c1c1
+06 0609080b0aca0d0c 8ccfce4e13121457 969add1c9f5e2362 2427a628abea6dae 33b2f7f9fbbafd7c 7f7e0101414181c1
+07 040609088b0a4a0d cccf4e0e10d29416 5a9d9c5cdf9e22a4 67a6eb6a2d6c6fee b275743638fb7d3c bfbe0101418181c1
+08 040609084b0aca0d 0ccf0e4e109294d6 985bda1d5c1e2023 e2a62b6a2dacafae b23574f6f87bfd3c 7fbe01414181c1c1
+09 04060908cb8a4a0d 8c4f8e4e109214d6 181bdadd1c1e23e2 2566a82b6aec6fae f574f7f6b8bb3afd bcbe01418181c1c1
+10 040609084b4a8a0d cccf4e8e12945756 5b9a5d9c9fde2265 e466682badec6f6e b5343776f9fbbabd 7c7f0101418181c1
+11 04060908cb4aca0d 0c4f0e8e159716d6 981bda5c9f1e2564 a7e6282beaad2cae 7574777639f87bbd 3ffe01418181c1c1
+12 0407060988cb8a0d 8c0f0e4e10d2d417 965bda5c9f5e20e2 2564a6682bec6f6e f0b274b7b679783b fa7c01414181c1c1
+13 04070609c88bca0d 0c8fce0e1053d254 96581d5c1f1e20a3 62a726ebedac6fee 30b334777639f8fb 7abd0101418181c1
+14 0504074609488b4a 0dcc8f0e12141756 d85bda5ddc5f2062 24272beaad2cef2e 70b3b2b5f43638fb babf01418181c1c1
+15 0504074609880bca 0d0c4f0e10d294d7 9b1add1c5f5e20e2 656467e6e82bafee b07277b639f8bb3a fc7f01414181c1c1
+\end{verbatim}
+% END LIFTS
+\endgroup
+
+One way to find these examples is to start with a quotient $Q$,
+adjoin six zero columns and add two rows. Let $h,g,k$ denote the
+weights of the rows and their sum on those six positions. For
+$s=(h+g+k)/2$ the counts of patterns $00,10,01,11$ are
+$(6-s,s-g,s-h,s-k)$. Seek a permutation of $(1,1,2,2)$ and
+separate all repeated columns elsewhere. Check the three cosets
+of $Q$ represented by the two rows and their sum. Then translate
+the column labels to avoid zero. We only need the output of
+such a search, and the displayed matrices supply it.
+
+\paragraph{Verification.}
+For each line of bytes $v_1,\ldots,v_{48}$ and each integer
+$x=1,\ldots,255$, count the $i$ with $x\cdot v_i=1$ in binary.
+The counts 20, 24 and 28 occur 83, 83 and 89 times, respectively.
+In particular the row rank is eight. The column multiset has no
+zero, two double labels $a,b$ and 44 single labels. Since a plane
+has four points, a plane of mass six must contain both doubles and
+two singles $c,d$. Four distinct binary points form a plane exactly
+when their sum vanishes. Among the $\binom{44}{2}$ unordered pairs
+of singles exactly one has $c+d=a+b$, giving the plane above.
+The number of equal-column pairs is the least possible for a plane
+of mass six since the most even split of six among four sites gives
+two pairs.
+
+\subsection{Separating quotients and translations}
+
+For the projected multiset $Q$ let $J$ count three-dimensional
+linear subspaces carrying six columns. There are
+$(63\cdot62\cdot60)/(7\cdot6\cdot4)=1395$ such subspaces to
+inspect, before the mass test. They can be listed as all distinct
+spans of independent triples. Equivalently,
+$m_Q(U)=7-m_N(U^\perp)$, since summing $\wt_N$ over $U$ counts
+each column outside $U^\perp$ four times. The following table
+records $t=A_{28}(Q)$, $J$ and the number of anchors defined
+below. The fifteen $J$ values are distinct.
+
+\begin{center}\small
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$i$&$t$&$J$&Anchors&$i$&$t$&$J$&Anchors\\
+\midrule
+1&5&324&25 & 9&2&296&12\\
+2&7&336&33 &10&2&301&12\\
+3&4&311&17 &11&3&316&20\\
+4&4&310&23 &12&1&300&21\\
+5&3&309&17 &13&1&278&24\\
+6&3&303&13 &14&0&315&20\\
+7&3&298&26 &15&0&294&18\\
+8&2&313&15 &&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the numbers of examples for $t=0,\ldots,7$ are
+$2,2,3,4,2,1,0,1$, respectively. These explicit projections give
+the attainment assertion of Theorem~\ref{distance}.
+
+\paragraph{An affine invariant.}
+Let $g_i$ denote the columns of a certificate. Define
+\[
+ D(u)=\#\{\{i,j\}:i<j,\ g_i+g_j=u\},\qquad
+ H(x)=\sum_{j=1}^{48} D(x+g_j)^3 .
+\]
+Every affine symmetry of the multiset preserves the colour $H$ on
+the distinct column labels, since an affine map $x\mapsto Lx+b$ preserving the multiset
+satisfies $D(Lu)=D(u)$ and sends $x+g_j$ to $L(x+g_j)$
+when both summands are transformed. Hence it fixes each label of unique colour,
+called an anchor in the table. In each example choose one anchor as
+origin and take differences to all the others. Binary row reduction
+gives rank eight in every case. The affine symmetry group on labels is therefore trivial.
+Only permutations among equal columns remain, giving two
+independent transpositions.
+
+Two certificates from different rows cannot be affinely equivalent.
+Such a map must take the unique plane to the unique plane. On quotienting
+by their directions and translating the respective plane labels to
+zero, it would induce a linear equivalence of the quotients, preserving
+$J$. Within one row the 46 distinct labels leave $256-46=210$
+translations avoiding zero. A linear equivalence between two translates
+would give an affine automorphism of the original multiset. As it
+must be the identity, the translations agree. Finally a coordinate
+permutation of codes would give a linear equivalence of column
+multisets by changing the generator basis. This proves the count
+$15\cdot210$. For a full-support translate all nonzero weights still lie in
+$\W$. The sum of the weights over messages is $128\cdot48$.
+Also $\sum_x(48-2w(x))^2=256(48+4)$ by orthogonality, since
+two double labels increase the sum of squares of multiplicities
+by four. Together with the count of 255 nonzero messages these
+equations force the stated $83,83,89$ frequencies, also checked
+directly for all translates.
+
+
+The lower bound counts coordinate equivalence classes. Identifying
+also under translations would leave only fifteen examples.
+The projective $[48,8]$ examples of Kiermaier et al.\
+\cite[Table~1]{kk} have frequencies $75,99,81$. Their lower bound
+of 86 concerns a disjoint family. We leave the total number of
+lifts open.
+
+\section{A mass certificate for completeness}\label{mass}
+We prove that no restricted quotient is missing. We work with the
+transformed codes $N$ of Section~\ref{dual}, which have length 21.
+A matrix of rank $j$ will have exactly $j$ rows and 21 ordered
+columns. At every rank $1\le j\le6$ require all nonzero message
+weights to lie in $\{8,12,16\}$ and every column multiplicity,
+including that of zero, to be at most $2^{7-j}$. Require full
+support from rank four on. Rank zero has one matrix.
+Call these matrices admissible.
+
+\paragraph{Counting extensions of one parent.}
+Let $D$ be an admissible matrix at rank $j-1$. We count the
+admissible last rows by an exact sum $e(D)$. Choose $j-1$ pivot
+positions, meaning that their labels form a basis. Adding old
+rows to the last row acts freely on the choices, preserving
+admissibility, and exactly one row per orbit is zero on the
+pivots. Indeed the pivot submatrix is invertible. For a parent
+label $v$ let $m_v$ be its multiplicity and let $\epsilon_v$
+be one if it supplies a pivot and zero otherwise.
+Try all integers $0\le i_v\le m_v-\epsilon_v$. Split $m_v$
+into $m_v-i_v$ with new bit zero and $i_v$ with new bit one.
+Discard splits exceeding the cap, violating the support condition
+or giving a forbidden weight. A fast optional rejection is
+$\sum_v i_v\,v\ne0$ over the binary field, since all admissible
+rows have even pairwise intersections by divisibility by four.
+Then
+\[
+ e(D)=2^{j-1}\sum_{\text{retained splits}}\ \prod_v
+             \binom{m_v-\epsilon_v}{i_v}.
+\]
+The binomial factors count assignments to individual nonpivot
+positions. This computes row counts before identifying isomorphic
+children. Neither the pivot choice nor the coordinate order affects
+the answer.
+
+\paragraph{Candidate lists.}
+For ranks one through five retain one child per value of the
+following invariant of its frequency vector $m$, with every
+brace interpreted as a multiset over all labels of the given rank,
+including zero,
+\[
+   \left\{\left(m_v,\ \{(m_x,m_{v+x}):x\in\F^j\}\right)
+                :v\in\F^j\right\}.
+\]
+Equivalent children have equal invariants. Thus retained candidates
+are pairwise inequivalent. A collision between different classes
+could lose a candidate, which is why we next certify the total
+mass. At rank six we take only the fifteen transformed projections
+of Section~\ref{witness}. They are inequivalent by $J$ and the
+bijection of Section~\ref{dual}. The transforms of quotients 14 and 15 have equal
+invariants in the display above, yet the quotients have $J=315$ and
+$J=294$, respectively. We check admissibility directly.
+
+\paragraph{Orbit sizes.}
+Let $G_C$ be the subgroup of $\GL(j,2)$ preserving the column
+frequencies of a candidate $C$. Its entire class contains
+\[
+ M(C)=\frac{\prod_{i=0}^{j-1}(2^j-2^i)}{|G_C|}
+               \frac{21!}{\prod_v m_v!}
+\]
+ordered matrices, by counting first the frequency vectors and then
+the arrangements of each. To compute $|G_C|$ choose a basis of
+column labels. Assign independent images to them in order, trying
+all positive-multiplicity labels. At each step require the map
+to preserve the frequencies throughout the span so far. Each
+complete assignment is one group element and conversely.
+
+\paragraph{Deletion.}
+Deleting the last row merges labels in pairs and restricts the
+message space. The multiplicity cap therefore remains valid. The
+only possible failure is a zero label in the parent when $j\ge5$.
+The discarded direction is uniform among all $2^j-1$ nonzero
+labels under a uniform invertible change of basis. Thus the
+fraction of ordered matrices in the class with an admissible
+parent is
+\[
+ f_j(C)=\begin{cases}
+ 1 & j\le4,\\
+ 1-|\operatorname{supp}(C)|/(2^j-1)& j=5,6,
+ \end{cases}
+\]
+where the support here is the set of distinct column labels.
+This fraction is positive since $|\operatorname{supp}(C)|\le21$
+and $2^j-1>21$ for $j\ge5$.
+
+For each rank we obtain the equality
+\[
+ E_j:=\sum_D M(D)e(D)=\sum_C M(C)f_j(C).
+\]
+The left side uses the preceding list and the right side the
+current candidates. The value $e(D)$ is constant on each parent
+class, since row basis changes and coordinate permutations transport
+valid extensions bijectively. When the preceding list is complete, the left
+side counts every ordered matrix admitting deletion, exactly once.
+The right side counts a subset with no duplication. Any missing
+orbit contributes positive mass, so equality certifies completeness
+inductively. We start with $M(D)=1$ at rank zero. The first
+numerical column after the class count comes from extending the
+parents. The last column counts the same matrices by deleting a row
+from the children. For ranks five and six the intervening unweighted
+count also includes matrices whose last row cannot be deleted.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & Classes & $E_j$ & $\sum_C M(C)$ & $\sum_C M(C) f_j(C)$\\
+\midrule
+1&3&517769&517769&517769\\
+2&8&132374314800&132374314800&132374314800\\
+3&21&16502563779221520&16502563779221520&16502563779221520\\
+4&13&286972618471418880000&286972618471418880000&286972618471418880000\\
+5&27&7579500536147149209600000&15410287140723057623040000&7579500536147149209600000\\
+6&15&139517240212179977424076800000&197916835668886048761446400000&139517240212179977424076800000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank-six equality proves that the fifteen quotients exhaust
+the restricted family. Together with Section~\ref{witness} this
+proves Theorem~\ref{lift}.
+
+\paragraph{Checking the last two rows.}
+Write $s$ for the number of distinct column labels and $g$ for
+the order of their linear stabilizer, with multiplicities preserved.
+At rank six exactly $21-s$ labels occur twice, so each summand is
+\[
+ M(C)f_6(C)=
+ \frac{|\GL(6,2)|\,21!}{g\,2^{21-s}}\frac{63-s}{63}.
+\]
+Here $i$ refers to the lift in Section~\ref{witness}. For instance,
+the first summand uses the fraction $47/63$.
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad\qquad}rrr@{\qquad\qquad}rrr}
+\toprule
+$i$&$s$&$g$&$i$&$s$&$g$&$i$&$s$&$g$\\
+\midrule
+1&16&8 & 6&18&4 & 11&18&192\\
+2&14&168 & 7&18&32 & 12&20&16\\
+3&17&6 & 8&19&16 & 13&20&192\\
+4&17&4 & 9&19&8 & 14&21&336\\
+5&18&6 & 10&19&12 & 15&21&1008\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At rank five the next table lists each parent $D$. Each symbol is
+one column label in base 32, with letters A through V representing
+10 through 31. The labels are listed in nondecreasing order.
+Thus the repetitions give the factorials in $M(D)$ directly.
+The weighted column at rank five uses $(31-s)/31$.
+Multiplying $M(D)$ by the extension count in the last column
+and summing instead gives $E_6$.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+Rank-five labels & $s$ & $g$ & $e(D)$\\
+\midrule
+\texttt{11112224488CEHHKMOQVV} & 12 & 8 & 2880\\
+\texttt{11112224488CEHIKLQRSV} & 14 & 4 & 2880\\
+\texttt{11112234488CFHILLRRTU} & 13 & 6 & 4608\\
+\texttt{11112234488DEIJKMOQST} & 15 & 4 & 4800\\
+\texttt{11112234589DEIJKNORST} & 17 & 48 & 5184\\
+\texttt{11122234488CCHIKNPQTU} & 14 & 24 & 6912\\
+\texttt{11122234488DDHJKMOQSU} & 14 & 12 & 7776\\
+\texttt{11122234489CDHIKNOQSU} & 16 & 16 & 7200\\
+\texttt{111222444888FHHHMQSUV} & 11 & 120 & 0\\
+\texttt{111222444889EHIJNQSST} & 13 & 4 & 5184\\
+\texttt{11122244489ACHIJNOSTU} & 15 & 36 & 5184\\
+\texttt{11122244588ACHHIKRSUV} & 14 & 2 & 6912\\
+\texttt{11122334488CDHIKMOQTU} & 15 & 8 & 9024\\
+\texttt{11122334488CDIJLLPPUV} & 13 & 16 & 9984\\
+\texttt{11122334589CDHIKNORTU} & 17 & 48 & 9120\\
+\texttt{11122334589CDIJKLOPUV} & 17 & 384 & 10176\\
+\texttt{111223445889EHIJNRSTT} & 15 & 24 & 9984\\
+\texttt{11122344588ADJLMNPPRS} & 15 & 2 & 8928\\
+\texttt{11122344589ACIKMNOPQS} & 17 & 12 & 9024\\
+\texttt{11122446788AAIJKLPPSS} & 13 & 6 & 8928\\
+\texttt{11122446789ABJJLLOPST} & 15 & 16 & 8832\\
+\texttt{11123456789ABIJKLOPST} & 19 & 1152 & 9216\\
+\texttt{112233445889CHHINRTTU} & 14 & 8 & 10752\\
+\texttt{112233445889CHIJLPTUV} & 16 & 8 & 10816\\
+\texttt{11223345689ACHIJNRTUV} & 18 & 144 & 10752\\
+\texttt{11223445689ABHJLNOPST} & 18 & 48 & 10720\\
+\texttt{11223445788ABHJLMPPST} & 16 & 10 & 10560\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One can check an extension count without multiplicity splitting.
+Choose five pivot columns and place zeros in those five positions of
+the new row. Among the $2^{16}$ other bit assignments count those
+for which no label occurs more than twice and the new coset of
+32 words has weights in $\{8,12,16\}$. Multiply the count by 32.
+For the first parent this gives $90\cdot32=2880$. The old
+words are already admissible and no column can become zero,
+so these two tests suffice.
+
+\section{Verification and scope}
+The \href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/a6faa040bafe3449c2c3379f06f38a6ca2739449}{original verifier}
+uses the \href{https://aixiv.online/src/2612.10246v3}{source of aiXiv 2612.10246v3}.
+In \texttt{components/codes42}, the update from
+\href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0} locates the same six certificate
+blocks by headings and delimiters. It checks their normalized SHA256 digest
+and compares the recomputed numerical data with the original report.
+Run \mbox{\texttt{python3 -IB verify.py main.tex}} on this source or replace
+\texttt{verify.py} with \texttt{controls.py} to test altered inputs.
+With \texttt{-{}-compare-48 companion.tex}, either program also checks
+the two matches with~\cite{p01} using its version~2 source.
+Both programs use only the Python standard library.
+
+The code checks the eight heavy-word matrices, both analytic equality
+examples, all $15\cdot210$ translations, the quotient invariants
+and the mass certificate. It counts extensions by multiplicity splits
+through rank four and by nonpivot assignments at ranks five and six.
+In the rank-five table the ninth row has no extensions. It contributes
+to both rank-five sums over candidates but contributes zero to $E_6$.
+Stabilizers can be counted on messages by preserving every weight.
+Indeed, the character transform is invertible and basis changes act
+contragrediently.
+
+The earlier version also described an unpublished \texttt{check.py}
+using the character transform and a second implementation enumerating
+rows. OpenAI Codex wrote the separate public implementation.
+These are computational
+checks of the witnesses and finite counts. The proofs of the exclusions
+and of the mass identity are given above. Comparisons with historical
+tables play no role in that verification.
+
+\paragraph{Formal proofs.}
+Two pinned Lean 4.35.0 developments give separate checks of the
+frequency statements. The
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/251a294fe87b3eaf2bb4e3abfbe304702c2e404d/results/heavy42}{heavy-word development}
+contains \texttt{HeavySpectrum.spectrum}, \texttt{projected} and
+\texttt{unique}, in parameter order $(k,t,h)$ for the triples.
+They correspond to Theorem~\ref{joint}. The
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42}{distance development}
+contains \texttt{FlatGap.rigidity}, \texttt{distance\_spectrum},
+\texttt{high\_weight\_four}, \texttt{four\_attained} and
+\texttt{four\_attained\_six}, covering Theorem~\ref{distance},
+the heavy-word bound and equality examples. The distance
+hypothesis ensures that counting messages is equivalent to counting
+codewords. These formal results concern the statements. They do not
+certify this particular cubic argument, the orbit computation,
+the lifts or the inequivalence count.
+Separate records are available for the \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000188&version=1}{heavy-word statements}
+and the \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000157&version=1}{distance statements}.
+The \href{https://github.com/LeanPool/lean-pool/tree/5436a7dbad71c502eb3912099bb7fe9bb79008ea/LeanPool/Distance42}{\texttt{Distance42} library}
+in Lean Pool includes ports of these eight statements along with
+related results on extensions of affine planes.
+
+\paragraph{Author contributions and use of AI.}
+Xiao Yichen set the research goals, allocated resources, made project
+decisions, reviewed the full manuscript and managed dissemination.
+OpenAI Codex prepared this revision and checked the finite data.
+\par\emph{AI use reported in aiXiv 2612.10246v3.}\quad
+OpenAI Codex developed mathematical arguments, Lean proofs,
+programs, finite checks, the additional certificate tables and the manuscript, and assisted with literature
+comparisons. Earlier exploratory work in the wider project involved
+DeepSeek Flash and MiMo. No independent human peer review is claimed.
+
+
+\smallskip
+\noindent\textbf{License.}
+Xiao Yichen licenses this revision and its matching \LaTeX{} source under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Separate software and supplements retain their own licenses.
+
+\small
+\begin{thebibliography}{12}
+\bibitem{p01}
+Xiao Yichen.
+\emph{Dimension and column geometry of binary codes of length 48 with
+weights 20, 24 and 28}. \href{https://aixiv.online/pdf/2612.10197v2}{aiXiv:2612.10197v2}.
+\bibitem{lrc}
+S.~Kurz.
+Bounds on the minimum distance of locally recoverable codes.
+\href{https://arxiv.org/abs/2401.00418v1}{arXiv:2401.00418v1}, 2024.
+\bibitem{data}
+I.~Bouyukliev, S.~Bouyuklieva and S.~Kurz.
+\emph{Database with linear codes}.
+\href{https://doi.org/10.5281/zenodo.3957236}{Zenodo 3957236},
+file \texttt{SOcodes\_F2/21\_6.rrr}.
+\bibitem{kt}
+T.~Kasami and N.~Tokura.
+\href{https://doi.org/10.1109/TIT.1970.1054545}{On the weight structure of Reed--Muller codes}.
+\emph{IEEE Transactions on Information Theory} \textbf{16} (1970), 752--759.
+\bibitem{dgs}
+S.~Dodunekov, S.~Guritman and J.~Simonis.
+Some new results on the minimum length of binary linear codes of dimension nine.
+\emph{IEEE Transactions on Information Theory} \textbf{45} (1999), 2543--2546.
+\href{https://doi.org/10.1109/18.796403}{doi:10.1109/18.796403}.
+\bibitem{ku}
+S.~Kurz.
+\href{https://doi.org/10.3934/amc.2020074}{The $[46,9,20]_2$ code is unique}.
+\emph{Advances in Mathematics of Communications} \textbf{15} (2021), 415--422.
+\href{https://arxiv.org/abs/1906.02621v2}{arXiv:1906.02621v2}.
+\bibitem{ds}
+S.~Dodunekov and J.~Simonis.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v5i1r37}{Codes and projective multisets}.
+\emph{Electronic Journal of Combinatorics} \textbf{5} (1998), R37.
+\bibitem{bk}
+M.~Grassl (maintainer).
+\href{https://www.codetables.de/BKLC/BKLC.php?k=6&n=42&q=2}{Bounds on linear codes
+$[42,6]$ over $\F$}. Code Tables, construction for distance 20,
+accessed 28 December 2026.
+\bibitem{bou}
+I.~Bouyukliev.
+\href{https://doi.org/10.1016/j.dam.2006.03.004}{On the binary projective codes with dimension 6}.
+\emph{Discrete Applied Mathematics} \textbf{154} (2006), 1693--1708.
+\href{https://www.moi.math.bas.bg/moiuser/~iliya/q2_d6.pdf}{Appendices}.
+\bibitem{bbgo}
+I.~Bouyukliev, S.~Bouyuklieva, T.~A. Gulliver and P.~R.~J. \"Osterg{\aa}rd.
+\href{https://combinatorialpress.com/article/jcmcc/Volume\%20059/vol-059-paper\%203.pdf\#page=46}{Classification of optimal binary self-orthogonal codes}.
+\emph{J. Combin. Math. Combin. Comput.} \textbf{59} (2006), 33--87.
+\bibitem{bbk}
+I.~Bouyukliev, S.~Bouyuklieva and S.~Kurz.
+Computer classification of linear codes.
+\href{https://doi.org/10.1109/TIT.2021.3114280}{IEEE Transactions on
+Information Theory} \textbf{67} (2021), 7807--7814.
+\href{https://arxiv.org/abs/2002.07826v1}{arXiv:2002.07826v1}.
+\bibitem{kk}
+M.~Kiermaier, S.~Kurz, P.~Sol\'e, M.~Stoll and A.~Wassermann.
+\href{https://doi.org/10.1007/s10623-022-01118-z}{On strongly walk regular graphs, triple sum sets and their codes}.
+\emph{Designs, Codes and Cryptography} \textbf{91} (2023), 645--675.
+\end{thebibliography}
+\end{document}

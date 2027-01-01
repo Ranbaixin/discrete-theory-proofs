@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{122F42}
+\definecolor{teal}{HTML}{056965}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Dimension spectra and MacWilliams feasibility for binary three-weight codes},
+  pdfauthor={Xiao Yichen},pdfsubject={Binary linear codes and weight distributions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Binary three-weight codes}
+\fancyhead[R]{\small\sffamily\color{teal}Dimension spectra and MacWilliams feasibility}
+\fancyfoot[C]{\thepage}
+% Text extraction for the Latin Modern math extension font (PDF metadata only).
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+\fi
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1em}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{CODING THEORY}\hfill \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}Dimension spectra and MacWilliams feasibility\\[3pt]
+for binary three-weight codes\par}
+\smallskip
+\noindent{\large\sffamily\color{ink}Xiao Yichen}\hfill
+{\small\sffamily\color{ink}1 January 2027}\par
+\begin{abstract}
+For $t=2^u$ with $u\ge3$, consider binary linear codes of length
+$n=t(t-1)$ whose nonzero weights lie in $\{(n-t)/2,n/2,(n+t)/2\}$.
+The maximum dimension is $3u$, even with zero or repeated columns.
+Projective codes attaining all three weights exist in precisely the
+dimensions $2u+1$ through $3u$. Formal projective distributions with all three
+weights and nonnegative integral MacWilliams coefficients exist in
+precisely the dimensions $2u+1$ through $4u-2$. Thus the discrepancy grows by one dimension with
+each doubling of $t$. We prove the upper bound by counting pairs of
+coordinates. A known restriction on divisible codes gives the same bound.
+The comparison includes the length-$56$ case listed as open in
+Table~1 of Kiermaier, Kurz, Sol\'e, Stoll and Wassermann (2023).
+\end{abstract}
+
+\sect{Which dimensions occur?}
+Throughout, $u\ge3$ is an integer and
+\[
+ t=2^u,\qquad n=t(t-1),\qquad
+ W=\{w_-,w_0,w_+\}=\tfrac t2\{t-2,t-1,t\},
+\]
+in increasing order. A code is a subspace $C\subseteq\F_2^n$, of dimension
+$k$ and size $N=2^k$. Its \emph{support of nonzero weights} is the set of
+Hamming weights of its nonzero words. We distinguish containment in $W$
+from equality with $W$. A code is \emph{projective} if its coordinate
+functionals are nonzero and pairwise distinct, equivalently if a generator
+matrix has nonzero, pairwise distinct columns.
+
+\begin{theorem}\label{thm:main}
+The following are the full dimension intervals, with integer endpoints
+included. The formal test is defined below.
+\[
+\begin{array}{@{}lcc@{}}
+\hline
+\text{Condition}&\text{Support contained in }W &\text{Support equal to }W\\
+\hline
+\text{Code, arbitrary columns} &[0,3u]&[2,3u]\\
+\text{Projective code}&[2u,3u]&[2u+1,3u]\\
+\text{Formal, unrestricted}&[0,4u-2]&[2,4u-2]\\
+\text{Formal, projective}&[2u,4u-2]&[2u+1,4u-2]\\
+\hline
+\end{array}
+\]
+At every formally feasible projective dimension the weight distribution
+is unique. It satisfies $B_j\ge A_j$ at every index.
+\end{theorem}
+
+For the formal test, take nonnegative integers $A_0,\dots,A_n$ with
+$A_0=1$, $\sum_i A_i=N$ and the indicated support condition. Require that
+all $B_j$ be nonnegative integers, where
+\begin{equation}\label{eq:mac}
+ K_j(i)=[z^j](1+z)^{n-i}(1-z)^i,\qquad
+ B_j=N^{-1}\sum_{i=0}^n A_i K_j(i)\quad(0\le j\le n).
+\end{equation}
+The projective test adds $B_1=B_2=0$. In particular $B_0=1$ and
+$\sum_j B_j=2^{n-k}$ by evaluation at $z=1$.
+
+For an actual code, $A_i$ counts the words of weight $i$ and $B_j$ counts
+the words of weight $j$ in the orthogonal code $C^\perp$. Indeed, the
+average of $(-1)^{x\cdot y}$ over $x\in C$ is $1$ for $y\in C^\perp$
+and zero otherwise, by translating by a word with dot product one.
+Summing over $y$ of weight $j$ gives \eqref{eq:mac}. Thus $B_1$ counts
+zero columns and $B_2$ counts equal pairs of columns. All weights here
+are multiples of four. The identity
+$2\abs{\operatorname{supp}(x)\cap\operatorname{supp}(y)}
+=\wt(x)+\wt(y)-\wt(x+y)$ then gives $C\subseteq C^\perp$. This explains
+the additional test $B_j\ge A_j$.
+
+\paragraph{Context.}
+The three weights sum to $3n/2$, as in the binary problem studied in
+\cite{K}. The dimensions $3u+1,\dots,4u-2$ give $u-2$ exact projective
+distributions satisfying all the admissibility checks of \cite[p.~652]{K}.
+Indeed, the gcd of the three weights is $t/2$, and their product has
+$2$-adic valuation $4u-2$, at least $k-2$ in this interval. The remaining
+checks follow from our coefficient proof. None of these distributions
+comes from a code. The comparison is with the specified global
+MacWilliams constraints, including integrality. Stronger restrictions on
+divisible codes already exclude the same dimensions, as we explain in
+Section~\ref{sec:known}. We make no priority claim for the exclusion, the
+constructions or the counting method.
+
+\sect{An upper bound from pairs of coordinates}\label{sec:pair}
+We give the counting argument in full. Its general fourth-moment identity
+and integer inequality are also the subject of the Lean development
+\cite{P}. Write $f_i\in C^*=\operatorname{Hom}(C,\F_2)$ for the
+$i$th coordinate and $\chi_g(x)=(-1)^{g(x)}$. Put
+\[
+ s_g=\#\{(i,j):i<j,\ f_i+f_j=g\},\qquad
+ p=s_0,\quad M=\bin n2,\quad Q=\sum_{g\ne0}s_g^2.
+\]
+In particular $p$ includes pairs of zero columns. There are $N$ labels
+$g$, and $\sum_{g\ne0}s_g=M-p$.
+
+\begin{lemma}\label{lem:moment}
+If the support of nonzero weights is contained in $W$, then
+\begin{align}
+ Q&=\frac{n^2(n^2-t^2)}{4N}
+   +\frac{t^2(n+2p)-(n+2p)^2}{4},\label{eq:Q}\\
+ 0&\le Q-(2h+1)(M-p)+h(h+1)(N-1)
+      \qquad(h\in\mathbb Z).\label{eq:gap}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $F(x)=n-2\wt(x)=\sum_i\chi_{f_i}(x)$. Squaring gives
+$F(x)^2=n+2p+2\sum_{g\ne0}s_g\chi_g(x)$. A nontrivial character has
+zero sum and $\chi_g\chi_{g'}=\chi_{g+g'}$, so
+\[
+ \sum_{x\in C}F(x)^2=N(n+2p),\qquad
+ \sum_{x\in C}F(x)^4=N\big((n+2p)^2+4Q\big).
+\]
+The difference $F^4-t^2F^2$ vanishes away from zero and equals
+$n^4-t^2n^2$ at zero. This proves \eqref{eq:Q}. For \eqref{eq:gap} sum
+$(s_g-h)(s_g-h-1)\ge0$ over $g\ne0$, using integrality of the counts.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Every code in Theorem~\ref{thm:main} has dimension at most $3u$.
+\end{proposition}
+\begin{proof}
+A larger code would have a subcode of dimension $3u+1$. Passing to it
+preserves containment in $W$, though it can destroy projectivity or
+remove a weight. Use this subcode in Lemma~\ref{lem:moment}, so that
+$N=2t^3$. Set $h=t/4-1$. To see why this integer is useful, in the
+projective case the average nonzero-label count $M/(2t^3-1)$ lies
+strictly between $t/4-1$ and $t/4$. Keep this choice also when $p>0$.
+Substitution in \eqref{eq:Q} gives
+\[
+ Q=\frac{t^2(t-1)(t^2-3t+4)}8
+       +\left(\frac{t^2}2-n\right)p-p^2 .
+\]
+Hence the right side of \eqref{eq:gap} equals
+\begin{equation}\label{eq:deficit}
+ -\frac{t(2t^2+13t-12)}{16}
+ -\frac{(t-1)(t-2)}2\,p-p^2 < 0.
+\end{equation}
+This contradicts \eqref{eq:gap} for every $p\ge0$.
+\end{proof}
+
+The extra information can be expressed in terms of $B_4$. Count ordered
+pairs of unordered coordinate pairs with equal label, now including zero.
+Coincident pairs give $M$ choices. Pairs meeting at one position have equal
+columns at the other two positions and give $2(n-2)p$ choices.
+Disjoint pairs give six ordered partitions for each four-element support
+in $C^\perp$. Consequently
+\[
+ Q+p^2=M+2(n-2)p+6B_4.
+\]
+In particular, for projective codes \eqref{eq:gap} adds the linear
+inequality $6B_4\ge 2hM-h(h+1)(N-1)$ at a given size. This requirement
+on $B_4$ will fail even with every individual $B_j$ nonnegative.
+
+\sect{Realizing the dimensions}\label{sec:construct}
+Let $E=\F_t$ and fix a nonzero binary linear map $L:E\to\F_2$.
+For $0\le r\le u$ let $U\subseteq E$ be any binary subspace of dimension
+$r$. Evaluate the linear map
+\begin{equation}\label{eq:eval}
+ (a,b,c)\in E\times E\times U\longmapsto
+ \big(L(ax+(b-cx)y)\big)_{(x,y)\in E^\times\times E}.
+\end{equation}
+For fixed $x$, summing signs over $y$ gives zero unless $b=cx$.
+Thus the signed sum $F$ of the image is
+\[
+ t\sum_{\substack{x\ne0\\b=cx}}(-1)^{L(ax)}.
+\]
+When $c\ne0$ there is at most one term. When $c=0$ and $b\ne0$ there
+are none. For $b=c=0$, $a\ne0$, the sum without the factor $t$ is $-1$
+by omitting $x=0$ from a zero character sum. Since $n>t$, the map is
+injective and the image has dimension $2u+r$. The pairing
+$(a,x)\mapsto L(ax)$ is nondegenerate because multiplication by a
+nonzero element permutes $E$. Varying $a$ and $b$ separately therefore
+recovers both $x$ and $y$ from a column and shows it is nonzero.
+
+For $r>0$, take $c\ne0$ in $U$. The triples $(0,c,c)$, $(0,1,0)$
+and $(1,0,0)$ have signed sums $t,0,-t$ respectively. At $r=0$ only
+the latter two values occur on nonzero words. This proves existence for
+the asserted projective intervals. Their lower endpoints will follow
+from the moment equations in Section~\ref{sec:formal}.
+
+Subspaces of the full image give every smaller dimension when columns
+are arbitrary. To retain all three weights, choose $\beta\notin\{0,1\}$
+in $E$ and $\alpha$ with $L(\alpha(1+\beta))=1$. At $r=u$ the inputs
+$(0,1,1)$, $(\alpha,\beta,0)$ and their sum give $F=t,0,-t$.
+Their span has dimension two and extends to each dimension up to $3u$.
+Three different positive weights require at least three nonzero words.
+
+\paragraph{Another construction at the maximum.}
+The usual concatenation of quadratic evaluation with a binary simplex
+code gives the same parameters. For a polynomial $P$ over $E$ of degree
+at most two use the coordinates $L(yP(x))$ for $x\in E$, $y\ne0$.
+A nonzero $P$ with $s$ roots gives weight $(t-s)t/2$, and
+$s=0,1,2$ occur for $1,X,X(X+1)$. The map is injective and the
+first two column components $y,xy$ distinguish the sites. This
+observation requires no equivalence between the two constructions.
+
+\sect{The formal intervals}\label{sec:formal}
+We first locate both possible endpoints using low moments. At the
+projective dimensions between them the remaining issue is to prove
+integrality and positivity simultaneously for arbitrarily long lists
+of dual coefficients.
+
+\subsection{Endpoint restrictions}
+Write $(a,b,c)=(A_{w_-},A_{w_0},A_{w_+})$ from here on. For an index $i$
+put $x=n-2i$ and $P_j(x)=j!K_j(i)$. Logarithmic differentiation of
+the generating polynomial $D_i(z)=(1+z)^{n-i}(1-z)^i$ gives
+$(1-z^2)D_i'(z)=(x-nz)D_i(z)$, hence
+\begin{equation}\label{eq:P}
+ P_0=1,\quad P_1=x,\quad P_{j+1}=xP_j-j(n-j+1)P_{j-1}.
+\end{equation}
+In particular
+\[
+ P_2=x^2-n,\quad P_3=x^3-(3n-2)x,\quad
+ P_4=x^4-(6n-8)x^2+3n(n-2).
+\]
+
+The first three projective equations of \eqref{eq:mac} are
+\[
+ 1+a+b+c=N,\qquad n+t(a-c)=0,\qquad n^2+t^2(a+c)=Nn.
+\]
+They determine the frequencies uniquely, in agreement with the moment
+formulas of \cite[pp.~648--649]{K}. We obtain
+\begin{equation}\label{eq:freq}
+ a=\frac{t-1}{2}\left(\frac Nt-t\right),\qquad
+ b=\frac Nt+t(t-2),\qquad c=a+t-1.
+\end{equation}
+Thus $N\ge t^2$, with equality precisely when the smallest weight is
+absent. For $k\ge2u$ the displayed entries are integers with $b,c>0$.
+This completes the two actual-code rows of Theorem~\ref{thm:main}.
+Also, for projective distributions $6NB_3=n(n^2-t^2)>0$ by $P_3$.
+
+For the formal upper endpoint allow arbitrary $B_1$ and put $p=B_2$.
+Then the weighted average of $x^2$ is $n+2p$ and that of $x^4$ is
+$t^2(n+2p)+n^2(n^2-t^2)/N$. Substitution into $P_4$ gives
+\begin{equation}\label{eq:B4}
+ 6B_4=\frac{n^2(n^2-t^2)}{4N}+\frac{nt}{4}-M+
+ \left(\frac{t^2}2-3n+4\right)p.
+\end{equation}
+The coefficient of $p$ is negative. At $N=t^4/2$ and $p=0$ we get
+$B_4=-t(t-1)(t-2)/8$. Since the first term decreases with $N$, this
+excludes every $k\ge4u-1$ even without the projective equations.
+
+\subsection{Integrality in every degree}
+For the rest of this section assume $2u\le k\le4u-2$, so
+$t^2\mid N$ and $N\mid t^4/4$. Use \eqref{eq:freq}.
+In the ring $\mathbb Z[[z]]$ put
+\[
+ y=\left(\frac{1-z}{1+z}\right)^{t/2},\qquad
+ G(Y)=1+aY^{t-2}+bY^{t-1}+cY^t.
+\]
+By \eqref{eq:mac}, $N\sum_j B_j z^j=(1+z)^nG(y)$.
+The series $(1-z)/(1+z)$ is $1$ modulo $2$. Squaring a series that
+is $1$ modulo $2^s$, $s\ge1$, gives $1$ modulo $2^{s+1}$. Thus
+$y-1\in t\mathbb Z[[z]]$.
+
+Expand $G(1+X)=\sum_r g_r X^r$. The binomial formula gives
+\[
+ g_0=N,\qquad g_1=N(t-1),\qquad g_2=N(t-1)^3/(2t).
+\]
+Each of the first three terms is divisible by $N$ upon setting
+$X=y-1$. Furthermore
+\[
+ g_3=a\bin{t-2}3+b\bin{t-1}3+c\bin t3\equiv 0\pmod{t/2}.
+\]
+Indeed $t/2$ divides $a$, $t$ divides $b$, and $t$ divides $\bin t3$
+because $(t-1)(t-2)$ is a multiple of six for a power of two $t\ge8$.
+The cubic term is divisible by $t^4/2$, and terms of higher degree by
+$t^4$. This proves integrality of every $B_j$.
+
+\subsection{Positivity away from the middle}
+All allowed weights are even, so reversing $D_i$ gives
+$B_{n-j}=B_j$. We have already treated $j=0,1,2,3$. For $x=0,\pm t$
+write
+\[
+ q_j(x)=\frac{K_j((n-x)/2)}{\bin nj},\qquad
+ H_j=(a+c)\abs{q_j(t)}+b\abs{q_j(0)}.
+\]
+Since $q_j(-t)=(-1)^j q_j(t)$ and $K_j(0)=\bin nj$,
+we have $NB_j\ge\bin nj(1-H_j)$. We will start the induction with
+$H_4,H_5<1$. From \eqref{eq:P},
+\[
+\begin{aligned}
+ P_4(t)&=-2t^4+5t^2+6t, &P_4(0)&=3n(n-2),\\
+ P_5(t)&=6t^5-20t^4-15t^3+50t^2+24t, &P_5(0)&=0 .
+\end{aligned}
+\]
+To pass from $P_j$ to $q_j$, divide by $n(n-1)\cdots(n-j+1)$.
+For $t\ge16$, $n-3\ge7t^2/8$, so
+\[
+ \abs{q_4(t)}\le \frac{2(8/7)^4}{t^4}<\frac4{t^4},\qquad
+ \abs{q_4(0)}=\frac3{(n-1)(n-3)}\le\frac{3(8/7)^2}{t^4}<\frac4{t^4}.
+\]
+As $N\le t^4/4$ this gives $H_4<1$. For $t=8$, both $a+c$ and $b$
+increase with $N$. At their maximum $N=1024$, substitution gives
+$H_4=445/477<1$. For all $t\ge8$ we have $0<P_5(t)<6t^5$ and
+$n-4\ge3t^2/4$, so $\abs{q_5(t)}<6(4/3)^5/t^5<4/t^4$ and $H_5<1$.
+
+The recurrence in normalized form now gives
+\[
+ (n-j)q_{j+1}(x)=xq_j(x)-jq_{j-1}(x),\qquad
+ H_{j+1}\le\frac{tH_j+jH_{j-1}}{n-j}.
+\]
+Put $m=(n-t)/2$. For $5\le j\le m$ we have $t+j\le n-j$, so induction
+gives $H_j<1$ from $j=4$ through $m+1$.
+
+\subsection{The central coefficients}
+For $m\le j\le n/2$ use the factorization
+$D_{(n-x)/2}=(1-z^2)^{(n-\abs{x})/2}(1\pm z)^{\abs{x}}$ with the sign
+chosen according to $x$. The sum of absolute coefficient bounds and
+the largest binomial term give
+\[
+ \abs{K_j((n-x)/2)}\le 2^{(n+t)/2},\qquad
+ \bin nj\ge\bin nm\ge\bin{2m}m\ge\frac{2^{n-t}}{n-t+1}.
+\]
+In particular, for $x=0,\pm t$,
+\begin{equation}\label{eq:R}
+ N\abs{q_j(x)}\le R:=N(n-t+1)\,2^{-(n-3t)/2}
+     \le (1-1/t)^2<1.
+\end{equation}
+Indeed $n-t+1=(t-1)^2$, $N\le t^4/4$ and
+$6u-2\le2t\le(n-3t)/2$. The first inequality here starts with equality
+at $u=3$ and persists on doubling $t$, and the second uses $t\ge8$.
+Thus $H_j<1$ throughout the central range. By reflection every $B_j$
+is positive except at $1,2,n-2,n-1$, where it vanishes.
+
+Moreover, in this range the same estimates yield
+\[
+ B_j\ge\frac{\bin nj}{N}-2^{(n+t)/2}
+ \ge 2^{t^2/2}(R^{-1}-1)
+ > \frac{2^{t^2/2}}t\ge N.
+\]
+Here $R^{-1}-1>1/t$ by \eqref{eq:R}, and $t^2/2\ge5u-2$ for $u\ge3$.
+The central range and its reflection cover $W$, so $B_j\ge A_j$
+everywhere. The projective formal row is proved. In the unrestricted
+formal row, actual codes supply the lower dimensions, and the projective
+distributions supply the higher ones. A formal list with three positive
+frequencies still requires $N\ge4$. Together with \eqref{eq:B4} this
+completes Theorem~\ref{thm:main}.
+
+\sect{A second exclusion from divisibility}\label{sec:known}
+It is important to distinguish the admissibility list in \cite{K} from
+the separate divisibility results in that paper. We spell out the direct
+application of \cite[Lemma~3.1(iii), pp.~652 and 655]{K}, attributed
+there to Dodunekov, Guritman and Simonis \cite[Proposition~5]{D}.
+
+Again pass to a subcode of dimension $k=3u+1$, with $N=2t^3$, and
+put $\Delta=2^d=t/2$, $d=u-1$. The only allowed weight that is an
+odd multiple of $\Delta$ is $w_0$. For arbitrary columns, the second
+moment $n^2+t^2(a+c)=N(n+2p)$ from Lemma~\ref{lem:moment} gives
+\begin{equation}\label{eq:middle}
+ b=N-1-a-c=3t^2-2t-4tp.
+\end{equation}
+Let $T$ count words with weight divisible by $2\Delta$, including zero.
+Since $T=N-b>N-2^{k-d}=N-4t^2$, the cited lemma requires
+$T-(N-2^{k-d})$ to be a power of two. But
+\[
+ T-(N-4t^2)=2t(t/2+1+2p)
+\]
+has an odd factor at least five. If a full-length convention is used,
+delete the zero columns before applying the lemma. This leaves all
+weights and the dimension unchanged.
+
+\paragraph{A self-contained explanation.}
+Here is a short proof of the particular small-weight obstruction that
+suffices in this example. A nonzero Boolean function on $\F_2^\ell$ of
+algebraic degree at most $r\le\ell$ has weight at least $D=2^{\ell-r}$,
+and if it has weight below $3D/2$ then its weight is $D$.
+For the lower bound split into two parallel hyperplanes. When both
+restrictions are nonzero, add their inductive lower bounds. If one
+vanishes, the other has degree at most $r-1$, by factoring out the
+last variable after an affine change of coordinates. The cases $r=0$
+and $r=\ell$ are immediate.
+
+For the second assertion use induction, again with those two base cases.
+For $0<r<\ell$, a support of size below $3D/2$ misses a point. Take
+an affine subspace of largest dimension $s$ disjoint from the support.
+Every other parallel coset meets the support, since the union with that
+coset is an affine $(s+1)$-space. On this union the same factorization
+bounds the degree on the other coset by $r-1$. Thus each other coset
+contributes at least $2^{s-r+1}$ points, a trivial bound if $s<r-1$.
+If $\ell-s\ge2$ this gives a total at least
+\[
+ (2^{\ell-s}-1)2^{s-r+1}=2D(1-2^{s-\ell})\ge3D/2.
+\]
+Otherwise the support is in the opposite hyperplane. Reduce both $\ell$
+and $r$ by one, preserving $D$, and apply induction.
+
+Apply this fact to the function $\wt(vG)/\Delta\bmod 2$ of the $k$
+message bits $v$, with $G$ a generator matrix. For clarity, a parity on
+a set $I$ of bits, lifted to integers, is
+$(1-\prod_{i\in I}(1-2v_i))/2$. Its degree-$j$ coefficients are
+multiples of $2^{j-1}$ for $j\ge1$. The sum of these parities, the
+weight, takes values divisible by $\Delta$. All its multilinear
+coefficients are therefore divisible by $\Delta$ by inclusion-exclusion
+on the binary cube. After division and reduction modulo two the degree
+is at most $d+1=u$. The function has weight $b$ of \eqref{eq:middle}.
+As a nonnegative odd multiple of $2t$ this is positive, and it is less
+than $3t^2=3D/2$ for $D=2^{k-u}=2t^2$. Yet $b$ cannot equal $D$, a
+contradiction.
+
+\newpage
+\sect{Numerical instances and finite checks}\label{sec:checks}
+At $k=3u+1$ the formal projective frequencies and first positive dual
+coefficient after $B_0$ are
+\[
+ a=\frac{t(t-1)(2t-1)}2,\qquad b=3t^2-2t,\qquad c=a+t-1,\qquad
+ B_3=\frac{t(t-1)(t-2)}{12}.
+\]
+The final column $S$ below gives the expression in \eqref{eq:deficit} at
+$p=0$, evaluated on the formal data.
+\[
+\begin{array}{@{}rrrrrrrrr@{}}
+\hline
+ u& n& k &a&b&c&B_3&B_4&S\\
+\hline
+ 3&56&10&420&176&427&28&154&-110\\
+ 4&240&13&3720&736&3735&280&12180&-708\\
+ 5&992&16&31248&3008&31279&2480&534440&-4904\\
+ 6&4032&19&256032&12160&256095&20832&19654992&-36048\\
+ 7&16256&22&2072640&48896&2072767&170688&671742624&-275360\\
+\hline
+\end{array}
+\]
+\paragraph{Length 56.}
+The formal list at $k=10$ requires $Q=1540+6\cdot154
+=2464$, but \eqref{eq:gap} at $h=1$ requires $Q\ge2574$. In the
+divisibility argument $T=848$ exceeds $768$ by $80$. This is the row
+with weights $24,28,32$ recorded as open in \cite[Table~1, p.~654]{K}.
+At $k=9$ the frequencies are $(196,112,203)$, and an example appears
+in \cite[Appendix~A, p.~672]{K}. The distinction between a weight
+restriction and a minimum-distance restriction matters here. The
+$[56,10,24]$ code reported in \cite[p.~8]{S} also has a word of weight
+$56$. Its existence is consistent with Proposition~\ref{prop:upper}.
+
+\paragraph{Length 240.}
+At $u=4$ there are already two dimensions in the gap. At $k=12$
+the construction gives frequencies $(1800,480,1815)$. At $k=13$ the
+table shows the first failure of the pair inequality. At $k=14$ the
+formal frequencies are $(7560,1248,7575)$ and $B_4=3780$. For this
+projective distribution $Q$ would equal $28680+6\cdot3780=51360$,
+whereas \eqref{eq:gap} with $h=1$ requires $Q\ge53274$. At $k=15$
+the projective formula itself gives $B_4=-420$.
+
+\paragraph{Finite checks.}
+The accompanying Python program \texttt{check.py} uses integer arithmetic
+for $3\le u\le7$. It enumerates $2\,396\,672$ words of the full
+constructions in total and checks each prefix of generator rows of
+dimension $2u$ through $3u$. It evaluates all $266\,613$ dual entries
+of the $45$ formal projective distributions in the claimed intervals,
+including the checks $B_j\ge A_j$, and tests the first excluded dimension
+$k=4u-1$ using $B_4$. These finite calculations are
+reproducibility checks. The proofs apply to all $u\ge3$.
+
+In \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Finite Replays v1.0.0}, enter \texttt{components/spectrum} and run
+\texttt{python3 -IB check.py} with Python 3.10 or later.
+Compare the output with \texttt{check.txt}. The program uses only the standard library. It constructs
+$E$ by trial division of binary polynomials and expands the columns
+$(x,y,xy)$ in a binary basis. Taking the first $r$ bit positions of
+$xy$ corresponds to restricting $c$ in \eqref{eq:eval}, by
+nondegeneracy of the pairing. A single Gray code traversal includes the
+complete list of messages at each prefix. The dual coefficients are
+computed by the unnormalized Krawtchouk recurrence, cross-checked by
+direct binomial sums in every degree for $u=3,4$ and at both ends for
+larger $u$. The program also checks \eqref{eq:deficit} for every $p$
+consistent with $b\ge0$ in \eqref{eq:middle} in these examples.
+
+\newpage
+\sect{Scope of the Lean statements}
+The paired-moment package~\cite{P} uses the earlier sources
+in~\cite{dev}. Its comparison target is
+\texttt{ThreeWeight.General.Pairs.moments}. For each integer $h$ it
+gives an integer $Q$ satisfying the identity and inequality of
+Lemma~\ref{lem:moment} after clearing denominators. The equality
+determines $Q$ uniquely. The additional source module
+\texttt{ExactRange} in~\cite{range} targets two statements in the same namespace.
+The declaration \texttt{maximum} asserts that $3u$ is the greatest
+attained dimension under containment in $W$, with arbitrary columns.
+The declaration \texttt{spectrum} is an equivalence for each natural
+number $k$, imposing both projectivity and attainment of all three
+weights. Its right side is $2u<k\le3u$. Both quantify over natural
+$u,t,n$ with the stated parameter equalities. In this range the halves
+in the natural-number definitions are exact.
+
+The code space is a submodule of the space of functions from
+\texttt{Fin n} to \texttt{ZMod 2}. Weight counts the coordinates
+with nonzero value. The predicate \texttt{profile} tests every nonzero
+word, \texttt{distinct} imposes both conditions on the coordinate
+functionals, and \texttt{allThree} provides a word for each listed
+weight. The proof of the lower endpoint uses
+$\sum_{x\in C}(F(x)^2+tF(x))=Nn$. The zero word contributes
+$n^2+tn$, the other summands are nonnegative, and a word of weight
+$w_-$ gives a strictly positive summand. Thus $N>n+t=t^2$.
+
+These two targets cover the unrestricted maximum and the exact
+projective row. The other endpoints, all formal-distribution results
+and the alternative arguments are proved here on paper. A challenge
+file with placeholders specifies the targets separately from their
+proofs. This description concerns the source statements and makes no
+claim of an independent kernel replay or formal verification of the
+whole article.
+
+\paragraph{Contributions and use of AI.}
+Xiao Yichen set the research goals, made the project decisions and read the full manuscript.
+OpenAI Codex developed the mathematical arguments, checked the literature,
+worked on the Lean proofs, wrote and ran computational tests, and drafted
+the manuscript. The earlier software project~\cite{P} credits DeepSeek Flash
+and Xiaomi MiMo for investigations and checks across that project.
+
+\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}
+\bibitem{D}
+S.~Dodunekov, S.~Guritman and J.~Simonis.
+Some new results on the minimum length of binary linear codes of dimension
+nine. \emph{IEEE Transactions on Information Theory} \textbf{45}(7) (1999),
+2543--2546. \href{https://doi.org/10.1109/18.796403}{doi:10.1109/18.796403}.
+Cited via \cite[Lemma~3.1]{K}.
+
+\bibitem{K}
+M.~Kiermaier, S.~Kurz, P.~Sol\'e, M.~Stoll and A.~Wassermann.
+On strongly walk regular graphs, triple sum sets and their codes.
+\emph{Designs, Codes and Cryptography} \textbf{91}(2) (2023), 645--675.
+\href{https://doi.org/10.1007/s10623-022-01118-z}{doi:10.1007/s10623-022-01118-z}.
+
+\bibitem{S}
+S.~Kurz.
+Nodal surfaces in $\mathbb P^3$ and coding theory.
+\href{https://arxiv.org/abs/2505.17531v1}{arXiv:2505.17531v1} (2025).
+
+\bibitem{P}
+Ranbaixin.
+\emph{A paired fourth moment identity and integer bounds for binary codes}.
+Lean software, version \texttt{5.2.0-rc.a019feffa3}.
+The MIT license is listed in the
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment}{package at \texttt{b5d33504504a}}.
+
+\bibitem{dev}
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/a5aa0a1e43f9f11ff7c0df18ec023b8891d8a46a}{Earlier Lean development, commit \texttt{a5aa0a1e43f9}}.
+The upstream notice covers the original material in
+\texttt{CodeSpec.lean} and \texttt{Moments.lean}. This development
+grants no additional license.
+
+\bibitem{range}
+\emph{Sharp dimensions of binary codes of length t(t-1) with three allowed weights}.
+Lean software, version \texttt{5.5.0-rc.a5ee3b589a},
+\href{https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum}{commit \texttt{5b32b9dbdf92}}.
+\end{thebibliography}
+\end{document}
+

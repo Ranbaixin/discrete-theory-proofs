@@ -1,0 +1,1420 @@
+% Self-contained manuscript. Compile twice with Tectonic or pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[textwidth=160mm,top=27mm,bottom=28mm,includehead,headheight=15pt,headsep=5mm,includefoot,footskip=8mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{153C46}
+\definecolor{lake}{HTML}{006862}
+\hypersetup{colorlinks=true,linkcolor=lake,citecolor=lake,urlcolor=lake,
+pdfauthor={Xiao Yichen},
+pdftitle={State complexity of Fibonacci shifts and minimal linear representations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Fibonacci shifts}
+\fancyhead[R]{\small\sffamily\color{ink}State complexity and linear representations}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fr}[1]{\{#1\}}
+\title{State complexity of Fibonacci shifts and minimal linear representations}
+\author{Xiao Yichen}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+\noindent{\sffamily\color{lake}\textbf{AUTOMATA AND WORDS }\hfill PREPRINT}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink}State complexity of Fibonacci shifts\\[3pt]
+and minimal linear representations\par}
+\medskip
+\noindent\textit{\@author}\hfill{\small 1 January 2027}\par%
+}
+\makeatother
+% Preserve mathematical symbols when extracting text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+\fi
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let $N(s)$ denote the minimum number of states needed to generate
+the shift by $s$ of the Fibonacci word from most-significant-digit-first
+Zeckendorf inputs. We prove the digit formula of Korea Superintelligence
+Labs (Conjecture~6.4) for every $s\ge 2$. The two smaller values are
+$N(0)=2$ and $N(1)=3$. Our lower bound separates each required pair
+of prefixes by a suffix legal after both. We determine the distribution
+of $N(s)$ on full digit blocks and up to arbitrary cutoffs. The mean
+excess over digit length tends to $2+\phi$, where $\phi$ is the golden
+ratio. The accumulated shortfall divided by the final digit length
+has limit set $[2,3]$. The sequence $N$ is Fibonacci-regular.
+Its least linear dimension over the nonnegative integers is six on
+legal shift words and nine if illegal words must give zero. The same
+dimensions hold over commutative semirings distinguishing consecutive
+numerals. With both addition and multiplication capped at five, the
+dimensions are two and three.
+\end{abstract}
+
+\section{The question}
+Let $F_0=0$, $F_1=1$, $F_{j+2}=F_{j+1}+F_j$. Read binary digits from the
+most significant end with weights $F_2,F_3,\ldots$ from the right. A legal
+word has no consecutive ones. Leading zeros are allowed and the empty word
+represents zero. Denote the value of a legal word $w$ by $[w]_F$.
+Let $f=01001010\cdots$ be the fixed point of
+$0\mapsto 01$, $1\mapsto0$. Write $N(s)$ for the least number of states of
+a deterministic automaton with output which on every legal input of value
+$i$ returns $f(i+s)$. It must have a defined run on every legal word.
+On other inputs no condition is imposed. Our upper construction can leave
+illegal transitions undefined. The same count holds if illegal inputs must
+fail and we count only live states, or if transitions are total and illegal
+inputs may have arbitrary outputs.
+
+Moradi, Popoli, Shallit and Vukusic~\cite{mpsv} give an interval
+construction of logarithmic size in this reading order and an exact
+count in the opposite order for shifts at least five. These are
+Theorems 3 and 2 in the arXiv v1 PDF, respectively
+(Theorems 4.1 and 3.2 in the \href{https://arxiv.org/html/2603.18858v1}{HTML version}).
+Korea Superintelligence Labs~\cite[Theorems 5.1 and 6.1, pp.~5 and~7]{ksl} determine
+the minimum at 112 shifts and give a digit formula for the 110 of
+these shifts that are at least two. They propose it in general in
+Conjecture~6.4 (p.~7) and argue the upper bound in Remark~6.5 (p.~8).
+Outside the formal proof, Remark~6.3 reports common legal separation
+for $2\le s\le4000$ and construction, reachability and refinement
+checks for $2\le s\le20000$. We prove the lower bound for all $s$,
+even if a competing machine processes illegal words arbitrarily. A suffix that makes just one of the inputs illegal
+cannot by itself separate two prefixes in this model.
+
+\begin{theorem}\label{main}
+We have $N(0)=2$ and $N(1)=3$. For $s\ge2$ let $k$ be the length of its
+Zeckendorf expansion without padding and put $S_k=F_{k+2}-1$. Write
+$\nu(d)$ for the smallest Fibonacci index present in the expansion of
+$d>0$, with indices starting at 2. Set $\nu(0)=k$ within this block. Then
+\[
+             \boxed{\,N(s)=k+\nu(S_k-s)\,}.
+\]
+\end{theorem}
+For example, the five-digit block ends at $12$. At $s=10$ the deficit
+is $2=F_3$, so eight states suffice and are necessary. The full block
+illustrates the oscillation and the convention at zero.
+\[
+\begin{array}{c|rrrrr}
+s&8&9&10&11&12\\
+S_5-s&4&3&2&1&0\\
+N(s)-5&2&4&3&2&5\\ \hline
+N(s)&7&9&8&7&10
+\end{array}
+\]
+Our interval proof gives a count by two finite orbits. Converting this
+count to digits leads both to an explicit distribution and to linear
+representations of $N$. The distribution also explains how terminating
+a sample inside a block affects the mean and each tail. In the linear
+problem the input encodes the \emph{shift} $s$, whereas a generator
+counted by $N(s)$ reads the \emph{position} $i$. The distinction
+between legal input and zero extension changes the minimum dimension
+of a linear representation, even though restricting the generator's
+domain to legal positions leaves the minimum state count unchanged.
+
+Moradi, Rampersad and Shallit~\cite[Theorem~13]{mrs} give a window
+upper bound for shifts of general Fibonacci-automatic sequences.
+For each fixed alphabet size $m\ge2$,
+He~\cite[Section~3, p.~5]{he} computes the exact live-state count
+by factor signatures, requiring illegal position words to fail.
+At $m=2$ the substitution is $0\mapsto01$, $1\mapsto0$, the weights
+are $F_{j+2}$ for $j\ge0$, and $11$ is forbidden. In that model
+appending $1$ distinguishes the two phases by legality alone.
+Our lower bound uses only suffixes legal after both prefixes.
+It applies even when illegal inputs are unconstrained. The interval
+construction attains the bound with rejection, so the two minima
+agree without identifying the two partitions.
+
+\paragraph{Conventions and scope.}
+In \cite[Section~2, Definition~2.1 and Conjecture~6.4]{ksl} the symbols
+$c,\mathrm{sc}(c),|(c)_F|$ correspond to $s,N(s),k$ here.
+Both conventions assign $F_2=1$ to the rightmost digit and allow
+arbitrary leading zeros on position inputs. The length $k$ always
+refers to the unpadded shift. A deficit of zero receives $k$. In the \texttt{FibShift} development F1 of Section~\ref{sec:formal},
+digits are stored units first, but a run on a list first processes the
+tail. The convention of reading from the most significant end is thus
+unchanged. Our theorem and the linear representations answer questions
+(1) and (3) of \cite[Section 8]{ksl}. We prove consistency for our
+rotation cuts directly. No assertion about literal identity with each
+earlier partition or about Tribonacci shifts is required.
+
+\section{Digits act on a rotation}
+Set $\beta=(\sqrt5-1)/2$, $\alpha=\beta^2=1-\beta$ and $\phi=1/\beta$.
+Use $x_i=\fr{(i+1)\alpha}$ and $t_m=\fr{m\beta}$ for $i\ge0$, $m\ge1$.
+Braces denote fractional parts and $[P]$ is one or zero according as $P$ is true or false. The $x_i$ are dense by irrational rotation.
+Equality with $t_m$ would make $(i+1+m)\beta$ integral. Write
+$I_0=(0,\beta)$ and $I_1=(\beta,1)$.
+
+This coordinate translates the interval model of Korea Superintelligence
+Labs~\cite[Section~3.1, Theorem~3.1 and Corollary~3.2]{ksl}.
+For a legal word $w$ of value $i$, their coordinate $\varepsilon(w)$
+satisfies $x_i=\varepsilon(w)+\alpha$: the two sides lie in $(0,1)$
+and agree modulo one since $\alpha=2-\phi$ and
+$\varepsilon(w)\equiv-i\phi\pmod 1$.
+Thus $H_b(x)=T_b(x-\alpha)+\alpha$ for their digit maps $T_b$.
+We derive the rules below to fix conventions. For each shift and each
+pair of distinct cells, we construct a separating suffix legal from both.
+
+\begin{lemma}
+The output $f(i)$ is $[x_i>\beta]$. Appending a zero induces
+$H_0(x)=\beta(1-x)$ on both phases. Appending a one is legal precisely
+on $I_0$ and induces $H_1(x)=H_0(x)+\alpha$ there.
+\end{lemma}
+\begin{proof}
+For $a_i=[x_i>\beta]$ the sum of the first $i$ letters is
+$\lfloor(i+1)\alpha\rfloor$, by telescoping successive floors. The substituted
+prefix therefore has length $B(i)=2i-\lfloor(i+1)\alpha\rfloor$.
+As $(B(i)+1)\alpha=(i+1)\beta-\alpha+\alpha x_i$,
+we get $x_{B(i)}=\beta(1-x_i)\in I_0$. A second letter occurs precisely
+when $a_i=0$, with coordinate $H_1(x_i)\in I_1$. Thus $a$ is fixed by the
+substitution, and starts in zero, so $a=f$.
+
+List legal words of a fixed width in lexicographic order. Their ranks
+starting at zero equal their values, since a one with $r$ places left skips
+the subtree beginning with zero of size $F_{r+2}$. These sizes follow by
+splitting into words beginning with zero or with $10$, starting with
+$1,2$ for lengths $0,1$. The last-bit labels, with label zero on the empty
+word, expand under the substitution when children are appended. Hence they
+form a prefix of $f$. The children of rank $i$ have ranks $B(i)$ and,
+when present, $B(i)+1$. This proves the digit rules at every width and
+gives a legal word for every $i$.
+\end{proof}
+
+\section{An interval automaton with no mergeable pair}
+For $s\ge1$ the shifted output is one on the open circular arc from
+$t_{s+1}$ to $t_s$ in increasing order modulo one. Indeed
+$x_{i+s}=\fr{x_i-s\beta}$. The two complementary arcs have lengths $\alpha,\beta$.
+Put
+\[
+ \rho(m)=1+\lfloor(m-1)\beta\rfloor,\qquad
+ A_s=\{\rho^j(s),\rho^j(s+1):j\ge0\}.
+\]
+Every orbit ends at $1$ since $1\le \rho(m)<m$ for $m>1$.
+For cuts, extend the affine formula for $H_0$ to all of $(0,1)$,
+including $\beta$. In particular $H_0(\beta)=t_2$. This is a convention
+for computing boundaries only. No legal prefix lies on a cut.
+For $m>1$ there is a unique inverse branch at $t_m$ with preimage
+$t_{\rho(m)}$. To see this, write $m\beta=a+y$ where $a$ is integral,
+$0<y<1$. If $y<\beta$, then $1-y/\beta=1-m+a/\beta$ has fractional
+part $\fr{a\beta}$ and $\rho(m)=a$. If $y>\beta$, then
+$(1-y)/\beta=(1+a)/\beta-m$ has fractional part $\fr{(a+1)\beta}$ and
+$\rho(m)=a+1$. The two images are $I_0,I_1$ and $t_1$ is their boundary.
+
+Cut $(0,1)$ at the $t_m$ for $m\in A_s$. Each open cell has constant
+output and constant digit permissions. A legal digit sends it into a
+single cell, since crossing a cut would put the inverse cut inside the
+original cell. These cells with start cell containing $x_0$ give a
+correct automaton. Density implies reachability of every cell.
+
+For the common legal continuation criterion see also~\cite[Theorem~4.1]{ksl}.
+The next lemma constructs such continuations for the cells above.
+\begin{lemma}\label{sep}
+Any two distinct cells have a separating suffix legal from both.
+\end{lemma}
+\begin{proof}
+First take points of two different cells in one phase. Suppose a cut
+$t_m$ between them has $m>1$ and occurs at positive inverse depth $h$
+from either output endpoint. Reverse those $h$ inverse steps to obtain
+a suffix. All indices on that chain exceed one. Inductively the image of the starting
+phase contains the current cut and lies in its phase. The prescribed
+digit is legal throughout this image and maps it into the phase
+containing the next cut, with that cut still interior. The affine image of the starting phase has length at most $\beta^{h+1}\le\alpha$.
+It contains the selected endpoint in its interior, so cannot contain the
+other there. The two images straddle the selected endpoint, as required.
+
+If the points straddle just one output endpoint, the empty word works.
+The only remaining same-phase possibility is to straddle both endpoints.
+The phase $I_1$ has length $\alpha$, so this can occur only in $I_0$.
+Adding $\beta$ to $t_s$ must wrap around modulo one for
+$t_{s+1}$ also to lie in $I_0$. Hence $\alpha<t_s<\beta$ and
+\[
+       t_{s+1}=t_s-\alpha <\beta-\alpha=t_2<\alpha<t_s .
+\]
+Here $s\ge4$ since $t_1=\beta$, $t_2<\alpha$ and $t_3=3\beta-1>\beta$. Since $2\le \rho(m)<m$ for $m\ge3$, the cut $t_2$ occurs at
+positive depth. The first argument applies to it.
+
+Finally suppose the points are in different phases. Every $A_s$ contains
+$2$, since $s+1\ge2$ and its orbit reaches $2$ before $1$. Append a zero.
+This is legal from both points. Their images lie in $I_0$ on opposite
+sides of $H_0(\beta)=\beta-\alpha=t_2$. They are therefore in different
+cells of one phase, already treated. This last step uses no illegal input.
+\end{proof}
+Choose a legal prefix reaching each cell. Two such prefixes reaching
+the same state of a competing machine would give identical outputs after
+every common legal suffix. Lemma~\ref{sep} thus proves
+$N(s)=1+|A_s|$. For $s=0$ the phases alone suffice and give different
+outputs. For $s=1$ the cuts are $t_1,t_2$.
+
+The chosen prefixes exhaust the states of any correct machine with
+exactly $N(s)$ states. For $s\ge2$, taking the size count in
+\cite[Remark~6.5]{ksl} as given, the same prefixes therefore witness
+reachability and pairwise separation for the machine counted there
+once the count in Section~4 is established.
+
+\section{Counting the cells}
+Put $T(x)=\lfloor\beta x\rfloor$ on nonnegative integers and
+$M(y)=\lceil\phi y\rceil$ for positive integers. Thus $M(y)$ is the
+least $x$ with $T(x)\ge y$ and $T(M(y))=y$. Denote the number of
+positive terms of the $T$-orbit of $s$ by $h(s)$. Subtracting one from
+each index in $A_s$ gives the union of the orbits starting at $s,s-1$.
+
+\begin{lemma}\label{count}
+For $s\ge1$ put $e(s)=\#\{j\ge0:\exists y\ge3,\ s=M^j(y)\}$.
+Then $N(s)=2+h(s)+e(s)$.
+\end{lemma}
+\begin{proof}
+The orbit of $s$ contributes $h(s)+1$ entries including zero. At each
+depth $j$, $T^j(s-1)$ is either $y=T^j(s)$ or $y-1$, since successive
+inputs differ by at most one after each iteration. The latter case
+with $y>0$ occurs exactly at the first input reaching $y$ at that
+depth, namely $M^j(y)$. When $y\in\{1,2\}$, the value $y-1$ is already
+the next term of the first orbit. For $y\ge3$, $T(y)\le y-2$, so this
+extra term falls strictly between consecutive terms. These gaps are
+disjoint. This counts precisely $e(s)$ extra cuts.
+\end{proof}
+
+Let $J(d)$ raise by one each index in the Zeckendorf expansion of $d$,
+with $J(0)=0$. We use $S_k=F_{k+2}-1$, including $S_1=1$.
+\begin{lemma}\label{digit}
+For $k\ge2$ and $0\le d<F_{k-1}$,
+\[
+                 M(S_{k-1}-d)=S_k-J(d).
+\]
+\end{lemma}
+\begin{proof}
+Put $\psi=-\beta$ and let $D$ be the set of indices in $d$. The identity
+$\phi F_i=F_{i+1}-\psi^i$ gives
+\[
+ \phi(S_{k-1}-d)=F_{k+2}-J(d)-\phi+
+                  \sum_{i\in D}\psi^i-\psi^{k+1}.
+\]
+For $k=2$ the identity follows from $M(1)=2$. For $k\ge3$ every index in $D$ lies between $2$ and $k-2$. The last two terms
+together lie strictly between $-\beta^2$ and $\beta$. Indeed, summing
+even powers starting at two gives $\beta$, and summing odd powers
+starting at three gives $-\beta^2$. Each omitted tail contains a term
+of magnitude at least $\beta^{k}$, more than the final correction
+$\beta^{k+1}$. Thus the offset from the integer lies strictly between
+$-2$ and $-1$. Taking ceilings gives the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Taking $d=0$ gives $S_k=M^{k-1}(1)$, so the first integer of height
+$k$ is $S_k$. At $s=S_k$ we have $h(s)=k$ and $e(s)=k-2$ for $k\ge2$,
+since the successive inverse values in the $M$ chain end in
+$S_2=2,S_1=1$. This gives $2k$.
+
+Otherwise $F_{k+1}\le s<S_k$, so $k\ge3$, $h(s)=k-1$ and
+$0<d=S_k-s<F_k$. An $M$-preimage of $s$ must have length $k-1$.
+Indeed $M(S_{k-2})=S_{k-1}$ and
+$M(F_{k+1})\ge F_{k+2}$ by $\phi F_{k+1}=F_{k+2}-\psi^{k+1}$.
+By Lemma~\ref{digit}, a preimage exists exactly when $\nu(d)\ge3$.
+Indeed $d$ is in the image of $J$ exactly when its expansion has no
+$F_2$ term. Decreasing the indices preserves their gaps and gives the deficit from
+$S_{k-1}$, which is less than $F_{k-1}$. This can be done precisely
+$\nu(d)-2$ times. Even the final preimage has length
+$k-\nu(d)+2\ge3$, so its value is at least three. Counting depth
+zero gives $e(s)=\nu(d)-1$. Lemma~\ref{count} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{distribution}
+For each $k\ge2$ consider the entire block $F_{k+1}\le s<F_{k+2}$.
+For $2\le j\le k$ exactly $F_{k-j+2}$ shifts have at least $k+j$
+states. There is one shift with $2k$ states, namely $S_k$. For $2\le j<k$
+the number of shifts with $k+j$ states is $F_{k-j}$. There are no
+other counts. The minimum is $k+2$ and the maximum is $2k$.
+The mean over this block is
+\[
+    \frac{1}{F_k}\sum_{s=F_{k+1}}^{F_{k+2}-1}N(s)
+        = k+2+\frac{F_{k+1}-2}{F_k}.
+\]
+\end{corollary}
+\begin{proof}
+The deficits run through $0,\ldots,F_k-1$. The zero deficit gives
+$2k$ states. For a positive deficit with least index $j$, the bit at
+$j$ is one and the bit at $j+1$, if present, is zero. For $j\le k-2$
+the remaining $k-j-2$ positions allow $F_{k-j}$ strings without
+consecutive ones. For $j=k-1$ there is one choice, equal to $F_1$.
+For $k=2$ the block consists only of $s=2$, with four states.
+
+For a direct tail count, put $D_s=N(s)-k$. For $2\le j\le k$,
+the condition $D_s\ge j$ means that the deficit uses only indices
+$j,\ldots,k-1$, allowing the all-zero word. There are $F_{k-j+2}$
+such words, including just one when $j=k$. Since $D_s\ge2$,
+\[
+ \sum_{s=F_{k+1}}^{F_{k+2}-1}D_s
+    = 2F_k+\sum_{j=3}^{k}F_{k-j+2}
+    = 2F_k+F_{k+1}-2.
+\]
+The sum over $j$ is empty for $k=2$. Dividing by $F_k$ proves the mean.
+\end{proof}
+
+Korea Superintelligence Labs~\cite[Remark~6.7]{ksl} report empirical
+frequencies and a mean excess for $2\le s\le 20000$. On complete
+blocks the proportion with $D_s=j$ tends to $\phi^{-j}$ for each
+fixed $j\ge2$, by $F_{k-j}/F_k\to\phi^{-j}$. The mean excess tends
+to $2+\phi$ by Corollary~\ref{distribution}.
+
+\section{The mean up to an arbitrary shift}\label{sec:prefix-mean}
+
+Let $k(s)$ be the number of Zeckendorf digits of $s$ without padding.
+For $s\ge2$ write $D_s=N(s)-k(s)$. The last block of a sample
+$2\le s\le X$ can be incomplete. We give the exact correction and
+determine its full range of oscillation. We then find sharp bounds for
+the difference between each upper tail count and its limiting
+proportion times the sample size.
+
+Griffiths~\cite[Lemma~3.1]{griffiths} groups positive integers
+with a prescribed smallest summand by their largest summand.
+Summing these groups and including the one-term expansion gives
+the positive-deficit count in Corollary~\ref{distribution}.
+Dekking~\cite[Theorem~2 and Section~2.9]{dekking} describes
+fixed low-digit blocks by generalized Beatty sequences and gives
+their densities. We use the case of a suffix of zeros.
+Theorem~\ref{main} turns these digit counts into counts of actual
+minimum state numbers. The reversal of the deficit within each block
+and the convention at deficit zero both affect the correction.
+
+Let $I(y)$ be the set of indices in the Zeckendorf expansion of $y$
+and put $w(y)=|I(y)|$, including $w(0)=0$. For an integer $X\ge2$ set
+\[
+ K=k(X),\qquad a=F_{K+2}-1-X,\qquad
+ H_j(X)=\#\{s:2\le s\le X,\ D_s\ge j\}.
+\]
+Thus $0\le a<F_K$. Write $\psi=-1/\phi$ and
+$\{x\}=x-\lfloor x\rfloor$.
+
+\begin{theorem}\label{thm:prefix-mean}
+For each integer $2\le j\le K$,
+\[
+ H_j(X)=F_{K-j+4}-2-C_{j-2}(a),\qquad
+ C_v(a)=
+ \begin{cases}
+ 0 & a=0,\\
+ 1+\displaystyle\sum_{\substack{i\in I(a-1)\\i\ge v+2}} F_{i-v}
+     & a>0.
+ \end{cases}
+\]
+For $j>K$ the count is zero. Define the accumulated shortfall
+\[
+ R(X)=(2+\phi)(X-1)-\sum_{s=2}^{X}D_s.
+\]
+Then
+\[
+ R(X)=
+ \begin{cases}
+ 2K+1-2\phi-\psi^{K+2} & a=0,\\
+ 3K-2w(a-1)-2-2\phi-\{a/\phi\}-\psi^{K+2} & a>0.
+ \end{cases}
+\]
+Within each block $K\ge3$, the possible values of $w(a-1)$ for
+$a>0$ are precisely the integers $h\ge0$ with $2h+2\le K$.
+The set of subsequential limits of $R(X)/K$ as $X\to\infty$
+is exactly $[2,3]$.
+\end{theorem}
+
+\begin{proof}
+Let $J_v(n)$ be obtained by appending $v$ zeros to the expansion of
+$n$, so $J_0(n)=n$ and $J_1(n)=J(n)$. The rank of the zero child in
+the tree of legal words, computed above, is
+$J(n)=2n-\lfloor(n+1)\alpha\rfloor=n+\lfloor(n+1)/\phi\rfloor$.
+The Fibonacci recurrence on each summand gives
+$J_{v+2}(n)=J_{v+1}(n)+J_v(n)$. In particular
+\begin{equation}\label{eq:prefix-J}
+ J_v(n)=F_{v+1}n+F_v\lfloor(n+1)/\phi\rfloor.
+\end{equation}
+Since $J(n)+1=\lfloor(n+1)\phi\rfloor$, iteration yields
+$J_v(n)=\mathcal A^{\circ v}(n+1)-1$ for
+$\mathcal A(n)=\lfloor n\phi\rfloor$. This is the all-zero suffix in
+\cite[Theorem~2]{dekking}, with our indexing starting at $n=0$.
+
+Through the end of block $K$, Corollary~\ref{distribution} gives
+$\sum_{k=j}^{K}F_{k-j+2}=F_{K-j+4}-2$ shifts with $D_s\ge j$.
+Stopping at $X$ removes the deficits $0,\ldots,a-1$ from the last
+block. For $v=j-2$, exactly the deficits of the form $J_v(n)$ meet
+the tail condition. Hence the number removed is
+$C_v(a)=\#\{n\ge0:J_v(n)<a\}$. For $a>0$, delete the last $v$ digits
+of $a-1$, padding on the left if necessary. The remaining prefix has
+value $b=\sum_{i\in I(a-1),\,i\ge v+2}F_{i-v}$. Appending zeros is
+always legal and is the least completion of that prefix. The ordering
+of legal words by value agrees with lexicographic order at a common
+width. Consequently $J_v(b)\le a-1<J_v(b+1)$, proving $C_v(a)=b+1$.
+The case $a=0$ removes nothing.
+
+Since each $D_s$ is at least two, we sum $H_j(X)$ over $3\le j\le K$
+and add $2(X-1)$. Using $\sum_{i=4}^{K+1}F_i=F_{K+3}-5$ gives
+\begin{equation}\label{eq:prefix-total}
+ \sum_{s=2}^X D_s =
+ 2(X-1)+F_{K+3}-2K-1-\sum_{v=1}^{K-2}C_v(a).
+\end{equation}
+When $a>0$, every index of $a-1$ is at most $K-1$. Its contribution
+at index $i$ to the sum of the deleted prefix values is
+$\sum_{v=1}^{i-2}F_{i-v}=F_{i+1}-2$. Therefore
+\begin{equation}\label{eq:prefix-correction}
+ \sum_{v=1}^{K-2} C_v(a)=K-2+J(a-1)-2w(a-1)\qquad(a>0).
+\end{equation}
+For $a=0$ the sum is zero. Substitute
+$J(a-1)=\phi a-1-\{a/\phi\}$ when $a>0$, together with
+$X-1=F_{K+2}-2-a$ and $F_{K+3}-\phi F_{K+2}=\psi^{K+2}$.
+This gives both formulas for $R(X)$. For $K=2$ the sums over $v$
+are empty and the complete block consists of the single shift $2$, giving $R(2)=\phi$.
+
+For $a>0$ and $h=w(a-1)$, the $i$th smallest index is at least
+$2i$, as consecutive indices are forbidden. Thus
+\[
+   a-1\ge F_2+F_4+\cdots+F_{2h}=F_{2h+1}-1
+\]
+with empty sum for $h=0$. Since $a<F_K$, we have $2h+2\le K$.
+Conversely, for $K\ge3$ and $2h+2\le K$, take $a=F_{2h+1}$.
+Then $1\le a<F_K$ and the displayed inequality is an equality,
+so $w(a-1)=h$.
+
+This confines all limits of $R(X)/K$ to $[2,3]$.
+For any $c\in[2,3]$ take $h=\lfloor(3-c)(K-2)/2\rfloor$,
+$a=F_{2h+1}$ and $X=F_{K+2}-1-a$.
+The second formula gives $R(X)/K\to c$.
+\end{proof}
+
+For the sample of \cite[Remark~6.7]{ksl}, $X=20000$ gives $K=21$,
+$a=8656$, $w(a-1)=5$ and $J(a-1)=14004$. Equations
+\eqref{eq:prefix-total} and \eqref{eq:prefix-correction} give
+$\sum_{s=2}^{20000}D_s=72310$, so the mean is $72310/19999$.
+
+\subsection{Sharp errors for the upper tails}
+
+For an integer $j\ge3$ define the error
+\[
+  E_j(X)=(X-1)\beta^{j-2}-H_j(X).
+\]
+For fixed $j$ the complete block tail proportion tends to
+$\beta^{j-2}$ by Corollary~\ref{distribution}. The error in the count stays
+bounded as the sample grows, even if the threshold varies with $X$.
+
+\begin{theorem}\label{thm:prefix-tail}
+Let $v=j-2$, $L=\phi^v$, and put
+\[
+  \ell_v=2-\frac{2+\beta F_v}{L},\qquad
+  b_v=3-\frac{3-\beta^2 F_v}{L}.
+\]
+For $3\le j\le K$ one has $\ell_v<E_j(X)<b_v$.
+For fixed $j\ge3$ the set of subsequential limits of $E_j(X)$ as
+$X\to\infty$ is exactly $[\ell_v,b_v]$.
+\end{theorem}
+
+\begin{proof}
+Put $u=K-j+4\ge4$, $f=F_v$, $g=F_{v+1}$, so $L=g+\beta f$.
+Let $C=C_v(a)$, $h=J_v(C)-a$ and $x=\{(C+1)\beta\}$.
+As $J_v(F_{u-2})=F_K>a$, one has $0\le C\le F_{u-2}$.
+For $C>0$ the inequalities $J_v(C-1)<a\le J_v(C)$ give
+\begin{equation}\label{eq:prefix-step}
+  0\le h<J_v(C)-J_v(C-1)=g+f[x<\beta].
+\end{equation}
+The equality holds for every $C>0$ since
+$\lfloor(C+1)\beta\rfloor-\lfloor C\beta\rfloor=[x<\beta]$. For $C=0$ we have $a=h=0$, $x=\beta$,
+so $0\le h<g$ still holds. The identity
+$F_{u+v}=L F_u+\psi^u f$ follows from Binet's formula.
+Theorem~\ref{thm:prefix-mean} and \eqref{eq:prefix-J} now give
+\begin{align}
+  L E_j(X)&=2(L-1)+\psi^u f+LC-a,\notag\\
+  L(E_j(X)-\ell_v)&=h+f(x+\psi^u).
+       \label{eq:prefix-gap}
+\end{align}
+
+We first control the small signed correction in \eqref{eq:prefix-gap}.
+For integers $p,q$ with $1\le q\le F_{u-1}$ one has
+$|q\beta-p|>\beta^u$. Otherwise, taking the product with the conjugate
+would give
+\[
+  1\le |(q\beta-p)(-q\phi-p)|
+    \le \beta^u(\sqrt5 F_{u-1}+\beta^u)
+    \le \sqrt5\,\beta^2+\beta^8<1.
+\]
+Here the product is a nonzero integer and $F_{u-1}\le\phi^{u-2}$.
+Since $u\ge4$, we have $C+1\le F_{u-2}+1\le F_{u-1}$.
+Apply the estimate with $q=C+1$ and the two integers
+bracketing $q\beta$. This yields $0<x+\psi^u<1$. When $x<\beta$,
+we have $C>0$. Taking $q=C$ gives $\beta-x=\lceil C\beta\rceil-C\beta>\beta^u$,
+so $x+\psi^u<\beta$.
+
+If $h<g$ then the right side of \eqref{eq:prefix-gap} is less than
+$g-1+f$. If $h\ge g$, equation~\eqref{eq:prefix-step} gives
+$x<\beta$ and $h\le g+f-1$. In both cases
+\[
+  0<h+f(x+\psi^u)<g+f-1+\beta f=L(b_v-\ell_v).
+\]
+
+Fix $v$ and an integer $0\le h<g$. Since $\beta$ is irrational, $x$
+can approach any point of $[0,1]$ along a subsequence $C\to\infty$.
+Put $a=J_v(C)-h$ and choose increasing $K\ge j$ with $F_K>a$.
+Eventually $a>0$, so $X=F_{K+2}-1-a$ lies in block $K$.
+The step in \eqref{eq:prefix-step} is at least $g>h$, whence
+$J_v(C-1)<a\le J_v(C)$ and $C_v(a)=C$. As $\psi^u\to0$, the scaled
+gap has every limit in $[h,h+f]$. These intervals cover $[0,g+f-1]$
+since $f\ge1$. For $h=g+f-1$, restrict $x$ to $(0,\beta)$. The step
+is $g+f>h$, so again $C_v(a)=C$. Density gives the remaining interval
+$[g+f-1,g+f-1+\beta f]$.
+\end{proof}
+
+Explicit sequences approach both endpoints. For $r\ge3$ take
+$K=r+v+1$ and
+\[
+  a=J_v(F_r-1)+[r\text{ is even}].
+\]
+Then $1\le a\le J_v(F_r)=F_{r+v}<F_K$. For odd $r$ we have
+$C=F_r-1$, $h=0$ and $x=\beta^r$, since $F_r\beta=F_{r-1}-\psi^r$.
+For even $r$ we have $C=F_r$, $x=\beta-\beta^r$ and $h=g+f-1$
+by \eqref{eq:prefix-step}. Here $f,g$ have the meanings used in the
+proof. In either case $u=r+3$, and \eqref{eq:prefix-gap} bounds
+the distance to the corresponding endpoint by
+$(f/L)(1+\beta^3)\beta^r<\beta^r$ since $f/L\le\beta$.
+
+\begin{corollary}\label{cor:prefix-tail}
+For $3\le j\le K$,
+\[
+ \beta^2<E_j(X)<3+\frac{\beta^2}{\sqrt5}.
+\]
+Allowing $j$ to vary in that range gives the whole closed interval
+between these bounds as subsequential limits. Allowing all $j\ge3$
+extends the interval down to zero. Every $E_j(X)$ is strictly positive.
+The mean of $D_s$ over $2\le s\le X$ is strictly below $2+\phi$,
+with shortfall of order $(\log X)/X$ as $X\to\infty$.
+\end{corollary}
+
+\begin{proof}
+We have $1/L\le\beta$ and $F_v/L\le\beta$, so
+$\ell_v\ge2-2\beta-\beta^2=\beta^2$. By Binet's formula,
+\[
+ b_v=3+\frac{\beta^2}{\sqrt5}
+          -\frac{3+\beta^2\psi^v/\sqrt5}{L}.
+\]
+Thus $b_v$ approaches the asserted upper bound from below.
+For $v=1,2$ the intervals of Theorem~\ref{thm:prefix-tail} are
+$[\beta^2,1+\beta^2]$ and $[1,2]$. For $v\ge3$ each contains $2$,
+since $\phi^v>3$. They cover every point up to the upper bound,
+which is itself a limit by taking even $r\to\infty$ and $v=r$
+in the explicit construction.
+
+For $j>K$, we have $0<E_j(X)=(X-1)\beta^{j-2}<
+F_{K+2}\beta^{K-1}\le\phi^2$. For fixed $t=j-K\ge1$, letting $X$
+traverse the block gives a grid of spacing $\beta^{K+t-2}\to0$
+with limiting endpoints
+$\phi^{3-t}/\sqrt5$ and $\phi^{4-t}/\sqrt5$. The intervals for
+successive $t$ meet, and $t\to\infty$ gives zero. Their union
+overlaps the preceding interval, since $\phi^3/\sqrt5>\beta^2$.
+
+Finally $\sum_{j=3}^\infty\beta^{j-2}=\phi$, so
+$\sum_{j=3}^\infty E_j(X)=R(X)>0$. The order of $R(X)/(X-1)$
+follows from Theorem~\ref{thm:prefix-mean} and
+$K=\log_\phi X+O(1)$.
+\end{proof}
+
+\section{Ten nonnegative coordinates}
+We now read the digits of the \emph{shift}, while the automata counted
+by $N$ read the digits of a position. The construction below leads to
+two minimal representations. We use Fibonacci-regularity in the
+linear sense of a recognizable series on binary words, assigning zero
+to words with consecutive ones as in~\cite[p.~2]{dmss}.
+Our columns update on the left. Transposing the entire product gives
+the usual row convention in reading order. The ten coordinates below
+only handle legal words. The nine-coordinate construction in
+Section~\ref{sec:nine} gives the zero extension and thus
+an affirmative answer to Question~3 of \cite[Section 8]{ksl}.
+
+\begin{theorem}\label{regular}
+There are two fixed $10\times10$ matrices $M_0,M_1$, a column $v$ and
+a row $t$, all over $\mathbb N$, such that for every legal representation
+$b_1\cdots b_r$ of $s$, including arbitrary leading zeros,
+\[
+                 N(s)=t M_{b_r}\cdots M_{b_1} v .
+\]
+\end{theorem}
+\begin{proof}
+Let $U(s)$ be the orbit under $T$, including zero, and write
+$P=|U(s)|$, $Q=|U(s-1)|$ for $s>0$. The first two cuts in a union
+can be removed explicitly. For $n\ge3$,
+\begin{equation}\label{two}
+ N(n)=3+|U(T(n))\cup U(T(n-1))|,
+\end{equation}
+since $T(n)\le n-2$ and $T(n-1)<n-1$.
+Classify a positive shift as $E$ or $O$ according as its expansion has
+an even or odd number of trailing zeros. Equivalently $x_s>\alpha$ or
+$x_s<\alpha$. Indeed $H_1$ takes values above $\beta$, whereas $H_0$
+is decreasing with fixed point $\alpha$. Leading zeros fix $x_0=\alpha$.
+
+Write $J=J(s)$ for the value after appending zero. The identity
+$J=B(s)=s+\lfloor(s+1)\beta\rfloor$ gives
+\[
+           \beta J=s+\beta(x_s-\alpha).
+\]
+Thus $T(J-1)=s-1$, $T(J+1)=s$, and $T(J)$ is $s$ in class $E$ and
+$s-1$ in class $O$. Indeed $-1<\beta(x_s-\alpha-1)<0$ and
+$0<\beta(x_s-\alpha+1)<1$, since $0<x_s<1$,
+$\beta(1+\alpha)<1$ and $\beta(2-\alpha)=1$.
+For $s\ge2$, the next value $n=J+b$ is at least three. Applying
+\eqref{two} and $|U(n)|=1+|U(T(n))|$ gives the following complete table
+on legal extensions. In the table $N=N(s)$.
+\[
+\begin{array}{cc|c|ccc}
+ \text{class}&b&\text{new class}&P'&Q'&N'\\ \hline
+ E&0&O&P+1&Q+1&N+2\\
+ O&0&E&Q+1&Q+1&Q+3\\
+ E&1&E&P+1&P+1&P+3\\
+ O&1&E&P+1&Q+1&N+2
+\end{array}
+\]
+When the two images differ, their union is the original pair of orbits.
+When they coincide, its size is $P$ or $Q$. This explains the two
+kinds of entries in the last column.
+
+Use two scalar coordinates $Z,L$ for values zero and one, followed by
+two blocks $(1,P,Q,N)$ for $E,O$. Only one coordinate or block is active.
+The initial column has $Z=1$ and all other entries zero. On a zero,
+$Z$ stays fixed and $L$ maps to the $O$ block $(1,3,2,4)$, the data
+for $s=2$. On a one, $Z$ maps to $L$ and $L$ maps to zero.
+For each block homogenize the displayed formulas by multiplying constants
+by its first entry. Send each resulting block to the indicated class,
+adding contributions. These rules define the two linear maps on the full
+space. Read out twice $Z$ plus three times $L$ plus the two $N$ entries.
+This proves the assertion including the empty input. The construction
+does not enforce the zero extension beyond the special transition
+from $L$. Section~\ref{sec:nine} gives a representation that does.
+\end{proof}
+
+\section{Six coordinates on legal shift words}
+
+A representation of dimension $a$ uses a fixed column of size $a$,
+two fixed $a\times a$ digit matrices and a fixed output row as in
+Theorem~\ref{regular}. We first require the value $N([w]_F)$ only
+on legal shift words $w$, including the empty word and all zero
+paddings. A word containing $11$ may give any value.
+
+\begin{theorem}\label{six}
+Under this requirement the minimum dimension over the nonnegative
+integers is six.
+\end{theorem}
+\begin{proof}
+Let $s\ge2$. A legal digit one in class $E$ requires a positive
+even number of trailing zeros. The last zero was read in class $O$
+at a shift of at least two, since the preceding word ends in zero
+and has a one. The row $O,0$ of the table in Theorem~\ref{regular}
+therefore gives $P=Q$ and $N=Q+2$ whenever the trailing run of
+zeros is positive and even.
+
+For a $k$-digit shift, $S_{k-1}\le s-1<S_k$, so $Q=1+h(s-1)=k$.
+Write $D=N-Q$, the nonnegative excess in Corollary~\ref{distribution}.
+Replace $P$ by $Q$ in the row $E,1$. On every legal extension $Q'=Q+1$.
+For $E,0$ and $O,1$ we have $D'=D+1$, and for $O,0$ and $E,1$ we
+have $D'=2$. We store $Q$ once and put $D$ in one of two coordinates
+according to the class.
+
+Use a column $(z,c,d,t,r,y)^\top$, initially the first unit vector.
+The output is $2z+t+r+y$. The digit updates, displayed as transposed
+columns, are
+\begin{align*}
+  \text{on 0}\quad &(z,d,c,t+c+d,2d,r+c),\\
+  \text{on 1}\quad &(0,z+c+d,0,t+c+d+z,z+2c+d+y,z).
+\end{align*}
+Leading zeros fix the initial column, whose output is two. The first
+one gives $(0,1,0,1,1,1)^\top$, of output three. Its only legal next
+digit is zero, giving $(0,0,1,2,0,2)^\top$ for $s=2$. For $s\ge2$
+the invariant is
+\[
+ \begin{array}{c|c}
+ E &(0,1,0,Q,D,0)^\top\\
+ O &(0,0,1,Q,0,D)^\top .
+ \end{array}
+\]
+Indeed a zero interchanges the two classes and a legal one selects $E$.
+Substitution in the updates gives exactly the four rules for $D'$,
+so the output is $Q+D=N(s)$. This proves the upper bound.
+
+For a lower bound take prefixes and suffixes in the orders
+\begin{align*}
+ p&\in(\varepsilon,1,10,100,101,1001),\\
+ q&\in(\varepsilon,0,00,01,001,010).
+\end{align*}
+Every concatenation $pq$ is legal because every nonempty suffix starts
+with zero. Theorem~\ref{main} gives the entire matrix
+\[
+ \mathcal H_6=(N([pq]_F))_{p,q}=
+ \begin{pmatrix}
+ 2&2&2&3&3&4\\
+ 3&4&5&6&6&8\\
+ 4&5&7&6&9&8\\
+ 5&7&7&9&8&11\\
+ 6&8&7&10&8&12\\
+ 6&8&8&10&9&12
+ \end{pmatrix}.
+\]
+The successive leading principal minors are $2,2,2,-9,2,-1$.
+A representation of dimension $a$ gives a column $v_p$ after $p$
+and a linear functional $t_q$ for the suffix $q$ followed by output.
+Then $(\mathcal H_6)_{p,q}=t_qv_p$, so $\mathcal H_6$ factors through $a$ coordinates.
+Over the rationals it has rank six. Every nonnegative integer
+representation gives a rational one, whence $a\ge6$.
+\end{proof}
+
+\section{Nine coordinates for the zero extension}\label{sec:nine}
+
+The preceding six coordinates give the value five on $11$.
+Now put $A(w)=N([w]_F)$ if $w$ is legal, and $A(w)=0$ if it
+contains $11$, following Du, Mousavi, Schaeffer and Shallit
+\cite[p.~2]{dmss}. In particular $A(\varepsilon)=2$.
+
+\begin{theorem}\label{nine}
+The minimum dimension of a linear representation of $A$ over
+the nonnegative integers is nine.
+\end{theorem}
+\begin{proof}
+Use a column $(z,l,e,o,r,x,y,u,v)^\top$, initially the first
+unit vector. For a legal shift, $z,l$ indicate the values zero and
+one. At values at least two, $e,o,r$ indicate a positive even,
+odd or empty final run of zeros, respectively. Set
+\[
+ x=(e+o)Q,\qquad y=o(N-Q),\qquad u=rQ,\qquad v=r(N-Q).
+\]
+Take these four entries to be zero at values zero and one.
+The following linear maps update the column on digits zero and one,
+respectively. We display the transposed columns.
+\begin{align*}
+ \text{on 0}\quad &(z,0,o,e+r+l,0,\ x+o+e+u+r+2l,\ 3e+v+r+2l,0,0),\\
+ \text{on 1}\quad &(0,z,0,0,o+e,0,0,\ x+o+e,\ y+o+2e).
+\end{align*}
+For $e=1$, the identities $P=Q$ and $N=Q+2$ proved above
+give $N'-Q'=3$ on zero and $2$ on one. In class $o$ a zero
+creates class $e$ with $Q'=Q+1$, while a one creates class $r$
+with $N'-Q'=N-Q+1$. In class $r$ a zero creates class $o$
+with the same increment in the difference. From value one a zero
+gives $Q'=2$ and $N'=4$. The initial state loops on zero, and
+a one there selects $l$. This proves the invariant by induction.
+The scalar output is
+$2z+3l+2e+x+y+u+v$.
+The first digit completing $11$ acts on class $l$ or $r$
+and sends the whole column to zero. Thus all inputs are covered.
+
+For the lower bound take the submatrix $\mathcal H_9=(A(pq))_{p,q}$ of
+the Hankel matrix. Its rows and columns use the words below in
+reading order.
+\begin{align*}
+ p&\in(\varepsilon,1,10010,100,10101,1000,1001,1010,10001),\\
+ q&\in(\varepsilon,010,0,01,00,1001,100,001,101).
+\end{align*}
+The recurrence gives
+\[
+ \mathcal H_9=\begin{pmatrix}
+2&4&2&3&2&6&5&3&6\\
+3&8&4&6&5&0&0&6&0\\
+8&11&8&9&10&11&10&12&14\\
+5&11&7&9&7&9&8&8&10\\
+10&16&12&14&9&0&0&10&0\\
+7&10&7&8&9&10&9&11&13\\
+6&12&8&10&8&0&0&9&0\\
+8&10&7&8&9&10&9&11&14\\
+9&15&11&13&9&0&0&10&0
+ \end{pmatrix}.
+\]
+Its determinant is one. For a reproducible check, fraction-free
+elimination without swaps gives successive leading minors
+$2,4,10,3,1,-82,28,-8,1$. Any representation of dimension $a$
+factors $\mathcal H_9$ through $a$ coordinates by pairing each column after
+$p$ with the linear functional for $q$. Hence $a\ge9$ over the
+rationals and in particular over the nonnegative integers.
+\end{proof}
+
+\begin{corollary}\label{rings}
+Let $R$ be a commutative ring with $1\ne0$, in particular any field.
+Replace each prescribed count $n$ by $n\cdot1_R$. The minimum
+dimensions over $R$ are six on legal shift words and nine for the
+zero extension.
+\end{corollary}
+\begin{proof}
+Apply the natural map from the nonnegative integers to the two
+representations. Each prescribed output is preserved under this map.
+For the lower bounds, the determinants of $\mathcal H_6$ and $\mathcal H_9$ become
+$-1_R$ and $1_R$, respectively. Over a commutative ring, a
+square matrix factoring through fewer coordinates has zero determinant
+by the Cauchy--Binet formula. Thus neither dimension can decrease.
+\end{proof}
+
+\section{Coefficients in a commutative semiring}\label{sec:semiring}
+
+Let $R$ be a commutative semiring with identity, $0\ne1$. Write
+$\bar n=n\cdot1_R$. Compute the minimum state count in $\mathbb N$
+first, and then use $\overline{N(s)}$ as the prescribed output on legal
+shift words. Let $d_L$ and $d_0$ be the respective minimum dimensions
+when illegal shift words are unconstrained and when they must score
+zero. We allow dimension zero, whose output is always zero.
+
+\begin{theorem}\label{semiring}
+The following conditions suffice for the indicated dimensions.
+\[
+\begin{array}{l|cc}
+\mbox{\normalfont Condition in } R &d_L&d_0\\ \hline
+\bar n\ne\overline{n+1}\mbox{\normalfont\ for every }n\in\mathbb N &6&9\\
+\bar3=\bar4 &1&2\\
+\bar3\ne\bar4\mbox{\normalfont\ and }\bar4=\bar5 &2&2
+\end{array}
+\]
+In general $d_L=1$ if and only if $\bar3=\bar4$.
+\end{theorem}
+
+\begin{proof}
+The natural map into $R$ gives the upper bounds six and nine.
+To prove the first row, write $E(H)$ and $O(H)$ for the sums of the
+products $\prod_j H_{\sigma(j),j}$ over even and odd permutations,
+respectively. For an $m$ by $m$ matrix $H=BC$ factoring through
+$a<m$ coordinates, one has $E(H)=O(H)$ in $R$. This is an instance
+of the semiring transfer principle of Akian, Gaubert and Guterman
+\cite[Theorem~3.3]{agg}. Over any commutative ring $\det(BC)=0$,
+so the positive polynomial expressions $E(BC)$ and $O(BC)$ agree.
+The minor size $m>a$ here exceeds the range stated in their
+Example~3.7. Here is a direct argument.
+
+Expand each product by choosing an intermediate index $u(j)$ in
+each column. Fix the entire choice $u$. Two columns $j,k$ have the
+same intermediate index. Pair each permutation $\sigma$ with the one
+obtained by exchanging $\sigma(j)$ and $\sigma(k)$. This reverses
+parity and preserves
+\[
+       \prod_i B_{\sigma(i),u(i)} C_{u(i),i}
+\]
+by commutativity. The pairing proves the identity without subtraction,
+including the empty sum case $a=0$. For the two integer matrices we have
+\[
+\begin{array}{c|rr}
+H&E(H)&O(H)\\ \hline
+\mathcal H_6&16\,586\,820&16\,586\,821\\
+\mathcal H_9&4\,710\,065\,655\,516&4\,710\,065\,655\,515
+\end{array}
+\]
+Only the differences matter. Each determinant is a unit in
+$\mathbb Z$, so these natural numbers are consecutive. Their images
+in $R$ differ under the first hypothesis. The same prefix and suffix
+factorizations as before now give the claimed lower bounds.
+
+For the remaining cases note two consequences of
+$\bar r=\overline{r+1}$ for some natural number $r$. First, all
+numerals from $r$ onwards coincide, by repeated addition of one.
+Second, every positive numeral is nonzero. If $\bar n=0$ with
+$n>0$, adding $\overline{r(n-1)}$ to both sides of
+$\bar r=\overline{r+1}$ gives
+$\overline{rn}=\overline{rn+1}$. Since $\overline{rn}=\bar r\,\bar n=0$,
+we obtain $0=\bar1$, a contradiction. In particular the empty-word output $\bar2$ excludes
+dimension zero under either of the last two hypotheses.
+
+In dimension one, commuting the two digits forces equal outputs on
+$01$ and $10$, whose counts are $3$ and $4$. Conversely, when
+$\bar3=\bar4$, start with $\bar2$, multiply by $\bar2$ at each one
+and act by the identity at zero. Read the scalar itself. On seeing
+the first one it becomes $\bar4=\bar3$ and thereafter stays there,
+as required for all positive shifts.
+
+For the zero extension a scalar would also agree on $101$ and $110$.
+The first value is nonzero whenever $\bar4=\bar5$, while the second
+must be zero. To attain dimension two under that equality, start at
+$(1,0)$ and use
+\[
+   M_0(x,y)=(x+2y,0),\qquad M_1(x,y)=(0,x),\qquad t(x,y)=2x+3y.
+\]
+Work over the natural numbers before mapping into $R$. A legal word
+has one active coordinate, the first for a final zero or the empty
+word, the second for a final one. A forbidden pair annihilates the
+vector. The magnitudes at shifts zero and one are both one, giving
+outputs two and three. At larger shifts the first one is followed
+by a zero, doubling the magnitude. It cannot decrease on legal
+continuations, so the output is at least four. This suffices by
+Theorem~\ref{main}. Since $\bar3=\bar4$ implies $\bar4=\bar5$, the
+construction covers both lower rows.
+\end{proof}
+
+The first row includes every nonzero commutative ring, even in positive
+characteristic. It also includes $\mathbb N\cup\{\infty\}$ with the
+usual extended operations and $0\cdot\infty=0$. There is no unital
+semiring homomorphism to a nonzero ring, since $\infty+1=\infty$.
+For examples of the last two rows, project each
+natural number $n$ to $\min(n,c)$, with both operations capped at
+$c$. The second row applies for $1\le c\le3$ and the third for $c=4$.
+The capped semiring at $c=5$ admits a separate argument.
+
+\begin{theorem}\label{capfive}
+Over $R_5=\{0,1,\ldots,5\}$ with addition and multiplication capped at five,
+the minima are $(d_L,d_0)=(2,3)$.
+\end{theorem}
+\begin{proof}
+On legal words the required values at zero, one and two are $2,3,4$.
+All shifts at least three have at least three digits and hence score five
+after capping. For $d_L$, use initial vector $(1,0)$, output $2x+y$ and
+\[
+  M_0(x,y)=(x,2y),\qquad M_1(x,y)=(x,x+y).
+\]
+Leading zeros fix the vector. The first one gives $(1,1)$, the next legal
+digit gives $(1,2)$, and the next gives second coordinate at least three.
+That coordinate can never subsequently decrease. A scalar would identify
+$01$ and $10$, whose outputs differ.
+
+For $d_0$, start at $(1,0,0)$ with output $2z+3l+4m$ and use
+\[
+  M_0(z,l,m)=(z,0,l+2m),\qquad M_1(z,l,m)=(0,z+2m,0).
+\]
+After the first one and the next zero we successively obtain the second
+and third unit vectors. The next legal digit doubles the active magnitude,
+which then stays at least two. Two consecutive ones kill the vector.
+
+For the lower bound use the following submatrix of the Hankel matrix.
+Rows are prefixes and columns are suffixes, in the displayed orders.
+\[
+\begin{array}{c|ccc}
+ &\varepsilon&1&0\\ \hline
+ \varepsilon&2&3&2\\
+ 1&3&0&4\\
+ 10&4&5&5
+\end{array}
+\]
+Any representation in dimension at most two factors this matrix into a
+three-by-two and a two-by-three matrix over $R_5$. Indeed the left factor
+records the two coordinates after each prefix and the right factor records
+the two output weights of each suffix. Smaller representations can be
+padded by zero. Every entry is an ordinary nonnegative dot product
+capped at five.
+
+The middle row of the left factor and the middle column of the
+right factor are nonzero. Their dot product is zero. Capping a positive
+integer at five leaves it positive, so their supports are disjoint.
+After swapping coordinates if necessary, the middle row has the form $(a,0)$.
+The first and last entries of that row are three and four, both below
+the cap. Hence $a$ divides both, giving $a=1$ and first coordinates
+three and four for the outer columns. To obtain the upper left entry
+two, the first row of the left factor must be $(0,y)$. Now $y$ divides
+two and three, so $y=1$. The second coordinates of the outer columns
+are both two. Finally the last row $(r,s)$ satisfies $3r+2s=4$,
+so $r=0$ and $s=2$. Its last output is four, contradicting five.
+\end{proof}
+This result concerns the concrete capped semiring. The factorization obstruction only uses eight entries.
+
+\paragraph{Minimality within this block.}
+The lower middle entry was unused. In fact exactly two of the $2^9$
+selections of entries exclude a two-coordinate factorization. These
+are the eight entries used above and the full matrix. To see this,
+delete any required cell $(i,j)$, indexed from one. The table gives
+the three left rows followed by the three right columns. Each pair
+$ab$ denotes $(a,b)$. Taking capped dot products recovers every
+entry except the deleted cell, including the lower middle entry.
+\[
+\begin{array}{c|ccc|ccc}
+(i,j)& A_1&A_2&A_3&B_1&B_2&B_3\\ \hline
+(1,1) & 01 & 10 & 04 & 31 & 03 & 42\\
+(1,2) & 02 & 10 & 11 & 31 & 05 & 41\\
+(1,3) & 01 & 10 & 02 & 32 & 03 & 43\\
+(2,1) & 01 & 10 & 12 & 02 & 03 & 42\\
+(2,2) & 01 & 11 & 21 & 12 & 13 & 22\\
+(2,3) & 11 & 03 & 31 & 11 & 30 & 20\\
+(3,1) & 01 & 10 & 03 & 32 & 03 & 42\\
+(3,3) & 01 & 10 & 02 & 32 & 03 & 42\\
+\end{array}
+\]
+Every other feasible selection is obtained by further deletions.
+This is a statement about this block alone. Version~2 of this article
+(aiXiv:2612.10195v2) reported a local check of both directions in
+\texttt{CapFiveHankel.lean} over representatives in $\{0,\ldots,5\}$.
+That source was unavailable for this revision. The upper constructions
+and the passage from representations to factorizations are proved above.
+
+\section{Formal proof and finite checks}\label{sec:formal}
+Section~7 of~\cite{ksl} reports Lean proofs of the certificate and
+separation lemmas and \texttt{native\_decide} checks for 112 minima
+and 110 instances of the formula. Its substitution check covers the
+first 233 letters. F1 treats every iterate, all $s\ge2$ and both smaller shifts.
+
+The F1--F6 links open source directories at fixed
+commits. In each directory the \texttt{theorem\_names} field in
+\texttt{comparator.json} lists the comparison targets.
+
+The fields \texttt{challenge\_module}
+and \texttt{solution\_module} name the statement and solution
+entry points. Append \texttt{.lean} to each module name and follow
+imports to find the proofs. Each package specifies Lean~4.35.0.
+Their recorded axiom audits allow only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The Lean development uses the last Zeckendorf digit for $f$, as in
+\cite[Section~2]{ksl}. The equivalence with the substitution convention
+is also proved in Lean. \texttt{fibPrefix} lists letters in order.
+Numerals are stored units first. Runs process the tail before the head
+and must return the prescribed output on every legal input.
+The machine has $n$ states, indexed by $\operatorname{Fin}(n)$.
+A missing transition returns \texttt{none} without adding a state.
+
+To check the substitution directly, let $W_r$ be the $r$th iterate of
+$0$ under the substitution. Then $W_{r+2}=W_{r+1}W_r$ and $|W_r|=F_{r+2}$.
+For a position $i<F_{r+2}$, moving from $W_r$ into the second block of
+$W_{r+2}$ adds $F_{r+3}$ to $i$. In a padded $r$-digit representation
+this prepends $10$, leaving the last digit unchanged (zero on the empty
+word). Induction from $0$ and $01$ proves the agreement at every position.
+
+The proof of minimality uses equal-state implications. If legal prefixes
+reach the same state, their outputs agree after every common legal suffix.
+For $s\ge2$, contraction forces two such points in one phase to
+lie on the same side of every positive-depth cut in that phase.
+In particular $t_2$ occurs at positive depth. Appending zero maps
+opposite phases to opposite sides of $t_2$, forcing the same phase.
+The cuts $t_1,t_2$ leave gaps of length at most $\alpha$, so equal
+outputs force agreement at both output endpoints. The two small
+shifts are treated separately. For reachability,
+iteration of the inverse digit maps gives legal approximants with error
+tending to zero, so no equidistribution theorem is needed.
+
+The formal count uses a second recurrence. For a length-$k$ shift with
+$k\ge3$, write the deficit in $k-2$ digits as a prefix of value $u$
+followed by $b$. Put $y=S_{k-1}-u$ and $m=s+b=S_k-J(u)$.
+In \texttt{Jump.lean}, the two consecutive floors $T(m),T(m-1)$
+are $y,y-1$. When $b=1$, legality also gives $T(m-2)=y-1$.
+Equation~\eqref{two} now gives $N(y)+2$ for $b=0$ and
+$3+|U(y-1)|=k+2$ for $b=1$, since
+$S_{k-2}\le y-1<S_{k-1}$. The base $s=2$ has four states.
+This accounts for the all-zero deficit as well.
+
+The five comparisons in \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd}{F1} in the namespace \texttt{FibShift} are
+\texttt{exact\_msd} for $s\ge2$, \texttt{small\_msd} for zero and one,
+\texttt{fibonacci\_regular} for Theorem~\ref{regular},
+\texttt{morphic\_word} for the digit interpretation, and
+\texttt{exact\_domain} for the following robustness property.
+The predicate \texttt{Generates} constrains only legal position words.
+The same minimum is attained with all illegal runs undefined.
+For $s\ge1$ the cut $t_1=\beta$ fixes the last digit in each cell
+(zero for the empty word). In the interval machine we leave $1$
+undefined in $I_1$. Thus this machine and the two-state machine at
+$s=0$ both stop at the first forbidden pair. The lower bounds use
+only common legal continuations.
+
+The total-machine variant with arbitrary outputs on illegal inputs
+follows immediately on paper. Fill each missing transition with
+any existing state. This preserves every legal run, and every total
+machine is already a partial machine.
+
+For linear representations the input now encodes the shift.
+The ten-coordinate witness in F1 constrains only legal shift words.
+Over $\mathbb N$, F3 gives the minimum six under this convention.
+F2 requires output zero on every illegal shift word and gives the
+minimum nine. On $1011$, the six-, nine- and ten-coordinate
+constructions give six, zero and seven, respectively. All three
+give two on the empty word.
+
+The two natural-number minima are called
+\texttt{minimal\_dimension} in different namespaces.
+F2 reuses the fifteen Lean modules of F1 and adds
+\texttt{ZeroDigits} and \texttt{Hankel}. In \texttt{ZeroDigits},
+F1's \texttt{counters\_exact} identifies the output on legal shifts
+with the minimum state count. F3 retains these modules
+and adds the legal-input and ring arguments.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\textbf{Result} & \textbf{Namespace} & \textbf{Key modules}\\ \hline
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring}{F3}, Theorem~\ref{six} & \texttt{FibShift.LegalSeries}
+ & \texttt{LegalDigits}, \texttt{LegalRank}\\
+\noalign{\vskip 3pt}
+\href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/ede20e6a9c08dd05a027da039ea859802c85f6d4/results/fibonacci-nine}{F2}, Theorem~\ref{nine} & \texttt{FibShift.ZeroExtension}
+ & \texttt{ZeroDigits}, \texttt{Hankel}
+\end{tabular}
+\end{center}
+\noindent
+For each lower bound the Lean proof verifies a right inverse
+modulo two. It recovers all $2^a$ binary combinations of the $a$
+prefix columns from the suffix responses, with $a=6$ or $9$.
+In the six-dimensional case it checks legality of every concatenation.
+
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring}{combined development}
+has three formal targets. The first is \texttt{minimal\_dimension}
+in \texttt{FibShift.LegalSeries} for Theorem~\ref{six}. The other
+two are \texttt{minimal\_legal} and \texttt{minimal\_zero} in
+\texttt{FibShift.Over} for Corollary~\ref{rings}. They take the
+minimum state count in $\mathbb N$ and then cast it to a nontrivial
+commutative ring $R$. For these targets Lean verifies integer right
+inverses for the two matrices and transports them to $R$. The suffix
+responses then recover the coefficients of every linear combination
+of the prefix columns. This gives a linear injection of $R^6$ or
+$R^9$ into the coordinate space of any competing representation.
+
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution}{complete block development (F4)}
+has six targets in \texttt{FibShift.Distribution} for
+Corollary~\ref{distribution}. The theorems
+\texttt{bounds}, \texttt{endpoints} and \texttt{last\_iff} give
+the bounds, attainment and the unique maximum. The theorems
+\texttt{tail} and \texttt{frequency} count the shifts for
+$2\le j\le k$ and $2\le j<k$, respectively.
+For $k\ge2$, \texttt{total} proves
+\[
+ \left(\sum_{s=F_{k+1}}^{F_{k+2}-1}N(s)\right)+2
+    =(k+2)F_k+F_{k+1}.
+\]
+
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix}{prefix development (F5)} compares three further theorems in this namespace. The theorem \texttt{all\_prefixes} gives the integer tail
+counts for $2\le j\le K$ and excess sums in
+Theorem~\ref{thm:prefix-mean} over the inclusive range $2\le s\le X$
+for every $X\ge2$. In the incomplete case it supplies a legal word $z$ of length
+$K-2$ representing $a-1$. Dropping its first $v$ entries in stored
+order gives a word of value $C_v(a)-1$. Evaluating $z$ with first weight
+$F_3$ gives $J(a-1)$, and counting its ones gives $w(a-1)$. Thus its
+sum identity reads
+\[
+  \sum_{s=2}^X D_s+3(K-2)+J(a-1)+5
+    =2(X-1)+F_{K+3}+2w(a-1).
+\]
+The theorem \texttt{outside} gives zero counts for $j>K$, and
+\texttt{cutoff\_weights} gives the exact range $2h+2\le K$ for
+$K\ge3$ and incomplete blocks. Division to obtain means, the real
+formula for $R(X)$, sharp bounds for $E_j(X)$, and all limiting
+statements are deductions on paper.
+
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold}{semiring development (F6)} compares five results in
+\texttt{FibShift.Over}. Again the state count is cast only after
+minimization. Over a commutative semiring, \texttt{legal\_separated}
+and \texttt{zero\_separated} give $(d_L,d_0)=(6,9)$ when every
+pair of adjacent numerals differs. This hypothesis already implies
+nontriviality. The remaining three targets assume nontriviality.
+The theorem \texttt{one\_iff} gives $d_L=1$ exactly when $\bar3=\bar4$.
+Under $\bar4=\bar5$, \texttt{zero\_low} gives $d_0=2$, and
+\texttt{legal\_two} gives $d_L=2$ if also $\bar3\ne\bar4$.
+Adding one to $\bar3=\bar4$ gives $\bar4=\bar5$, so these targets
+cover both lower rows of Theorem~\ref{semiring}.
+The proof uses integer right inverses and separate permutation sums.
+The exact large sums displayed here, the examples of coefficient
+systems and the observation about maps to rings are supplementary
+calculations or deductions on paper.
+
+\paragraph{Checks reported in version 2.}
+The following account summarizes the local tests described in
+aiXiv:2612.10195v2. The files used for those runs are not included here.
+For $0\le s\le4096$ the paper reported agreement of a substitution-window
+machine and the interval machine on all continuations, checks of the
+digit and linear counts, and a test of all $714\,679$ unordered pairs
+of live states. That test propagated distinguishability backwards
+along transitions defined on both sides. A separate integer test
+compared the ten coordinates with orbit sizes and their union through
+one million.
+
+In that account, two scripts recomputed the minors from the digit formula. The
+six-coordinate test constructed substitution windows for the 21 shifts
+in $\mathcal H_6$, checked common legal separators across classes,
+and tested all $121\,391$ legal words of length at most 22 and complete
+blocks of lengths 2 through 22. A separate check used orbit unions for
+the block tails, extrema and exact means. The nine-coordinate test
+covered all $262\,143$ binary words of length at most 17.
+
+A further test used orbit unions for every $2\le X\le46\,367$,
+including $852\,340$ pairs $(X,j)$ with $3\le j\le K$.
+It compared $H_j(X)$ and $R(X)$ with the formulas, tested the strict
+bounds of Theorem~\ref{thm:prefix-tail} and sampled subsequences
+approaching the specified limit points, using exact arithmetic in
+$\mathbb Z[\beta]$. The script \texttt{threshold.py} built both minors
+from orbit unions, accumulated the two permutation sums by subsets of
+columns and tested the two small capped constructions through length 17,
+restricting the scalar test to legal words.
+
+Version~2 used the name \texttt{anc/check.py} for a separate test of
+position prefixes at shifts $0\le s\le512$. According to that account,
+widths at most 14 sufficed to attain the predicted counts. The program
+exported individual suffixes only for $s=0,1,10,100,512$. For a second run at
+width 14, version~2 described \texttt{generate.py} and \texttt{verify.py}
+as saving and checking a suffix for each of the $53\,372$ pairs
+across all 513 shifts, with maximum length 12. It also described a
+reachability check of both cap-five constructions, a test of a restricted family of
+two-coordinate representations and a count of 510 feasible patterns
+by \texttt{cap\_check.py}.
+
+In a separate interval test, \texttt{audit.py} closed the set of
+output and phase boundaries under inverse affine branches
+in $\mathbb Z[\beta]$ without using the digit formula. It checked edges and reachability, refined
+output classes within phases and used the output and zero successor
+across phases. Version~2 reported separation of $1\,664\,905$ pairs
+through shift $8191$ and $601\,074$ pairs in 126 boundary tests at
+14 selected lengths from 21 to 128, as well as cutoff checks through
+$8191$. It also reported that \texttt{coeff.py} rebuilt both minors,
+summed permutation products directly and checked the two cap-five
+constructions by joint reachability.
+
+\paragraph{Two reproducible finite checks.}
+The \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4c38100251c410d155a53e7af5a67d3931de867f}{public supplement}
+reimplements two experiments. OpenAI Codex wrote this separate code.
+Some filenames recur. The suffix witnesses were generated afresh and may differ
+from the original choices.
+
+First, for each $0\le s\le512$ the input words encode \emph{positions}.
+The generator uses substitution to group legal 14-digit prefixes by
+their outputs on the empty suffix and on legal suffixes of length at
+most 14 beginning with zero. These suffixes work after either final bit.
+In a group containing prefixes ending in zero, the generator keeps
+one such prefix per distinct output vector on the remaining legal
+suffixes of length at most 14. Otherwise it keeps one prefix ending
+in one. The file
+\texttt{certificate.ndjson} gives as many distinct prefixes per shift
+as the digit formula predicts. Each pair has a common suffix making
+both concatenations legal and their outputs different.
+The verifier uses Fibonacci weights and the floor formula of Section~2
+with integer square roots. It checks all $53\,372$ pairs.
+The longest suffix in this file has length 12. This gives lower
+bounds for these 513 shifts independently of the cut construction.
+
+Second, the inputs for the cap-five representations encode \emph{shifts}.
+The joint reachability test visits 16 tuples. Its reference state retains
+the last bit even after a forbidden pair. The test checks both outputs
+on legal words and requires only the three-coordinate output to vanish
+on illegal words. For the displayed block in Section~9, the program
+tries all $36^3$ left factors, combines independent choices of the
+three right columns and retains all subsets of matched cells. Exactly
+510 selections are feasible. The exceptions are the full block and
+the block with only the lower middle cell omitted. The program also
+checks the eight deletion witnesses from Section~9.
+
+\begin{samepage}
+From the supplement directory, with Python 3.10 or later, run
+\begin{verbatim}
+python3 -IB verify.py < certificate.ndjson
+python3 -IB generate.py | cmp - certificate.ndjson
+python3 -IB cap5.py
+python3 -IB controls.py
+\end{verbatim}
+\end{samepage}
+The first and third outputs can be compared with \texttt{result.json}
+and \texttt{cap.json}, respectively. The last command checks rejection
+of thirteen altered inputs or witnesses. These computations do not
+establish the general state formula or the asymptotic claims.
+
+The separate \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/finite-replays-v1.0.0}{Fibonacci check in Finite Replays v1.0.0}
+tests the six- and nine-coordinate representations on shift words
+of length at most twelve. Only the latter must return zero on
+illegal words. Run \texttt{python3 -IB fibonacci.py -{}-self-test}
+in \texttt{components/fibonacci} to repeat the tests and check the
+two sample matrices and their integer right inverses.
+
+\begin{thebibliography}{9}
+\bibitem{mpsv} D. Moradi, P. Popoli, J. Shallit and I. Vukusic,
+\emph{State complexity of shifts of the Fibonacci word},
+\href{https://arxiv.org/abs/2603.18858v1}{arXiv:2603.18858v1},
+Theorems~2 and~3 in the PDF. Conference version in
+\href{https://doi.org/10.1007/978-3-032-32016-2_11}{DCFS 2026},
+LNCS 16681, pp.~133--147.
+\bibitem{ksl} Korea Superintelligence Labs,
+\emph{Exact msd-first state complexity of shifts of the Fibonacci word},
+\href{https://lean.up.railway.app/papers/fib-shift-msd-v1.pdf}{Machina
+Mathematica, fib-shift-msd, v1}, Sections~2--8, especially
+Theorem~4.1, Conjecture~6.4, Remarks~6.3, 6.5 and 6.7, and the
+verification account in Section~7. The v1 PDF has SHA-256 prefix
+\texttt{b618a0dfbb4fb96a}.
+\bibitem{mrs} D. Moradi, N. Rampersad and J. Shallit,
+\emph{Complexity of linear subsequences of Fibonacci-automatic sequences},
+\href{https://arxiv.org/abs/2603.21645v1}{arXiv:2603.21645v1},
+Theorem~13, p.~12.
+\bibitem{he} Z. He, \emph{Exact minimal automata for shifted Tribonacci words},
+\href{https://worldresearchstate.com/research/papers/WRS-P006010/v/1/}{World Research State, \mbox{WRS-P006010}, v1},
+\href{https://worldresearchstate.com/research/papers/WRS-P006010/v/1/paper.pdf}{Sections~1 and~3}.
+The v1 PDF has SHA-256 prefix \texttt{d2b96c5c5318659d}.
+\bibitem{griffiths} M. Griffiths,
+\href{https://fq.math.ca/Papers1/52-4/Griffiths4292014.pdf}{\emph{Fixed-Term Zeckendorf Representations}},
+Fibonacci Quarterly \textbf{52} (2014), 331--335, Lemma~3.1.
+\bibitem{dekking} F. M. Dekking,
+\href{https://math.colgate.edu/~integers/v6/v6.pdf}{\emph{The Structure of Zeckendorf Expansions}},
+Integers \textbf{21} (2021), \#A6, Theorem~2 and Section~2.9.
+\bibitem{dmss} C. F. Du, H. Mousavi, L. Schaeffer and J. Shallit,
+\emph{Decision Algorithms for Fibonacci-Automatic Words, III:
+Enumeration and Abelian Properties},
+\href{https://cs.uwaterloo.ca/~shallit/Papers/part3.pdf}{manuscript},
+10 April 2015. The page references here are to this manuscript.
+Journal version in \href{https://doi.org/10.1142/S0129054116500386}{Int. J. Found. Comput. Sci.}
+\textbf{27} (2016), no.~8, 943--963.
+\bibitem{agg} M. Akian, S. Gaubert and A. Guterman,
+\emph{Linear independence over tropical semirings and beyond},
+\href{https://arxiv.org/abs/0812.3496v1}{arXiv:0812.3496v1},
+Theorem~3.3 and Example~3.7 in this version. Published in
+\href{https://doi.org/10.1090/conm/495/09689}{\emph{Tropical and Idempotent Mathematics}},
+Contemp. Math. \textbf{495} (2009), 1--38.
+\end{thebibliography}
+\section*{Scope of the formal evidence}
+The \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/fibonacci-shifts-v1.0.0}{Fibonacci proofs (v1.0.0)} include F1--F6.
+The \href{https://github.com/Ranbaixin/discrete-theory-proofs/releases/tag/automata-reproduction-v1.0.0}{finite checks (v1.0.0, S5)} cover the two Python experiments.
+These Palomar links identify version~1 of each record.
+The numbers in parentheses follow the prefix
+\texttt{PALOMAR-2026-}.
+\begin{itemize}\small
+\item \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000029&version=1}{F1 (12-23-000029)} State counts, digit interpretation and a ten-coordinate witness on legal words.
+\item \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000027&version=1}{F2 (12-23-000027)} Minimum dimension for the zero extension over $\mathbb N$.
+\item \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000159&version=1}{F3 (12-24-000159)} Minimum on legal words over $\mathbb N$ and both minima over nontrivial commutative rings.
+\item \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000160&version=1}{F4 (12-24-000160)} Counts, extrema and totals for complete blocks.
+\item \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000161&version=1}{F5 (12-24-000161)} Integer counts, sums and attainable weights for prefixes.
+\end{itemize}
+For F6 see the \href{https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/ThresholdChallenge.lean}{five semiring statements} and the source in
+Section~\ref{sec:formal}. No Palomar entry is claimed here for F6.
+
+Lean Pool first incorporated the \href{https://github.com/LeanPool/lean-pool/blob/869c2f9382bc4f211ae677ae48fe31542261a837/LeanPool/FibonacciShifts/Submission.lean}{five F1 targets} in
+\href{https://github.com/LeanPool/lean-pool/pull/1525}{pull request~\#1525}. The combined \href{https://github.com/LeanPool/lean-pool/blob/127fee5c487c184b862ed580104ebc8e5e6c7d14/LeanPool/FibonacciShifts/Challenge.lean}{challenge} and \href{https://github.com/LeanPool/lean-pool/blob/127fee5c487c184b862ed580104ebc8e5e6c7d14/LeanPool/FibonacciShifts/Submission.lean}{submission} from
+\href{https://github.com/LeanPool/lean-pool/pull/1573}{pull request~\#1573} contain 23 targets across F1--F6, including
+those same five. The other 18 come from F2--F6.
+Each submission theorem points to its implementation.
+These counts refer to statements in shared developments.
+
+Theorem~\ref{capfive} lies outside the 23 targets.
+Version~2 reported \texttt{CapFive.criterion} as a Lean check of
+the finite factorization problem in Section~9 alone. The public
+Python supplement does not supply that proof. The real asymptotics
+and the finite checks in Section~\ref{sec:formal} also lie outside
+the 23 comparisons.
+\section*{Author contributions and use of AI}
+\small
+Xiao Yichen set the research goals, made the project decisions
+and read the manuscript in full. OpenAI Codex contributed to the
+mathematical arguments, wrote the manuscript and prepared this revision.
+\par\emph{AI use reported in aiXiv 2612.10195v2.}\quad
+AI systems developed the mathematical arguments and wrote the paper.
+OpenAI Codex also worked on Lean proofs, computational checks and references.
+Earlier exploration in the wider project used DeepSeek and MiMo.
+No independent human peer review is claimed.
+
+\medskip
+\noindent This article revises \href{https://aixiv.online/pdf/2612.10195v3}{aiXiv 2612.10195v3}.
+The article and its \LaTeX{} source are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
